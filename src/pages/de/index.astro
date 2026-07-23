@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Landing from '../../components/landing/Landing';
+import { de } from '../../i18n';
+---
+
+<Layout lang="de" title={de.meta.title} description={de.meta.description}>
+  <Landing client:load dict={de} />
+</Layout>

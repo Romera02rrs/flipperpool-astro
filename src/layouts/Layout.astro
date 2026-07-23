@@ -1,0 +1,153 @@
+---
+import '@fontsource-variable/cormorant-garamond/index.css';
+import '@fontsource-variable/jost/index.css';
+import '../styles/global.css';
+import { LOCALES, SITE_URL, type LocaleCode } from '../i18n';
+
+interface Props {
+  lang: LocaleCode;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+
+const currentLocale = LOCALES.find((l) => l.code === lang)!;
+const canonicalUrl = new URL(currentLocale.path, SITE_URL).href;
+const ogImageUrl = new URL('/og-cover.jpg', SITE_URL).href;
+const ogLocales: Record<LocaleCode, string> = { es: 'es_ES', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' };
+
+// Datos estructurados: negocio local de construcción + sitio web
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${SITE_URL}/#business`,
+  name: 'Flipperpool',
+  description,
+  url: canonicalUrl,
+  telephone: '+34 966 000 191',
+  email: 'hola@flipperpool.com',
+  foundingDate: '1991',
+  image: ogImageUrl,
+  logo: new URL('/favicon.svg', SITE_URL).href,
+  priceRange: '€€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Camino de la Alberca 19, Pol. La Fuente',
+    addressLocality: 'Dénia',
+    addressRegion: 'Alicante',
+    postalCode: '03700',
+    addressCountry: 'ES',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 38.8408, longitude: 0.1057 },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Comunidad Valenciana' },
+    { '@type': 'AdministrativeArea', name: 'Alicante' },
+    { '@type': 'AdministrativeArea', name: 'Valencia' },
+    { '@type': 'AdministrativeArea', name: 'Castellón' },
+    { '@type': 'Place', name: 'Costa Blanca' },
+  ],
+  knowsLanguage: ['es', 'en', 'de', 'fr'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: 'Flipperpool',
+  inLanguage: lang,
+  publisher: { '@id': `${SITE_URL}/#business` },
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0461c1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Versiones en otros idiomas (hreflang) -->
+    {LOCALES.map((locale) => (
+      <link rel="alternate" hreflang={locale.hreflang} href={new URL(locale.path, SITE_URL).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={SITE_URL + '/'} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flipperpool" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1280" />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {LOCALES.filter((l) => l.code !== lang).map((locale) => (
+      <meta property="og:locale:alternate" content={ogLocales[locale.code]} />
+    ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-57TDNTNC');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-60251667-1" is:inline></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'UA-60251667-1');
+    </script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-57TDNTNC"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <slot />
+  </body>
+</html>

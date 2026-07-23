@@ -1,0 +1,33 @@
+import Nav from './Nav';
+import Hero from './Hero';
+import Marquee from './Marquee';
+import Legacy from './Legacy';
+import Archive from './Archive';
+import Services from './Services';
+import Process from './Process';
+import Gallery from './Gallery';
+import Testimonials from './Testimonials';
+import Contact from './Contact';
+import Footer from './Footer';
+import { I18nProvider } from '../../i18n/context';
+import type { Dictionary } from '../../i18n';
+
+export default function Landing({ dict }: { dict: Dictionary }) {
+  return (
+    <I18nProvider dict={dict}>
+      <main>
+        <Nav />
+        <Hero />
+        <Marquee />
+        <Legacy />
+        <Archive />
+        <Services />
+        <Process />
+        <Gallery />
+        <Testimonials />
+        <Contact />
+        <Footer />
+      </main>
+    </I18nProvider>
+  );
+}
