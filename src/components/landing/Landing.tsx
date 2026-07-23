@@ -15,7 +15,7 @@ import type { Dictionary } from '../../i18n';
 export default function Landing({ dict }: { dict: Dictionary }) {
   return (
     <I18nProvider dict={dict}>
-      <main>
+      <main className="overflow-x-clip">
         <Nav />
         <Hero />
         <Marquee />

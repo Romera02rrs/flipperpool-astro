@@ -12,10 +12,10 @@ export default function Services() {
   const dict = useDict();
 
   return (
-    <section id="servicios" className="relative bg-ink">
+    <section id="servicios" className="relative overflow-x-clip bg-ink">
       <WaveDivider fill="var(--color-mist)" flip className="-mb-px" />
 
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 md:px-10 md:py-32">
         <div className="mb-16 text-center md:mb-24">
           <SectionTag light>{dict.services.tag}</SectionTag>
           <Reveal delay={0.1}>
@@ -39,18 +39,21 @@ export default function Services() {
                   reversed ? 'lg:[&>*:first-child]:order-2' : ''
                 }`}
               >
-                {/* Imagen */}
+                {/* Imagen: padding interno reserva espacio al marco decorativo
+                    para que no se salga del viewport en móvil */}
                 <motion.div
-                  initial={{ opacity: 0, x: reversed ? 60 : -60 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 1, ease: EASE }}
-                  className="group relative"
+                  className="group relative p-3 md:p-4"
                 >
                   <div
                     aria-hidden="true"
-                    className={`absolute -inset-3 rounded-3xl border border-sky/25 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 md:-inset-4 ${
-                      reversed ? 'translate-x-3 -translate-y-3' : '-translate-x-3 translate-y-3'
+                    className={`pointer-events-none absolute inset-0 rounded-3xl border border-sky/25 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 ${
+                      reversed
+                        ? 'translate-x-1.5 -translate-y-1.5 md:translate-x-3 md:-translate-y-3'
+                        : '-translate-x-1.5 translate-y-1.5 md:-translate-x-3 md:translate-y-3'
                     }`}
                   />
                   <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-abyss">
@@ -70,8 +73,9 @@ export default function Services() {
                   </div>
                 </motion.div>
 
-                {/* Texto */}
-                <div>
+                {/* Texto: mismo inset horizontal que la foto en móvil
+                    para que no quede más apretado que la imagen */}
+                <div className="px-3 md:px-4 lg:px-0">
                   <Reveal delay={0.15}>
                     <span className="text-xs font-medium tracking-[0.4em] text-sky uppercase">
                       {dict.services.serviceLabel} {number}

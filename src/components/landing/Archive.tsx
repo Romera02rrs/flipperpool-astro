@@ -43,7 +43,7 @@ export default function Archive() {
             className="relative rounded-sm bg-[#f3efe4] p-3 shadow-[0_30px_60px_-15px_rgba(6,41,78,0.35)] md:p-4"
           >
             <Tape className="-top-3 left-8 -rotate-12" />
-            <Tape className="-right-6 bottom-16 rotate-[80deg]" />
+            <Tape className="-right-2 bottom-16 rotate-[80deg] sm:-right-6" />
             <img
               src={periodico.src}
               alt={dict.archive.imgAlt}
@@ -69,7 +69,7 @@ export default function Archive() {
             whileInView={{ opacity: 1, scale: 1, rotate: 12 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ type: 'spring', stiffness: 180, damping: 14, delay: 0.5 }}
-            className="absolute -top-8 -right-4 z-30 flex h-24 w-24 items-center justify-center rounded-full border-2 border-deep/70 bg-paper/90 text-center shadow-lg md:-right-10 md:h-28 md:w-28"
+            className="absolute -top-6 right-0 z-30 flex h-20 w-20 items-center justify-center rounded-full border-2 border-deep/70 bg-paper/90 text-center shadow-lg sm:-top-8 sm:-right-4 sm:h-24 sm:w-24 md:-right-10 md:h-28 md:w-28"
           >
             <span className="font-display text-sm leading-tight font-semibold text-deep uppercase">
               {dict.archive.stampLine1}
