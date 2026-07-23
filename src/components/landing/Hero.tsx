@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import poolDark from '../../assets/pool-dark.jpg';
+import poolDark from '../../assets/hero-image-2.png';
 import heroVideo from '../../assets/ai-video.mp4';
 import { useDict } from '../../i18n/context';
 import { EASE, StaggeredTitle } from './shared';
