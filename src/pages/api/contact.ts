@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import nodemailer from 'nodemailer';
+import { env } from 'cloudflare:workers';
 
 function escapeHtml(value: string) {
   return value
@@ -10,6 +10,12 @@ function escapeHtml(value: string) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function getEnv(name: string): string | undefined {
+  const fromWorker = (env as Record<string, string | undefined>)[name];
+  if (fromWorker) return fromWorker;
+  return import.meta.env[name] as string | undefined;
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -30,25 +36,17 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    const gmailUser = import.meta.env.GMAIL_USER;
-    const gmailPass = import.meta.env.GMAIL_APP_PASSWORD;
-    const recipient = import.meta.env.RECIPIENT_EMAIL;
+    const resendApiKey = getEnv('RESEND_API_KEY');
+    const fromEmail = getEnv('FROM_EMAIL') ?? 'Flipperpool <onboarding@resend.dev>';
+    const recipient = getEnv('RECIPIENT_EMAIL');
 
-    if (!gmailUser || !gmailPass || !recipient) {
+    if (!resendApiKey || !recipient) {
       console.error('Missing email environment variables');
       return new Response(
         JSON.stringify({ success: false, error: 'Servicio de correo no configurado' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } },
       );
     }
-
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: gmailUser,
-        pass: gmailPass,
-      },
-    });
 
     const idiomaNombre =
       { es: 'Español', en: 'Inglés', de: 'Alemán', fr: 'Francés' }[idioma ?? ''] ??
@@ -59,12 +57,18 @@ export const POST: APIRoute = async ({ request }) => {
     const safeTelefono = escapeHtml((telefono || 'No especificado').trim());
     const safeMensaje = escapeHtml(mensaje.trim());
 
-    const info = await transporter.sendMail({
-      from: gmailUser,
-      to: recipient,
-      replyTo: email.trim(),
-      subject: `Nuevo contacto desde Flipperpool — ${nombre.trim()}`,
-      text: `
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [recipient],
+        reply_to: email.trim(),
+        subject: `Nuevo contacto desde Flipperpool — ${nombre.trim()}`,
+        text: `
 Nuevo contacto recibido desde Flipperpool
 
 Nombre: ${nombre.trim()}
@@ -73,22 +77,36 @@ Teléfono: ${(telefono || 'No especificado').trim()}
 Idioma del cliente: ${idiomaNombre}
 Mensaje:
 ${mensaje.trim()}
-      `.trim(),
-      html: `
-        <h2>Nuevo contacto recibido desde Flipperpool</h2>
-        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-          <p><strong>Nombre:</strong> ${safeNombre}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
-          <p><strong>Teléfono:</strong> ${safeTelefono}</p>
-          <p><strong>Idioma del cliente:</strong> ${escapeHtml(idiomaNombre)}</p>
-          <p><strong>Mensaje:</strong></p>
-          <p style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${safeMensaje}</p>
-        </div>
-      `,
+        `.trim(),
+        html: `
+          <h2>Nuevo contacto recibido desde Flipperpool</h2>
+          <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <p><strong>Nombre:</strong> ${safeNombre}</p>
+            <p><strong>Email:</strong> ${safeEmail}</p>
+            <p><strong>Teléfono:</strong> ${safeTelefono}</p>
+            <p><strong>Idioma del cliente:</strong> ${escapeHtml(idiomaNombre)}</p>
+            <p><strong>Mensaje:</strong></p>
+            <p style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${safeMensaje}</p>
+          </div>
+        `,
+      }),
     });
 
+    const result = (await response.json()) as { id?: string; message?: string };
+
+    if (!response.ok) {
+      console.error('Resend API error:', result);
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: result.message ?? 'Error al enviar el correo',
+        }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } },
+      );
+    }
+
     return new Response(
-      JSON.stringify({ success: true, messageId: info.messageId }),
+      JSON.stringify({ success: true, messageId: result.id }),
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     );
   } catch (error) {

@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import node from '@astrojs/node';
+import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -24,7 +24,7 @@ export default defineConfig({
       },
     }),
   ],
-  adapter: node({ mode: 'standalone' }),
+  adapter: cloudflare(),
   vite: {
     plugins: [tailwindcss()],
   },
