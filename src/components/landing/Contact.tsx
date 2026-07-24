@@ -1,5 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useDict } from '../../i18n/context';
 import { EASE, Reveal, SectionTag } from './shared';
 
@@ -21,6 +21,123 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
+const PROVINCES = [
+  { value: 'Alicante', labelKey: 'provinceAlicante' as const },
+  { value: 'Valencia', labelKey: 'provinceValencia' as const },
+];
+
+function ProvinceSelect({
+  label,
+  placeholder,
+  labels,
+  fieldClasses,
+}: {
+  label: string;
+  placeholder: string;
+  labels: { Alicante: string; Valencia: string };
+  fieldClasses: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState('');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const selectedLabel = value ? labels[value as keyof typeof labels] : null;
+
+  return (
+    <div ref={rootRef} className="relative block">
+      <span className="mb-1 block text-[11px] font-medium tracking-[0.25em] text-sky/80 uppercase">
+        {label}
+      </span>
+      <input type="hidden" name="provincia" value={value} />
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((v) => !v)}
+        className={`${fieldClasses} flex w-full cursor-pointer items-center justify-between gap-3 text-left ${
+          selectedLabel ? 'text-white' : 'text-white/40'
+        } ${open ? 'border-sky' : ''}`}
+      >
+        <span className="truncate">{selectedLabel ?? placeholder}</span>
+        <motion.svg
+          viewBox="0 0 12 8"
+          className="h-2.5 w-3 shrink-0 text-sky"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.25, ease: EASE }}
+          aria-hidden="true"
+        >
+          <path d="M1 1.5 6 6.5 11 1.5" />
+        </motion.svg>
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id={listId}
+            role="listbox"
+            aria-label={label}
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: EASE }}
+            className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-20 overflow-hidden rounded-2xl border border-sky/25 bg-abyss/95 p-1.5 shadow-[0_20px_50px_-12px_rgba(4,29,56,0.85)] backdrop-blur-xl"
+          >
+            {PROVINCES.map((option) => {
+              const active = value === option.value;
+              return (
+                <li key={option.value} role="option" aria-selected={active}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setValue(option.value);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-light transition-colors duration-200 ${
+                      active
+                        ? 'bg-sky/15 text-sky'
+                        : 'text-white/85 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span>{labels[option.value as keyof typeof labels]}</span>
+                    {active && (
+                      <svg viewBox="0 0 24 24" className="h-4 w-4 text-sky" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function Contact() {
   const dict = useDict();
   const [sent, setSent] = useState(false);
@@ -40,6 +157,13 @@ export default function Contact() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+    const provincia = String(data.get('provincia') || '');
+
+    if (provincia !== 'Alicante' && provincia !== 'Valencia') {
+      setError(dict.contact.form.provincePlaceholder);
+      setSending(false);
+      return;
+    }
 
     try {
       const response = await fetch('/api/contact', {
@@ -49,6 +173,8 @@ export default function Contact() {
           nombre: data.get('nombre'),
           telefono: data.get('telefono'),
           email: data.get('email'),
+          provincia,
+          municipio: data.get('municipio'),
           mensaje: data.get('mensaje'),
           idioma: dict.lang,
         }),
@@ -200,6 +326,30 @@ export default function Contact() {
                     className={fieldClasses}
                   />
                 </label>
+                <div className="grid gap-7 sm:grid-cols-2">
+                  <ProvinceSelect
+                    label={dict.contact.form.province}
+                    placeholder={dict.contact.form.provincePlaceholder}
+                    labels={{
+                      Alicante: dict.contact.form.provinceAlicante,
+                      Valencia: dict.contact.form.provinceValencia,
+                    }}
+                    fieldClasses={fieldClasses}
+                  />
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-medium tracking-[0.25em] text-sky/80 uppercase">
+                      {dict.contact.form.municipality}
+                    </span>
+                    <input
+                      type="text"
+                      name="municipio"
+                      required
+                      placeholder={dict.contact.form.municipalityPlaceholder}
+                      className={fieldClasses}
+                      autoComplete="address-level2"
+                    />
+                  </label>
+                </div>
                 <label className="block">
                   <span className="mb-1 block text-[11px] font-medium tracking-[0.25em] text-sky/80 uppercase">
                     {dict.contact.form.message}

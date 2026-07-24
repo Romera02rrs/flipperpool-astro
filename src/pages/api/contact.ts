@@ -21,15 +21,28 @@ function getEnv(name: string): string | undefined {
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { nombre, email, telefono, mensaje, idioma } = body as {
+    const { nombre, email, telefono, provincia, municipio, mensaje, idioma } = body as {
       nombre?: string;
       email?: string;
       telefono?: string;
+      provincia?: string;
+      municipio?: string;
       mensaje?: string;
       idioma?: string;
     };
 
-    if (!nombre?.trim() || !email?.trim() || !mensaje?.trim()) {
+    const provinciasValidas = ['Alicante', 'Valencia'] as const;
+    const provinciaOk =
+      typeof provincia === 'string' &&
+      provinciasValidas.includes(provincia as (typeof provinciasValidas)[number]);
+
+    if (
+      !nombre?.trim() ||
+      !email?.trim() ||
+      !mensaje?.trim() ||
+      !municipio?.trim() ||
+      !provinciaOk
+    ) {
       return new Response(
         JSON.stringify({ success: false, error: 'Faltan campos requeridos' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } },
@@ -55,6 +68,8 @@ export const POST: APIRoute = async ({ request }) => {
     const safeNombre = escapeHtml(nombre.trim());
     const safeEmail = escapeHtml(email.trim());
     const safeTelefono = escapeHtml((telefono || 'No especificado').trim());
+    const safeProvincia = escapeHtml(provincia.trim());
+    const safeMunicipio = escapeHtml(municipio.trim());
     const safeMensaje = escapeHtml(mensaje.trim());
 
     const response = await fetch('https://api.resend.com/emails', {
@@ -67,13 +82,15 @@ export const POST: APIRoute = async ({ request }) => {
         from: fromEmail,
         to: [recipient],
         reply_to: email.trim(),
-        subject: `Nuevo contacto desde Flipperpool — ${nombre.trim()}`,
+        subject: `Nuevo contacto desde Flipperpool — ${nombre.trim()} (${municipio.trim()}, ${provincia.trim()})`,
         text: `
 Nuevo contacto recibido desde Flipperpool
 
 Nombre: ${nombre.trim()}
 Email: ${email.trim()}
 Teléfono: ${(telefono || 'No especificado').trim()}
+Provincia: ${provincia.trim()}
+Municipio: ${municipio.trim()}
 Idioma del cliente: ${idiomaNombre}
 Mensaje:
 ${mensaje.trim()}
@@ -84,6 +101,8 @@ ${mensaje.trim()}
             <p><strong>Nombre:</strong> ${safeNombre}</p>
             <p><strong>Email:</strong> ${safeEmail}</p>
             <p><strong>Teléfono:</strong> ${safeTelefono}</p>
+            <p><strong>Provincia:</strong> ${safeProvincia}</p>
+            <p><strong>Municipio:</strong> ${safeMunicipio}</p>
             <p><strong>Idioma del cliente:</strong> ${escapeHtml(idiomaNombre)}</p>
             <p><strong>Mensaje:</strong></p>
             <p style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${safeMensaje}</p>
