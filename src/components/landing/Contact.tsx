@@ -145,7 +145,7 @@ export default function Contact() {
   const [error, setError] = useState<string | null>(null);
 
   const contactItems = [
-    { icon: 'phone', label: dict.contact.info.phoneLabel, value: '+34 966 000 191', href: 'tel:+34966000191' },
+    { icon: 'phone', label: dict.contact.info.phoneLabel, value: '+34 661 260 491', href: 'tel:+34661260491' },
     { icon: 'email', label: dict.contact.info.emailLabel, value: 'hola@flipperpool.com', href: 'mailto:hola@flipperpool.com' },
     { icon: 'address', label: dict.contact.info.addressLabel, value: dict.contact.info.address, href: '#contacto' },
   ];
