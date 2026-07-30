@@ -9,5 +9,12 @@
 	},
 	"observability": {
 		"enabled": true
+	},
+	"vars": {
+		"RECIPIENT_EMAIL": "contacto@rubenromera.com",
+		"FROM_EMAIL": "Flipperpool <onboarding@resend.dev>"
+	},
+	"secrets": {
+		"required": ["RESEND_API_KEY"]
 	}
 }
