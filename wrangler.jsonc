@@ -11,8 +11,8 @@
 		"enabled": true
 	},
 	"vars": {
-		"RECIPIENT_EMAIL": "contacto@rubenromera.com",
-		"FROM_EMAIL": "Flipperpool <onboarding@resend.dev>"
+		"RECIPIENT_EMAIL": "info@flipperpool.com",
+		"FROM_EMAIL": "Flipperpool Web <info@flipperpool.com>"
 	},
 	"secrets": {
 		"required": ["RESEND_API_KEY"]
