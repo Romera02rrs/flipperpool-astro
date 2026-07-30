@@ -11,10 +11,10 @@
 		"enabled": true
 	},
 	"vars": {
-		"RECIPIENT_EMAIL": "info@flipperpool.com",
-		"FROM_EMAIL": "Flipperpool Web <info@flipperpool.com>"
+		"GMAIL_USER": "romera02rrs@gmail.com",
+		"RECIPIENT_EMAIL": "info@flipperpool.com"
 	},
 	"secrets": {
-		"required": ["RESEND_API_KEY"]
+		"required": ["GMAIL_APP_PASSWORD"]
 	}
 }
