@@ -53,6 +53,7 @@ export const POST: APIRoute = async ({ request }) => {
     const gmailUser = getEnv('GMAIL_USER');
     const gmailAppPassword = getEnv('GMAIL_APP_PASSWORD');
     const recipient = getEnv('RECIPIENT_EMAIL');
+    const recipientCc = getEnv('RECIPIENT_CC');
 
     if (!gmailUser || !gmailAppPassword || !recipient) {
       console.error('Missing email environment variables');
@@ -84,6 +85,7 @@ export const POST: APIRoute = async ({ request }) => {
     const info = await transporter.sendMail({
       from: gmailUser,
       to: recipient,
+      ...(recipientCc ? { cc: recipientCc } : {}),
       replyTo: email.trim(),
       subject: `Nuevo contacto desde Flipperpool — ${nombre.trim()} (${municipio.trim()}, ${provincia.trim()})`,
       text: `

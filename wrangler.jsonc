@@ -12,7 +12,8 @@
 	},
 	"vars": {
 		"GMAIL_USER": "romera02rrs@gmail.com",
-		"RECIPIENT_EMAIL": "info@flipperpool.com"
+		"RECIPIENT_EMAIL": "info@flipperpool.com",
+		"RECIPIENT_CC": "contacto@rubenromera.com"
 	},
 	"secrets": {
 		"required": ["GMAIL_APP_PASSWORD"]
