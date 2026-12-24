@@ -53,7 +53,7 @@ export const de: Dictionary = {
       { value: 35, suffix: '', label: 'Jahre Handwerk' },
       { value: 600, suffix: '+', label: 'Gebaute Pools' },
       { value: 3, suffix: '', label: 'Generationen Handwerker' },
-      { value: 25, suffix: '', label: 'Jahre Garantie auf den Bau' },
+      { value: 10, suffix: '', label: 'Jahre Garantie auf den Bau' },
     ],
     img1Alt: 'Rechteckiger Pool in einem weißen Innenhof mit Palmen',
     img2Alt: 'Wasserfall an einer Natursteinmauer',
@@ -62,19 +62,19 @@ export const de: Dictionary = {
     tag: 'Aus dem Archiv',
     headingBefore: '1991: der Sommer, in dem ',
     headingEm: 'alles begann',
-    p1: 'Dieser Ausschnitt erschien zwischen den Boots- und Segelanzeigen der Lokalzeitung — auf Deutsch. Ein gemauerter Pool von 5 × 10 Metern kostete 970.000 Peseten, und schon damals gaben wir 25 Jahre Garantie: seinerzeit eine Kühnheit; heute, mit Hunderten dieser Pools, die an der Costa Blanca noch in Betrieb sind, unsere beste Visitenkarte.',
+    p1: 'Dieser Ausschnitt erschien zwischen den Boots- und Segelanzeigen der Lokalzeitung — auf Deutsch. Ein gemauerter Pool von 5 × 10 Metern kostete 970.000 Peseten. Heute sind Hunderte dieser Pools an der Costa Blanca noch in Betrieb: Sie sind unsere beste Visitenkarte.',
     p2: 'Der Delfin im Logo hat sein Kostüm gewechselt, aus Peseten wurden Euro — doch das Versprechen bleibt: Pools, die uns überdauern.',
     facts: [
       { label: 'Erschienen in', value: 'Lokalpresse · Dénia' },
       { label: 'Pool 5 × 10 m', value: '970.000 Ptas.' },
-      { label: 'Unser Versprechen', value: '25 Jahre Garantie' },
+      { label: 'Garantie heute', value: '10 Jahre' },
     ],
     caption: 'Unsere erste Anzeige',
     date: 'Sommer 1991',
     stampLine1: 'Original-',
     stampLine2: 'dokument',
     watermark: 'Archiv',
-    imgAlt: 'Originalanzeige von Flipperpool, Schwimmbadbauer in Dénia, aus der Lokalpresse von 1991 — „Ihr Schwimmbad, 25 Jahre Garantie“',
+    imgAlt: 'Originalanzeige von Flipperpool, Schwimmbadbauer in Dénia, aus der Lokalpresse von 1991',
   },
   services: {
     tag: 'Was wir tun',
@@ -111,7 +111,7 @@ export const de: Dictionary = {
     headingBefore: 'Vom ersten Besuch zum ',
     headingEm: 'ersten Bad',
     subtitle:
-      'Eine in 35 Jahren verfeinerte Methode. Acht bis zwölf Wochen Bauzeit, ständige Kommunikation und ein fester Ansprechpartner — auf Deutsch.',
+      'Eine in 35 Jahren verfeinerte Methode. Rund eine Woche Bauzeit, ständige Kommunikation und ein fester Ansprechpartner — auf Deutsch.',
     steps: [
       {
         title: 'Zuhören & Entwurf',

@@ -53,7 +53,7 @@ export const en: Dictionary = {
       { value: 35, suffix: '', label: 'Years of craft' },
       { value: 600, suffix: '+', label: 'Pools built' },
       { value: 3, suffix: '', label: 'Generations of craftsmen' },
-      { value: 25, suffix: '', label: 'Years structural warranty' },
+      { value: 10, suffix: '', label: 'Years structural warranty' },
     ],
     img1Alt: 'Rectangular pool in a white courtyard with palm trees',
     img2Alt: 'Water cascading over a natural stone wall',
@@ -62,12 +62,12 @@ export const en: Dictionary = {
     tag: 'From the archives',
     headingBefore: '1991: the summer when ',
     headingEm: 'it all began',
-    p1: 'This clipping appeared among the boat and sailing ads of the local newspaper. A 5 × 10 metre concrete pool cost 970,000 pesetas, and even then we signed it with a 25-year guarantee: audacious at the time; today, with hundreds of those pools still in use along the Costa Blanca, it is our best calling card.',
+    p1: 'This clipping appeared among the boat and sailing ads of the local newspaper. A 5 × 10 metre concrete pool cost 970,000 pesetas. Today, hundreds of those pools are still in use along the Costa Blanca: they are our best calling card.',
     p2: 'The dolphin in the logo has changed its outfit and pesetas became euros, but the promise remains intact: pools built to outlast us.',
     facts: [
       { label: 'Published in', value: 'Local press · Dénia' },
       { label: '5 × 10 m pool', value: '970,000 Ptas.' },
-      { label: 'Our promise', value: '25-year guarantee' },
+      { label: 'Guarantee today', value: '10 years' },
     ],
     caption: 'Our first advertisement',
     date: 'Summer 1991',
@@ -111,7 +111,7 @@ export const en: Dictionary = {
     headingBefore: 'From the first visit to the ',
     headingEm: 'first swim',
     subtitle:
-      'A method refined over 35 years. Eight to twelve weeks of works, constant communication and a single point of contact — in your language.',
+      'A method refined over 35 years. Around one week of works, constant communication and a single point of contact — in your language.',
     steps: [
       {
         title: 'Listening & design',

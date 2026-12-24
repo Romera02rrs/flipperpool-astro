@@ -53,7 +53,7 @@ export const fr: Dictionary = {
       { value: 35, suffix: '', label: 'Ans de métier' },
       { value: 600, suffix: '+', label: 'Piscines construites' },
       { value: 3, suffix: '', label: 'Générations d’artisans' },
-      { value: 25, suffix: '', label: 'Ans de garantie structurelle' },
+      { value: 10, suffix: '', label: 'Ans de garantie structurelle' },
     ],
     img1Alt: 'Piscine rectangulaire dans un patio blanc avec palmiers',
     img2Alt: 'Cascade d’eau sur un mur en pierre naturelle',
@@ -62,12 +62,12 @@ export const fr: Dictionary = {
     tag: 'Des archives',
     headingBefore: '1991 : l’été où ',
     headingEm: 'tout a commencé',
-    p1: 'Cette coupure est parue parmi les annonces de bateaux et de voiliers du journal local. Une piscine maçonnée de 5 × 10 mètres coûtait 970 000 pesetas, et déjà nous la signions avec 25 ans de garantie : une audace à l’époque ; aujourd’hui, avec des centaines de ces piscines toujours en service sur la Costa Blanca, c’est notre meilleure carte de visite.',
+    p1: 'Cette coupure est parue parmi les annonces de bateaux et de voiliers du journal local. Une piscine maçonnée de 5 × 10 mètres coûtait 970 000 pesetas. Aujourd’hui, des centaines de ces piscines sont toujours en service sur la Costa Blanca : c’est notre meilleure carte de visite.',
     p2: 'Le dauphin du logo a changé de costume, les pesetas sont devenues des euros, mais la promesse reste intacte : des piscines construites pour nous survivre.',
     facts: [
       { label: 'Publié dans', value: 'Presse locale · Dénia' },
       { label: 'Piscine 5 × 10 m', value: '970 000 Ptas.' },
-      { label: 'Notre promesse', value: 'Garantie de 25 ans' },
+      { label: 'Garantie actuelle', value: '10 ans' },
     ],
     caption: 'Notre première annonce',
     date: 'Été 1991',
@@ -111,7 +111,7 @@ export const fr: Dictionary = {
     headingBefore: 'De la première visite au ',
     headingEm: 'premier bain',
     subtitle:
-      'Une méthode affinée pendant 35 ans. Huit à douze semaines de chantier, une communication constante et un interlocuteur unique — en français.',
+      'Une méthode affinée pendant 35 ans. Environ une semaine de chantier, une communication constante et un interlocuteur unique — en français.',
     steps: [
       {
         title: 'Écoute & conception',

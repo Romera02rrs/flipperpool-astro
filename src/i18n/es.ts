@@ -51,7 +51,7 @@ export const es = {
       { value: 35, suffix: '', label: 'Años de oficio' },
       { value: 600, suffix: '+', label: 'Piscinas construidas' },
       { value: 3, suffix: '', label: 'Generaciones de artesanos' },
-      { value: 25, suffix: '', label: 'Años de garantía de obra' },
+      { value: 10, suffix: '', label: 'Años de garantía de obra' },
     ],
     img1Alt: 'Piscina rectangular en un patio blanco con palmeras',
     img2Alt: 'Cascada de agua sobre un muro de piedra natural',
@@ -60,12 +60,12 @@ export const es = {
     tag: 'De la hemeroteca',
     headingBefore: '1991: el verano en que ',
     headingEm: 'todo empezó',
-    p1: 'Este recorte apareció entre las páginas de anuncios de barcos y veleros del periódico local. Una piscina de obra de 5 × 10 metros costaba 970.000 pesetas, y ya entonces la firmábamos con 25 años de garantía: en aquella época era una osadía; hoy, con cientos de aquellas piscinas todavía en uso por la Costa Blanca, es nuestra mejor carta de presentación.',
+    p1: 'Este recorte apareció entre las páginas de anuncios de barcos y veleros del periódico local. Una piscina de obra de 5 × 10 metros costaba 970.000 pesetas. Hoy, cientos de aquellas piscinas siguen en uso por la Costa Blanca: son nuestra mejor carta de presentación.',
     p2: 'El delfín del logotipo ha cambiado de traje, las pesetas se convirtieron en euros, pero la promesa sigue intacta: piscinas construidas para durar más que nosotros.',
     facts: [
       { label: 'Publicado en', value: 'Prensa local · Dénia' },
       { label: 'Piscina 5 × 10 m', value: '970.000 Ptas.' },
-      { label: 'Nuestra promesa', value: 'Garantía de 25 años' },
+      { label: 'Garantía actual', value: '10 años' },
     ],
     caption: 'Nuestro primer anuncio',
     date: 'Verano de 1991',
@@ -109,7 +109,7 @@ export const es = {
     headingBefore: 'De la primera visita al ',
     headingEm: 'primer baño',
     subtitle:
-      'Un método pulido durante 35 años. Entre ocho y doce semanas de obra, comunicación constante y un único interlocutor.',
+      'Un método pulido durante 35 años. Alrededor de una semana de obra, comunicación constante y un único interlocutor.',
     steps: [
       {
         title: 'Escucha y diseño',
