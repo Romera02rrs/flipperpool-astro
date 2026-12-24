@@ -60,7 +60,7 @@ function WorkCard({
         }`}
       />
       {/* Velo con datos de la obra */}
-      <figcaption className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+      <figcaption className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
         <span className="translate-y-4 text-[11px] font-medium tracking-[0.3em] text-sky uppercase transition-transform duration-500 group-hover:translate-y-0">
           {work.detail}
         </span>

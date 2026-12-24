@@ -1,5 +1,7 @@
 import logo from '../../assets/logo.svg';
 import { useDict } from '../../i18n/context';
+import type { LocaleCode } from '../../i18n';
+import { LEGAL_DOCS, LEGAL_ROUTES } from '../../i18n/legal-routes';
 
 export default function Footer() {
   const dict = useDict();
@@ -46,7 +48,21 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 md:flex-row">
+        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-light text-white/70 md:justify-start">
+          {LEGAL_DOCS.map((doc) => {
+            const { path, label } = LEGAL_ROUTES[dict.lang as LocaleCode][doc];
+            return (
+              <a key={doc} href={path} className="py-1 transition-colors hover:text-sky">
+                {label}
+              </a>
+            );
+          })}
+          <button type="button" data-cookie-settings className="cursor-pointer py-1 transition-colors hover:text-sky">
+            {dict.footer.cookieSettings}
+          </button>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 md:flex-row">
           <p className="text-xs font-light text-white/40">
             © {year} {dict.footer.copyright}
           </p>

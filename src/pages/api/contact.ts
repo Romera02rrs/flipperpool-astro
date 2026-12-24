@@ -2,7 +2,28 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import tls from 'node:tls';
 import nodemailer from 'nodemailer';
+
+const SMTP_HOST = 'smtp.gmail.com';
+const SMTP_TIMEOUT_MS = 15_000;
+
+// En workerd, nodemailer >= 10 resuelve el DNS por su cuenta y se queda con una
+// IPv6 aunque la red no tenga salida IPv6 (ENETUNREACH). Abrimos el socket por
+// nombre de host para que el runtime elija una dirección alcanzable.
+function openSmtpSocket(
+  callback: (err: Error | null, socket?: { connection: tls.TLSSocket; secured: boolean }) => void,
+) {
+  const socket = tls.connect({ host: SMTP_HOST, port: 465, servername: SMTP_HOST });
+  const onError = (err: Error) => callback(err);
+  socket.setTimeout(SMTP_TIMEOUT_MS, () => socket.destroy(new Error('SMTP connection timeout')));
+  socket.once('error', onError);
+  socket.once('secureConnect', () => {
+    socket.setTimeout(0);
+    socket.removeListener('error', onError);
+    callback(null, { connection: socket, secured: true });
+  });
+}
 
 function escapeHtml(value: string) {
   return value
@@ -22,7 +43,7 @@ function getEnv(name: string): string | undefined {
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { nombre, email, telefono, provincia, municipio, mensaje, idioma } = body as {
+    const { nombre, email, telefono, provincia, municipio, mensaje, idioma, privacidad } = body as {
       nombre?: string;
       email?: string;
       telefono?: string;
@@ -30,6 +51,7 @@ export const POST: APIRoute = async ({ request }) => {
       municipio?: string;
       mensaje?: string;
       idioma?: string;
+      privacidad?: boolean;
     };
 
     const provinciasValidas = ['Alicante', 'Valencia'] as const;
@@ -42,6 +64,7 @@ export const POST: APIRoute = async ({ request }) => {
       !email?.trim() ||
       !mensaje?.trim() ||
       !municipio?.trim() ||
+      privacidad !== true ||
       !provinciaOk
     ) {
       return new Response(
@@ -80,6 +103,7 @@ export const POST: APIRoute = async ({ request }) => {
         user: gmailUser,
         pass: gmailAppPassword,
       },
+      getSocket: (_options, callback) => openSmtpSocket(callback),
     });
 
     const info = await transporter.sendMail({

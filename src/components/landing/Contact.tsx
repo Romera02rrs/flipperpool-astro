@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useDict } from '../../i18n/context';
+import { LEGAL_ROUTES } from '../../i18n/legal-routes';
+import type { LocaleCode } from '../../i18n';
+import { BUSINESS } from '../../business';
 import { EASE, Reveal, SectionTag } from './shared';
 
 const ICONS: Record<string, ReactNode> = {
@@ -11,12 +14,6 @@ const ICONS: Record<string, ReactNode> = {
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </>
-  ),
-  address: (
-    <>
-      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
-      <circle cx="12" cy="10" r="3" />
     </>
   ),
 };
@@ -145,9 +142,8 @@ export default function Contact() {
   const [error, setError] = useState<string | null>(null);
 
   const contactItems = [
-    { icon: 'phone', label: dict.contact.info.phoneLabel, value: '+34 661 260 491', href: 'tel:+34661260491' },
-    { icon: 'email', label: dict.contact.info.emailLabel, value: 'info@flipperpool.com', href: 'mailto:info@flipperpool.com' },
-    { icon: 'address', label: dict.contact.info.addressLabel, value: dict.contact.info.address, href: '#contacto' },
+    { icon: 'phone', label: dict.contact.info.phoneLabel, value: BUSINESS.phone, href: BUSINESS.phoneHref },
+    { icon: 'email', label: dict.contact.info.emailLabel, value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
   ];
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -165,6 +161,12 @@ export default function Contact() {
       return;
     }
 
+    if (data.get('privacidad') !== 'on') {
+      setError(dict.contact.form.privacyError);
+      setSending(false);
+      return;
+    }
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -177,6 +179,7 @@ export default function Contact() {
           municipio: data.get('municipio'),
           mensaje: data.get('mensaje'),
           idioma: dict.lang,
+          privacidad: true,
         }),
       });
 
@@ -362,6 +365,29 @@ export default function Contact() {
                     className={`${fieldClasses} resize-none`}
                   />
                 </label>
+                <div>
+                  <label className="flex cursor-pointer items-start gap-3 text-sm font-light text-white/80">
+                    <input
+                      type="checkbox"
+                      name="privacidad"
+                      required
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-sky"
+                    />
+                    <span>
+                      {dict.contact.form.privacyBefore}{' '}
+                      <a
+                        href={LEGAL_ROUTES[dict.lang as LocaleCode].privacy.path}
+                        target="_blank"
+                        rel="noopener"
+                        className="text-sky underline underline-offset-4"
+                      >
+                        {dict.contact.form.privacyLink}
+                      </a>
+                      {dict.contact.form.privacyAfter}.
+                    </span>
+                  </label>
+                  <p className="mt-2 pl-8 text-xs font-light text-white/60">{dict.contact.form.privacyNote}</p>
+                </div>
                 {error && (
                   <p className="text-sm text-red-300" role="alert">
                     {error}

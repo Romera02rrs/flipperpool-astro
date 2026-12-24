@@ -1,8 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import poolDark from '../../assets/hero-image-2.png';
-import heroVideo from '../../assets/ai-video.mp4';
+// La portada es el primer fotograma del vídeo: si cambias uno, regenera el otro o parpadeará
+import heroPoster from '../../assets/hero-poster.webp';
+import heroMp4 from '../../assets/hero-video.mp4';
+import heroWebm from '../../assets/hero-video.webm';
 import { useDict } from '../../i18n/context';
-import { EASE, StaggeredTitle } from './shared';
 
 export default function Hero() {
   const dict = useDict();
@@ -21,67 +22,45 @@ export default function Hero() {
       <motion.div style={{ y: bgY }} className="absolute inset-0 will-change-transform">
         <video
           className="h-[115%] w-full object-cover"
-          src={heroVideo}
-          poster={poolDark.src}
+          poster={heroPoster.src}
           autoPlay
           muted
           loop
           playsInline
           aria-hidden="true"
-        />
+        >
+          <source src={heroWebm} type="video/webm" />
+          <source src={heroMp4} type="video/mp4" />
+        </video>
       </motion.div>
 
       {/* Veladuras para legibilidad */}
       <div className="absolute inset-0 bg-gradient-to-b from-abyss/70 via-abyss/30 to-abyss/80" />
       <div className="absolute inset-0 bg-gradient-to-r from-abyss/50 via-transparent to-transparent" />
 
-      {/* Cortina de entrada */}
-      <motion.div
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        transition={{ duration: 1.2, ease: EASE }}
-        className="absolute inset-0 z-20 origin-top bg-abyss"
-      />
-
       {/* Contenido */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 md:px-10"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.9, ease: EASE }}
-          className="mb-6 flex items-center gap-4 text-xs font-medium tracking-[0.45em] text-sky uppercase md:text-sm"
-        >
-          <span className="h-px w-12 bg-sky md:w-20" />
-          {dict.hero.kicker}
-        </motion.p>
-
-        <h1 className="font-display max-w-5xl text-[13vw] leading-[0.95] font-medium text-white sm:text-7xl md:text-8xl lg:text-[7.5rem]">
-          <StaggeredTitle text={dict.hero.title1} delay={1.05} />
-          <br />
-          <StaggeredTitle
-            text={dict.hero.title2}
-            delay={1.35}
-            className="italic text-sky"
-          />
+        {/* Visible desde el HTML del servidor: las entradas solo mueven, nunca ocultan */}
+        <h1 className="text-white">
+          <span className="animate-rise mb-6 flex items-center gap-4 text-xs font-medium tracking-[0.45em] text-sky uppercase md:text-sm">
+            <span className="h-px w-12 bg-sky md:w-20" />
+            {dict.hero.kicker}
+          </span>{' '}
+          <span className="animate-rise font-display block max-w-5xl text-[13vw] leading-[0.95] font-medium sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+            {dict.hero.title1} <br />
+            <em className="text-sky">{dict.hero.title2}</em>
+          </span>
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.9, ease: EASE }}
-          className="mt-8 max-w-xl text-base font-light leading-relaxed text-white/85 md:text-lg"
-        >
+        <p className="animate-rise mt-8 max-w-xl text-base leading-relaxed font-light text-white/85 md:text-lg">
           {dict.hero.subtitle}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 2.1, ease: EASE }}
-          className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+        <div
+          className="animate-rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
         >
           <a
             href="#contacto"
@@ -96,7 +75,7 @@ export default function Hero() {
           >
             {dict.hero.ctaSecondary}
           </a>
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* Indicador de scroll */}

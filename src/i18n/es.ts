@@ -2,9 +2,9 @@ export const es = {
   lang: 'es',
   ogLocale: 'es_ES',
   meta: {
-    title: 'Flipperpool · Construcción de piscinas de obra en la Comunidad Valenciana desde 1991',
+    title: 'Piscinas de obra en Dénia y Alicante | Flipperpool',
     description:
-      'Construimos piscinas de obra de hormigón proyectado (gunitado) en Alicante, Valencia y Castellón. Empresa familiar en Dénia desde 1991: obra nueva a medida, reforma y mantenimiento. Presupuesto sin compromiso.',
+      'Piscinas de obra de hormigón gunitado a medida en Alicante y Valencia. Empresa familiar en Dénia desde 1991: obra nueva, reforma y mantenimiento.',
   },
   nav: {
     badge: 'desde 1991',
@@ -12,7 +12,7 @@ export const es = {
       //{ href: '#legado', label: 'Legado' },
       { href: '#servicios', label: 'Servicios' },
       //{ href: '#proceso', label: 'Proceso' },
-      { href: '#obras', label: 'Galeria' },
+      { href: '#obras', label: 'Galería' },
       //{ href: '#contacto', label: 'Contacto' },
     ],
     cta: 'Presupuesto',
@@ -22,13 +22,13 @@ export const es = {
     langAria: 'Seleccionar idioma',
   },
   hero: {
-    kicker: 'Piscinas de obra en la Comunidad Valenciana · Desde 1991',
+    kicker: 'Piscinas de obra en Dénia, Alicante y Valencia · Desde 1991',
     title1: 'El arte de',
     title2: 'construir agua',
     subtitle:
       'Tres décadas y media construyendo piscinas de hormigón proyectado a medida entre Dénia, Alicante y Valencia. Cada proyecto, una pieza única pensada para durar generaciones.',
     ctaPrimary: 'Empezar mi piscina',
-    ctaSecondary: 'Ver obras',
+    ctaSecondary: 'Ver galería',
     scrollAria: 'Bajar al contenido',
     sealText: 'Flipperpool · piscinas de obra · desde 1991 ·',
   },
@@ -45,16 +45,16 @@ export const es = {
     tag: 'Nuestro legado',
     headingBefore: 'Tres décadas dando forma al agua, ',
     headingEm: 'ladrillo a ladrillo',
-    p1: 'Flipperpool nació en Dénia en 1991 como un pequeño taller familiar de obra. Hoy seguimos construyendo igual que entonces por toda la Comunidad Valenciana: piscina a piscina, sin prisas, con estructura de hormigón gunitado y acabados que envejecen con dignidad.',
+    p1: 'Flipperpool nació en Dénia en 1991 como una pequeña empresa familiar de obra. Hoy seguimos construyendo igual que entonces por Alicante y Valencia: piscina a piscina, sin prisas, con estructura de hormigón gunitado y acabados que envejecen con dignidad.',
     p2: 'No fabricamos en serie ni instalamos prefabricados. Diseñamos cada vaso a medida del terreno, de la luz y de la vida que va a rodearlo. Por eso nuestras piscinas no pasan de moda: pertenecen al lugar.',
     stats: [
       { value: 35, suffix: '', label: 'Años de oficio' },
       { value: 600, suffix: '+', label: 'Piscinas construidas' },
       { value: 3, suffix: '', label: 'Generaciones de artesanos' },
-      { value: 10, suffix: '', label: 'Años de garantía de obra' },
+      { value: 25, suffix: '', label: 'Años de garantía de obra' },
     ],
-    img1Alt: 'Piscina de obra de hormigón en un patio mediterráneo de la Costa Blanca construida por Flipperpool',
-    img2Alt: 'Detalle de cascada de piedra natural en piscina de obra en Alicante',
+    img1Alt: 'Piscina rectangular en un patio blanco con palmeras',
+    img2Alt: 'Cascada de agua sobre un muro de piedra natural',
   },
   archive: {
     tag: 'De la hemeroteca',
@@ -84,23 +84,23 @@ export const es = {
       {
         title: 'Obra nueva a medida',
         description:
-          'Piscinas de hormigón gunitado diseñadas desde cero en Alicante, Valencia y Castellón: estudio del terreno, proyecto técnico, excavación, estructura y acabados. La piscina que imaginas, construida para siempre.',
+          'Piscinas de hormigón gunitado diseñadas desde cero en Alicante y Valencia: estudio del terreno, proyecto técnico, excavación, estructura y acabados. La piscina que imaginas, construida para siempre.',
         tags: ['Gunitado', 'Desbordante', 'Skimmer'],
-        imgAlt: 'Construcción de piscina de obra nueva de hormigón proyectado en la Comunidad Valenciana',
+        imgAlt: 'Piscina rectangular con spa integrado y tumbonas rojas',
       },
       {
         title: 'Reforma y rehabilitación',
         description:
           'Devolvemos la vida a piscinas con años de historia: impermeabilización, cambio de gresite, coronaciones de piedra, escaleras de obra y modernización de instalaciones.',
         tags: ['Gresite', 'Impermeabilización', 'Coronación'],
-        imgAlt: 'Reforma y rehabilitación de piscina de obra con revestimiento de gresite en la Costa Blanca',
+        imgAlt: 'Piscina con coronación de piedra clara junto a un jardín con flores',
       },
       {
         title: 'Mantenimiento integral',
         description:
           'Cuidamos lo que construimos. Planes de mantenimiento anual, puesta a punto de temporada, tratamiento del agua y reparaciones con la garantía de quien conoce cada rincón de tu piscina.',
         tags: ['Temporada', 'Tratamiento', 'Reparación'],
-        imgAlt: 'Mantenimiento integral de piscinas de obra en la provincia de Alicante',
+        imgAlt: 'Tumbonas de madera sobre el agua de una piscina',
       },
     ],
   },
@@ -114,7 +114,7 @@ export const es = {
       {
         title: 'Escucha y diseño',
         description:
-          'Visitamos tu terreno en cualquier punto de la Comunidad Valenciana, escuchamos cómo vives el verano y dibujamos una piscina que pertenezca a tu casa. Planos, render y presupuesto cerrado, sin sorpresas.',
+          'Visitamos tu terreno en cualquier punto de Alicante o Valencia, escuchamos cómo vives el verano y dibujamos una piscina que pertenezca a tu casa. Planos, render y presupuesto cerrado, sin sorpresas.',
       },
       {
         title: 'Excavación y estructura',
@@ -139,49 +139,39 @@ export const es = {
     ],
   },
   gallery: {
-    tag: 'Obras escogidas',
-    headingBefore: 'Piscinas con ',
-    headingEm: 'nombre propio',
+    tag: 'Inspiración',
+    headingBefore: 'Ideas para ',
+    headingEm: 'tu piscina',
     subtitle:
-      'Una selección de proyectos recientes por la Comunidad Valenciana. Cada obra lleva el nombre del lugar que la inspiró.',
+      'Estilos, acabados y ambientes para empezar a imaginar la tuya. Son imágenes ilustrativas, no obras nuestras.',
     works: [
-      { title: 'Patio Las Palmeras', detail: 'Obra nueva · Vaso skimmer · 2023' },
-      { title: 'Villa Horizonte', detail: 'Obra nueva · Spa integrado · 2022' },
-      { title: 'Cascada del Roble', detail: 'Reforma · Piedra natural · 2021' },
-      { title: 'Jardín de la Buganvilla', detail: 'Reforma integral · Travertino · 2024' },
-      { title: 'Club Los Almendros', detail: 'Obra nueva · Playa húmeda · 2020' },
+      { title: 'Patio con palmeras', detail: 'Vaso rectangular' },
+      { title: 'Spa integrado', detail: 'Lámina de agua y tumbonas' },
+      { title: 'Cascada', detail: 'Muro de piedra natural' },
+      { title: 'Entre flores', detail: 'Coronación de piedra clara' },
+      { title: 'Zona de descanso', detail: 'Tumbonas a ras de agua' },
     ],
-    workAlt: 'Piscina de obra construida por Flipperpool en la Comunidad Valenciana:',
-    ctaTitle: 'La siguiente puede ser la tuya',
+    workAlt: 'Imagen ilustrativa:',
+    ctaTitle: 'La tuya puede ser la siguiente',
     ctaLabel: 'Cuéntanos tu idea',
     openAria: 'Ampliar imagen de',
-    dialogAria: 'Obra ampliada:',
+    dialogAria: 'Imagen ampliada:',
     closeAria: 'Cerrar galería',
-    prevAria: 'Obra anterior',
-    nextAria: 'Obra siguiente',
+    prevAria: 'Imagen anterior',
+    nextAria: 'Imagen siguiente',
   },
   testimonials: {
-    tag: 'Voces de nuestros clientes',
-    dotAria: 'Ver testimonio',
+    tag: 'Lo que dicen en Google',
+    dotAria: 'Ver reseña',
+    source: 'Reseña en Google',
+    note: 'Reseñas de nuestra ficha de Google, resumidas.',
+    linkLabel: 'Leerlas completas en Google',
     items: [
-      {
-        quote:
-          'Nos construyeron la piscina en 1998 y la reformaron en 2023. Mismo trato, misma seriedad. Hay pocas empresas así: las que ven crecer a tus hijos alrededor de su obra.',
-        author: 'Familia Herrero',
-        project: 'Obra nueva 1998 · Reforma 2023',
-      },
-      {
-        quote:
-          'Pidieron ver el jardín a distintas horas del día antes de dibujar nada. Cuando llenaron el vaso entendimos por qué: el agua atrapa la luz del atardecer entera.',
-        author: 'Marta y Julián',
-        project: 'Villa Horizonte · 2022',
-      },
-      {
-        quote:
-          'Cumplieron plazos y presupuesto al céntimo. La obra fue limpia y el resultado, veinte años de baños sin una sola grieta. La recomendamos con los ojos cerrados.',
-        author: 'Comunidad Los Almendros',
-        project: 'Piscina comunitaria · 2020',
-      },
+      'Nos construyeron la piscina en apenas una semana. Puntualidad, precio, calidad y saber hacer. Sin dudarlo, los volvería a llamar.',
+      'La mejor empresa del sector: rápidos, profesionales, un servicio excelente y a un precio razonable.',
+      'Muy serios: lo que prometieron, lo han cumplido. Precio, plazos… Hemos quedado encantados.',
+      'Contraté la construcción de una piscina de 8 × 4. Excelentes profesionales, calidad, rapidez y buen precio.',
+      'Superaron todas nuestras expectativas. Calidad-precio imbatible y muy buena atención al cliente.',
     ],
   },
   contact: {
@@ -189,12 +179,10 @@ export const es = {
     headingBefore: 'Tu verano empieza con ',
     headingEm: 'una llamada',
     subtitle:
-      'Cuéntanos qué piscina imaginas y te visitamos sin compromiso en toda la Comunidad Valenciana. Estudio del terreno, propuesta de diseño y presupuesto cerrado en menos de dos semanas.',
+      'Cuéntanos qué piscina imaginas y te visitamos sin compromiso en las provincias de Alicante y Valencia. Estudio del terreno, propuesta de diseño y presupuesto cerrado en menos de dos semanas.',
     info: {
       phoneLabel: 'Teléfono',
       emailLabel: 'Correo',
-      addressLabel: 'Taller y exposición',
-      address: 'Camino de la Alberca 19 · Pol. La Fuente · Dénia (Alicante)',
     },
     form: {
       heading: 'Pide tu presupuesto',
@@ -212,6 +200,11 @@ export const es = {
       municipalityPlaceholder: 'Ej. Dénia, Jávea, Gandía…',
       message: '¿Qué piscina imaginas?',
       messagePlaceholder: 'Obra nueva, reforma, dimensiones aproximadas, tipo de terreno…',
+      privacyBefore: 'He leído y acepto la',
+      privacyLink: 'política de privacidad',
+      privacyAfter: '',
+      privacyNote: 'Usaremos tus datos solo para responderte y preparar el presupuesto.',
+      privacyError: 'Debes aceptar la política de privacidad.',
       submit: 'Enviar solicitud',
       sending: 'Enviando…',
       genericError: 'No se pudo enviar el mensaje. Inténtalo de nuevo.',
@@ -224,6 +217,7 @@ export const es = {
     tagline:
       'Constructores de piscinas de obra en la Comunidad Valenciana. El mismo oficio, la misma familia, desde 1991.',
     copyright: 'Flipperpool · Piscinas de obra en la Comunidad Valenciana desde 1991',
+    cookieSettings: 'Configurar cookies',
     madeWith: 'Hecho con oficio, hormigón y agua clara',
   },
 };

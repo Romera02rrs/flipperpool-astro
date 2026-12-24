@@ -4,9 +4,9 @@ export const fr: Dictionary = {
   lang: 'fr',
   ogLocale: 'fr_FR',
   meta: {
-    title: 'Flipperpool · Construction de piscines en béton dans la Région de Valence depuis 1991',
+    title: 'Construction de piscines à Dénia et Alicante | Flipperpool',
     description:
-      'Nous construisons des piscines en béton projeté (gunite) sur mesure à Alicante, Valence et Castellón. Entreprise familiale à Dénia depuis 1991 : construction neuve, rénovation et entretien. Devis gratuit en français.',
+      'Piscines en béton projeté sur mesure à Alicante et Valence. Entreprise familiale à Dénia depuis 1991 : neuf, rénovation, entretien. Devis en français.',
   },
   nav: {
     badge: 'depuis 1991',
@@ -14,7 +14,7 @@ export const fr: Dictionary = {
       { href: '#legado', label: 'Héritage' },
       { href: '#servicios', label: 'Services' },
       { href: '#proceso', label: 'Méthode' },
-      { href: '#obras', label: 'Réalisations' },
+      { href: '#obras', label: 'Galerie' },
       { href: '#contacto', label: 'Contact' },
     ],
     cta: 'Devis',
@@ -24,13 +24,13 @@ export const fr: Dictionary = {
     langAria: 'Choisir la langue',
   },
   hero: {
-    kicker: 'Piscines en béton dans la Région de Valence · Depuis 1991',
+    kicker: 'Piscines en béton à Dénia, Alicante et Valence · Depuis 1991',
     title1: 'L’art de',
     title2: 'bâtir l’eau',
     subtitle:
       'Trois décennies et demie à construire des piscines en béton projeté sur mesure entre Dénia, Alicante et Valence. Chaque projet, une pièce unique pensée pour durer des générations.',
     ctaPrimary: 'Commencer ma piscine',
-    ctaSecondary: 'Voir les réalisations',
+    ctaSecondary: 'Voir la galerie',
     scrollAria: 'Descendre vers le contenu',
     sealText: 'Flipperpool · piscines en béton · depuis 1991 ·',
   },
@@ -47,16 +47,16 @@ export const fr: Dictionary = {
     tag: 'Notre héritage',
     headingBefore: 'Trois décennies à façonner l’eau, ',
     headingEm: 'brique après brique',
-    p1: 'Flipperpool est né à Dénia en 1991 comme un petit atelier familial de maçonnerie. Aujourd’hui, nous construisons toujours de la même manière dans toute la Région de Valence : piscine après piscine, sans hâte, avec une structure en béton projeté et des finitions qui vieillissent avec dignité.',
+    p1: 'Flipperpool est né à Dénia en 1991 comme une petite entreprise familiale de maçonnerie. Aujourd’hui, nous construisons toujours de la même manière dans les provinces d’Alicante et de Valence : piscine après piscine, sans hâte, avec une structure en béton projeté et des finitions qui vieillissent avec dignité.',
     p2: 'Nous ne fabriquons pas en série et ne posons pas de coques préfabriquées. Nous dessinons chaque bassin à la mesure du terrain, de la lumière et de la vie qui l’entourera. C’est pourquoi nos piscines ne se démodent pas : elles appartiennent au lieu.',
     stats: [
       { value: 35, suffix: '', label: 'Ans de métier' },
       { value: 600, suffix: '+', label: 'Piscines construites' },
       { value: 3, suffix: '', label: 'Générations d’artisans' },
-      { value: 10, suffix: '', label: 'Ans de garantie structurelle' },
+      { value: 25, suffix: '', label: 'Ans de garantie structurelle' },
     ],
-    img1Alt: 'Piscine en béton dans un patio méditerranéen de la Costa Blanca construite par Flipperpool',
-    img2Alt: 'Détail d’une cascade en pierre naturelle sur une piscine maçonnée à Alicante',
+    img1Alt: 'Piscine rectangulaire dans un patio blanc avec palmiers',
+    img2Alt: 'Cascade d’eau sur un mur en pierre naturelle',
   },
   archive: {
     tag: 'Des archives',
@@ -86,23 +86,23 @@ export const fr: Dictionary = {
       {
         title: 'Construction neuve sur mesure',
         description:
-          'Piscines en béton projeté conçues de zéro à Alicante, Valence et Castellón : étude du terrain, projet technique, terrassement, structure et finitions. La piscine que vous imaginez, construite pour toujours.',
+          'Piscines en béton projeté conçues de zéro à Alicante et Valence : étude du terrain, projet technique, terrassement, structure et finitions. La piscine que vous imaginez, construite pour toujours.',
         tags: ['Béton projeté', 'Débordement', 'Skimmer'],
-        imgAlt: 'Construction d’une piscine neuve en béton projeté dans la Région de Valence, Espagne',
+        imgAlt: 'Piscine rectangulaire avec spa intégré et transats rouges',
       },
       {
         title: 'Rénovation & réhabilitation',
         description:
           'Nous redonnons vie aux piscines chargées d’histoire : étanchéité, nouveaux émaux, margelles en pierre, escaliers maçonnés et installations modernisées.',
         tags: ['Émaux', 'Étanchéité', 'Margelles'],
-        imgAlt: 'Rénovation de piscine avec émaux de verre sur la Costa Blanca',
+        imgAlt: 'Piscine aux margelles en pierre claire près d’un jardin fleuri',
       },
       {
         title: 'Entretien complet',
         description:
           'Nous prenons soin de ce que nous construisons. Contrats d’entretien annuel, mise en route de saison, traitement de l’eau et réparations, avec la garantie de ceux qui connaissent chaque recoin de votre piscine.',
         tags: ['Saison', 'Traitement', 'Réparation'],
-        imgAlt: 'Service complet d’entretien de piscines dans la province d’Alicante',
+        imgAlt: 'Transats en bois au-dessus de l’eau d’une piscine',
       },
     ],
   },
@@ -116,7 +116,7 @@ export const fr: Dictionary = {
       {
         title: 'Écoute & conception',
         description:
-          'Nous visitons votre terrain partout dans la Région de Valence, nous écoutons comment vous vivez l’été et nous dessinons une piscine qui appartienne à votre maison. Plans, rendu 3D et devis ferme, sans surprises.',
+          'Nous visitons votre terrain partout dans les provinces d’Alicante et de Valence, nous écoutons comment vous vivez l’été et nous dessinons une piscine qui appartienne à votre maison. Plans, rendu 3D et devis ferme, sans surprises.',
       },
       {
         title: 'Terrassement & structure',
@@ -141,49 +141,39 @@ export const fr: Dictionary = {
     ],
   },
   gallery: {
-    tag: 'Réalisations choisies',
-    headingBefore: 'Des piscines avec un ',
-    headingEm: 'nom propre',
+    tag: 'Inspiration',
+    headingBefore: 'Des idées pour ',
+    headingEm: 'votre piscine',
     subtitle:
-      'Une sélection de projets récents dans la Région de Valence. Chaque réalisation porte le nom du lieu qui l’a inspirée.',
+      'Styles, finitions et ambiances pour imaginer la vôtre. Ces images sont des illustrations, pas nos réalisations.',
     works: [
-      { title: 'Patio Las Palmeras', detail: 'Construction neuve · Skimmer · 2023' },
-      { title: 'Villa Horizonte', detail: 'Construction neuve · Spa intégré · 2022' },
-      { title: 'Cascada del Roble', detail: 'Rénovation · Pierre naturelle · 2021' },
-      { title: 'Jardín de la Buganvilla', detail: 'Rénovation complète · Travertin · 2024' },
-      { title: 'Club Los Almendros', detail: 'Construction neuve · Plage immergée · 2020' },
+      { title: 'Patio aux palmiers', detail: 'Bassin rectangulaire' },
+      { title: 'Spa intégré', detail: 'Plan d’eau et transats' },
+      { title: 'Cascade', detail: 'Mur en pierre naturelle' },
+      { title: 'Au milieu des fleurs', detail: 'Margelles en pierre claire' },
+      { title: 'Espace détente', detail: 'Transats au ras de l’eau' },
     ],
-    workAlt: 'Piscine en béton construite par Flipperpool dans la Région de Valence :',
-    ctaTitle: 'La prochaine peut être la vôtre',
+    workAlt: 'Image d’illustration :',
+    ctaTitle: 'La vôtre peut être la prochaine',
     ctaLabel: 'Racontez-nous votre idée',
     openAria: 'Agrandir l’image de',
-    dialogAria: 'Réalisation agrandie :',
+    dialogAria: 'Image agrandie :',
     closeAria: 'Fermer la galerie',
-    prevAria: 'Réalisation précédente',
-    nextAria: 'Réalisation suivante',
+    prevAria: 'Image précédente',
+    nextAria: 'Image suivante',
   },
   testimonials: {
-    tag: 'La voix de nos clients',
-    dotAria: 'Voir le témoignage',
+    tag: 'Ce qu’on dit de nous sur Google',
+    dotAria: 'Voir l’avis',
+    source: 'Avis Google',
+    note: 'Avis de notre fiche Google, résumés et traduits.',
+    linkLabel: 'Les lire en entier sur Google',
     items: [
-      {
-        quote:
-          'Ils ont construit notre piscine en 1998 et l’ont rénovée en 2023. Même accueil, même sérieux. Peu d’entreprises comme celle-ci : celles qui voient grandir vos enfants autour de leur ouvrage.',
-        author: 'Famille Herrero',
-        project: 'Construction 1998 · Rénovation 2023',
-      },
-      {
-        quote:
-          'Ils ont demandé à voir le jardin à différentes heures de la journée avant de dessiner quoi que ce soit. Quand ils ont rempli le bassin, nous avons compris pourquoi : l’eau capture le coucher de soleil tout entier.',
-        author: 'Marta & Julián',
-        project: 'Villa Horizonte · 2022',
-      },
-      {
-        quote:
-          'Délais et budget respectés au centime près. Un chantier propre et pour résultat : vingt ans de baignades sans la moindre fissure. Nous les recommandons les yeux fermés.',
-        author: 'Copropriété Los Almendros',
-        project: 'Piscine collective · 2020',
-      },
+      'Ils nous ont construit la piscine en à peine une semaine. Ponctualité, prix, qualité et savoir-faire. Je les rappellerais sans hésiter.',
+      'La meilleure entreprise du secteur : rapides, professionnels, un service excellent à un prix raisonnable.',
+      'Très sérieux : ils ont tenu leurs promesses. Prix, délais… Nous sommes ravis.',
+      'J’ai fait construire une piscine de 8 × 4. Excellents professionnels, qualité, rapidité et bon prix.',
+      'Ils ont dépassé toutes nos attentes. Rapport qualité-prix imbattable et très bon service client.',
     ],
   },
   contact: {
@@ -191,12 +181,10 @@ export const fr: Dictionary = {
     headingBefore: 'Votre été commence par ',
     headingEm: 'un appel',
     subtitle:
-      'Racontez-nous la piscine que vous imaginez et nous vous rendons visite sans engagement dans toute la Région de Valence. Étude du terrain, proposition de conception et devis ferme en moins de deux semaines — en français.',
+      'Racontez-nous la piscine que vous imaginez et nous vous rendons visite sans engagement dans les provinces d’Alicante et de Valence. Étude du terrain, proposition de conception et devis ferme en moins de deux semaines — en français.',
     info: {
       phoneLabel: 'Téléphone',
       emailLabel: 'E-mail',
-      addressLabel: 'Atelier & exposition',
-      address: 'Camino de la Alberca 19 · Pol. La Fuente · Dénia (Alicante)',
     },
     form: {
       heading: 'Demandez votre devis',
@@ -214,6 +202,11 @@ export const fr: Dictionary = {
       municipalityPlaceholder: 'ex. Dénia, Jávea, Gandía…',
       message: 'Quelle piscine imaginez-vous ?',
       messagePlaceholder: 'Construction neuve, rénovation, dimensions approximatives, type de terrain…',
+      privacyBefore: 'J’ai lu et j’accepte la',
+      privacyLink: 'politique de confidentialité',
+      privacyAfter: '',
+      privacyNote: 'Nous utiliserons vos données uniquement pour vous répondre et préparer le devis.',
+      privacyError: 'Vous devez accepter la politique de confidentialité.',
       submit: 'Envoyer la demande',
       sending: 'Envoi en cours…',
       genericError: 'Le message n’a pas pu être envoyé. Veuillez réessayer.',
@@ -226,6 +219,7 @@ export const fr: Dictionary = {
     tagline:
       'Constructeurs de piscines en béton dans la Région de Valence, Espagne. Le même métier, la même famille, depuis 1991.',
     copyright: 'Flipperpool · Piscines en béton dans la Région de Valence depuis 1991',
+    cookieSettings: 'Paramétrer les cookies',
     madeWith: 'Fait avec du métier, du béton et de l’eau claire',
   },
 };

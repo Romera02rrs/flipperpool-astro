@@ -3,17 +3,21 @@ import '@fontsource-variable/cormorant-garamond/index.css';
 import '@fontsource-variable/jost/index.css';
 import '../styles/global.css';
 import { LOCALES, SITE_URL, type LocaleCode } from '../i18n';
+import { BUSINESS } from '../business';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   lang: LocaleCode;
   title: string;
   description: string;
+  /** Ruta de esta página en cada idioma; por defecto, las portadas. */
+  paths?: Record<LocaleCode, string>;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, paths } = Astro.props;
+const pathFor = (code: LocaleCode) => paths?.[code] ?? LOCALES.find((l) => l.code === code)!.path;
 
-const currentLocale = LOCALES.find((l) => l.code === lang)!;
-const canonicalUrl = new URL(currentLocale.path, SITE_URL).href;
+const canonicalUrl = new URL(pathFor(lang), SITE_URL).href;
 const ogImageUrl = new URL('/og-cover.jpg', SITE_URL).href;
 const ogLocales: Record<LocaleCode, string> = { es: 'es_ES', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' };
 
@@ -23,39 +27,29 @@ const businessSchema = {
   '@type': 'HomeAndConstructionBusiness',
   '@id': `${SITE_URL}/#business`,
   name: 'Flipperpool',
-  description,
-  url: canonicalUrl,
-  telephone: '+34 966 000 191',
-  email: 'hola@flipperpool.com',
+  legalName: BUSINESS.legalName,
+  taxID: BUSINESS.taxId,
+  ...(paths ? {} : { description }),
+  url: `${SITE_URL}/`,
+  telephone: BUSINESS.phone,
+  email: BUSINESS.email,
+  sameAs: [BUSINESS.googleProfile],
   foundingDate: '1991',
   image: ogImageUrl,
   logo: new URL('/favicon.svg', SITE_URL).href,
   priceRange: '€€€',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Camino de la Alberca 19, Pol. La Fuente',
     addressLocality: 'Dénia',
     addressRegion: 'Alicante',
-    postalCode: '03700',
     addressCountry: 'ES',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 38.8408, longitude: 0.1057 },
   areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Comunidad Valenciana' },
     { '@type': 'AdministrativeArea', name: 'Alicante' },
     { '@type': 'AdministrativeArea', name: 'Valencia' },
-    { '@type': 'AdministrativeArea', name: 'Castellón' },
     { '@type': 'Place', name: 'Costa Blanca' },
   ],
   knowsLanguage: ['es', 'en', 'de', 'fr'],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-  ],
 };
 
 const websiteSchema = {
@@ -84,9 +78,9 @@ const websiteSchema = {
 
     <!-- Versiones en otros idiomas (hreflang) -->
     {LOCALES.map((locale) => (
-      <link rel="alternate" hreflang={locale.hreflang} href={new URL(locale.path, SITE_URL).href} />
+      <link rel="alternate" hreflang={locale.hreflang} href={new URL(pathFor(locale.code), SITE_URL).href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={SITE_URL + '/'} />
+    <link rel="alternate" hreflang="x-default" href={new URL(pathFor('es'), SITE_URL).href} />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
@@ -109,45 +103,9 @@ const websiteSchema = {
     <!-- Datos estructurados -->
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-57TDNTNC');
-    </script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-60251667-1" is:inline></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'UA-60251667-1');
-    </script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-57TDNTNC"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <slot />
+    <CookieConsent lang={lang} />
   </body>
 </html>

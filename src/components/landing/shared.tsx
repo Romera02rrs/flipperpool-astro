@@ -54,7 +54,7 @@ export function Counter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value); // el HTML del servidor lleva la cifra real
 
   useEffect(() => {
     if (!inView) return;
@@ -74,36 +74,6 @@ export function Counter({
     <span ref={ref}>
       {display}
       {suffix}
-    </span>
-  );
-}
-
-/** Palabras de un titular que aparecen escalonadas desde abajo. */
-export function StaggeredTitle({
-  text,
-  className,
-  delay = 0,
-}: {
-  text: string;
-  className?: string;
-  delay?: number;
-}) {
-  const words = text.split(' ');
-  return (
-    <span className={className} aria-label={text} role="heading" aria-level={1}>
-      {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: '110%' }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, delay: delay + i * 0.09, ease: EASE }}
-          >
-            {word}
-            {i < words.length - 1 ? '\u00A0' : ''}
-          </motion.span>
-        </span>
-      ))}
     </span>
   );
 }

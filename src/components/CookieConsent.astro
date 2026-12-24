@@ -1,0 +1,139 @@
+---
+import type { LocaleCode } from '../i18n';
+import { LEGAL_ROUTES } from '../i18n/legal-routes';
+
+const { lang } = Astro.props as { lang: LocaleCode };
+const TEXTS = {
+  es: { title: 'Tu privacidad', body: 'Usamos cookies opcionales de Google para medir las visitas y la publicidad. Tú decides.', more: 'Más información y ajustes', reject: 'Solo necesarias', accept: 'Aceptar todas', save: 'Guardar elección', analytics: 'Medición (Google Analytics)', ads: 'Publicidad (Google Ads)', necessary: 'Necesarias (siempre activas)' },
+  en: { title: 'Your privacy', body: 'We use optional Google cookies to measure visits and advertising. It’s up to you.', more: 'More information and settings', reject: 'Necessary only', accept: 'Accept all', save: 'Save choice', analytics: 'Measurement (Google Analytics)', ads: 'Advertising (Google Ads)', necessary: 'Necessary (always on)' },
+  de: { title: 'Ihre Privatsphäre', body: 'Wir verwenden optionale Google-Cookies, um Besuche und Werbung zu messen. Sie entscheiden.', more: 'Mehr Informationen und Einstellungen', reject: 'Nur notwendige', accept: 'Alle akzeptieren', save: 'Auswahl speichern', analytics: 'Messung (Google Analytics)', ads: 'Werbung (Google Ads)', necessary: 'Notwendig (immer aktiv)' },
+  fr: { title: 'Votre vie privée', body: 'Nous utilisons des cookies Google facultatifs pour mesurer les visites et la publicité. À vous de choisir.', more: 'En savoir plus et paramétrer', reject: 'Nécessaires uniquement', accept: 'Tout accepter', save: 'Enregistrer', analytics: 'Mesure (Google Analytics)', ads: 'Publicité (Google Ads)', necessary: 'Nécessaires (toujours actifs)' },
+};
+const t = TEXTS[lang];
+// Mismo tamaño y a un solo clic: "Aceptar todas" destaca por el relleno, sin esconder la otra opción
+const button = 'min-h-12 flex-1 basis-40 cursor-pointer rounded-full border-2 border-deep px-4 text-sm font-semibold transition-colors';
+const outline = `${button} text-deep hover:bg-mist`;
+const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
+---
+
+<section
+  id="cookie-consent"
+  role="dialog"
+  aria-labelledby="cookie-title"
+  tabindex="-1"
+  hidden
+  class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl bg-white p-5 text-ink shadow-2xl outline-none md:right-6 md:bottom-6 md:left-auto"
+>
+  <h2 id="cookie-title" class="font-display text-2xl font-semibold">{t.title}</h2>
+  <p class="mt-1 text-sm text-ink/80">
+    {t.body} <a href={LEGAL_ROUTES[lang].cookies.path} class="text-deep underline underline-offset-4">{t.more}</a>
+  </p>
+  <div data-options hidden class="mt-3 text-sm">
+    <label class="flex min-h-8 items-center gap-3"><input type="checkbox" checked disabled class="h-5 w-5" />{t.necessary}</label>
+    <label class="flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" name="analytics" class="h-5 w-5 accent-deep" />{t.analytics}</label>
+    <label class="flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" name="ads" class="h-5 w-5 accent-deep" />{t.ads}</label>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" data-action="accept" class={solid}>{t.accept}</button>
+    <button type="button" data-action="reject" class={outline}>{t.reject}</button>
+    <button type="button" data-action="save" hidden class={outline}>{t.save}</button>
+  </div>
+</section>
+
+<script>
+  // Google Tag Manager no se carga hasta que se acepta al menos una categoría
+  const KEY = 'fp_consent';
+  const GTM_ID = 'GTM-57TDNTNC';
+  const MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+  type Consent = { analytics: boolean; ads: boolean; date: number };
+
+  const box = document.querySelector<HTMLElement>('#cookie-consent')!;
+  const options = box.querySelector<HTMLElement>('[data-options]')!;
+  const input = (name: string) => box.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+  const action = (name: string) => box.querySelector<HTMLElement>(`[data-action="${name}"]`)!;
+
+  function read(): Consent | null {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Consent | null;
+      return saved && Date.now() - saved.date < MAX_AGE ? saved : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function loadTags({ analytics, ads }: Consent) {
+    if (!analytics && !ads) return;
+    const w = window as unknown as { dataLayer: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    function gtag(..._args: unknown[]) {
+      // Google exige el objeto `arguments`, no un array
+      w.dataLayer.push(arguments);
+    }
+    const state = (granted: boolean) => (granted ? 'granted' : 'denied');
+    gtag('consent', 'default', {
+      analytics_storage: state(analytics),
+      ad_storage: state(ads),
+      ad_user_data: state(ads),
+      ad_personalization: state(ads),
+    });
+    w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+    document.head.append(script);
+  }
+
+  function clearTracking() {
+    const host = location.hostname.replace(/^www\./, '');
+    for (const cookie of document.cookie.split('; ')) {
+      const name = cookie.split('=')[0];
+      if (!/^_(ga|gcl|gid|gat)/.test(name)) continue;
+      for (const domain of ['', `; domain=${host}`, `; domain=.${host}`]) {
+        document.cookie = `${name}=; max-age=0; path=/${domain}`;
+      }
+    }
+    try {
+      localStorage.removeItem('_gcl_ls');
+    } catch {}
+  }
+
+  function decide(analytics: boolean, ads: boolean) {
+    const previous = read();
+    const next = { analytics, ads, date: Date.now() };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {}
+    box.hidden = true;
+    if (previous && (previous.analytics || previous.ads)) {
+      // Ya había etiquetas cargadas: se limpian y se recarga con la nueva elección
+      if (previous.analytics !== analytics || previous.ads !== ads) {
+        clearTracking();
+        location.reload();
+      }
+      return;
+    }
+    loadTags(next);
+  }
+
+  function open(showOptions: boolean) {
+    const saved = read();
+    input('analytics').checked = saved?.analytics ?? false;
+    input('ads').checked = saved?.ads ?? false;
+    options.hidden = !showOptions;
+    action('save').hidden = !showOptions;
+    box.hidden = false;
+  }
+
+  action('accept').addEventListener('click', () => decide(true, true));
+  action('reject').addEventListener('click', () => decide(false, false));
+  action('save').addEventListener('click', () => decide(input('analytics').checked, input('ads').checked));
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('[data-cookie-settings]')) return;
+    open(true);
+    box.focus();
+  });
+
+  const saved = read();
+  if (saved) loadTags(saved);
+  else open(false);
+</script>

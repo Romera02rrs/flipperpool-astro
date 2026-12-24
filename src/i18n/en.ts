@@ -4,9 +4,9 @@ export const en: Dictionary = {
   lang: 'en',
   ogLocale: 'en_GB',
   meta: {
-    title: 'Flipperpool · Concrete Pool Builders in the Valencia Region & Costa Blanca since 1991',
+    title: 'Pool Builders in Dénia & Costa Blanca | Flipperpool',
     description:
-      'We build custom gunite (sprayed concrete) swimming pools across Alicante, Valencia and Castellón. Family-run pool builders in Dénia since 1991: new builds, renovation and maintenance. Free, no-obligation quote in English.',
+      'Custom gunite concrete pools in Alicante and Valencia. Family-run in Dénia since 1991: new builds, renovation and maintenance. Free quote in English.',
   },
   nav: {
     badge: 'since 1991',
@@ -14,7 +14,7 @@ export const en: Dictionary = {
       { href: '#legado', label: 'Legacy' },
       { href: '#servicios', label: 'Services' },
       { href: '#proceso', label: 'Process' },
-      { href: '#obras', label: 'Projects' },
+      { href: '#obras', label: 'Gallery' },
       { href: '#contacto', label: 'Contact' },
     ],
     cta: 'Get a quote',
@@ -24,13 +24,13 @@ export const en: Dictionary = {
     langAria: 'Select language',
   },
   hero: {
-    kicker: 'Concrete pools in the Valencia Region · Since 1991',
+    kicker: 'Concrete pools in Dénia, Alicante and Valencia · Since 1991',
     title1: 'The art of',
     title2: 'building water',
     subtitle:
       'Three and a half decades building custom sprayed-concrete swimming pools between Dénia, Alicante and Valencia. Every project a one-off piece, made to last for generations.',
     ctaPrimary: 'Start my pool',
-    ctaSecondary: 'View projects',
+    ctaSecondary: 'View gallery',
     scrollAria: 'Scroll down to content',
     sealText: 'Flipperpool · concrete pool builders · since 1991 ·',
   },
@@ -47,16 +47,16 @@ export const en: Dictionary = {
     tag: 'Our legacy',
     headingBefore: 'Three decades shaping water, ',
     headingEm: 'brick by brick',
-    p1: 'Flipperpool was born in Dénia in 1991 as a small family building workshop. Today we still build the same way all across the Valencia Region: pool by pool, without haste, with a gunite concrete shell and finishes that age with dignity.',
+    p1: 'Flipperpool was born in Dénia in 1991 as a small family building company. Today we still build the same way across Alicante and Valencia: pool by pool, without haste, with a gunite concrete shell and finishes that age with dignity.',
     p2: 'We don’t mass-produce or install prefabricated shells. We design every pool around the plot, the light and the life that will surround it. That’s why our pools never go out of fashion: they belong to the place.',
     stats: [
       { value: 35, suffix: '', label: 'Years of craft' },
       { value: 600, suffix: '+', label: 'Pools built' },
       { value: 3, suffix: '', label: 'Generations of craftsmen' },
-      { value: 10, suffix: '', label: 'Years structural warranty' },
+      { value: 25, suffix: '', label: 'Years structural warranty' },
     ],
-    img1Alt: 'Concrete swimming pool in a Mediterranean courtyard on the Costa Blanca built by Flipperpool',
-    img2Alt: 'Natural stone waterfall detail on a concrete pool in Alicante',
+    img1Alt: 'Rectangular pool in a white courtyard with palm trees',
+    img2Alt: 'Water cascading over a natural stone wall',
   },
   archive: {
     tag: 'From the archives',
@@ -86,23 +86,23 @@ export const en: Dictionary = {
       {
         title: 'Custom new builds',
         description:
-          'Gunite concrete pools designed from scratch in Alicante, Valencia and Castellón: ground survey, technical project, excavation, structure and finishes. The pool you imagine, built to last forever.',
+          'Gunite concrete pools designed from scratch in Alicante and Valencia: ground survey, technical project, excavation, structure and finishes. The pool you imagine, built to last forever.',
         tags: ['Gunite', 'Infinity edge', 'Skimmer'],
-        imgAlt: 'New sprayed-concrete swimming pool under construction in the Valencia Region, Spain',
+        imgAlt: 'Rectangular pool with an integrated spa and red loungers',
       },
       {
         title: 'Renovation & refurbishment',
         description:
           'We bring pools with years of history back to life: waterproofing, new glass mosaic tiling, stone copings, masonry steps and modernised installations.',
         tags: ['Glass mosaic', 'Waterproofing', 'Coping'],
-        imgAlt: 'Swimming pool renovation with glass mosaic tiling on the Costa Blanca',
+        imgAlt: 'Pool with pale stone coping beside a flower garden',
       },
       {
         title: 'Full maintenance',
         description:
           'We look after what we build. Annual maintenance plans, seasonal start-ups, water treatment and repairs, backed by the people who know every corner of your pool.',
         tags: ['Seasonal', 'Water treatment', 'Repairs'],
-        imgAlt: 'Complete swimming pool maintenance service in the province of Alicante',
+        imgAlt: 'Wooden loungers over the water of a pool',
       },
     ],
   },
@@ -116,7 +116,7 @@ export const en: Dictionary = {
       {
         title: 'Listening & design',
         description:
-          'We visit your plot anywhere in the Valencia Region, listen to how you live your summers and draw a pool that belongs to your home. Plans, render and a fixed quote, no surprises.',
+          'We visit your plot anywhere in Alicante or Valencia province, listen to how you live your summers and draw a pool that belongs to your home. Plans, render and a fixed quote, no surprises.',
       },
       {
         title: 'Excavation & structure',
@@ -141,49 +141,39 @@ export const en: Dictionary = {
     ],
   },
   gallery: {
-    tag: 'Selected projects',
-    headingBefore: 'Pools with a ',
-    headingEm: 'name of their own',
+    tag: 'Inspiration',
+    headingBefore: 'Ideas for ',
+    headingEm: 'your pool',
     subtitle:
-      'A selection of recent projects across the Valencia Region. Each one is named after the place that inspired it.',
+      'Styles, finishes and settings to help you picture yours. These are illustrative images, not our own projects.',
     works: [
-      { title: 'Patio Las Palmeras', detail: 'New build · Skimmer pool · 2023' },
-      { title: 'Villa Horizonte', detail: 'New build · Integrated spa · 2022' },
-      { title: 'Cascada del Roble', detail: 'Renovation · Natural stone · 2021' },
-      { title: 'Jardín de la Buganvilla', detail: 'Full renovation · Travertine · 2024' },
-      { title: 'Club Los Almendros', detail: 'New build · Beach entry · 2020' },
+      { title: 'Palm courtyard', detail: 'Rectangular pool' },
+      { title: 'Integrated spa', detail: 'Open water and loungers' },
+      { title: 'Waterfall', detail: 'Natural stone wall' },
+      { title: 'Among flowers', detail: 'Pale stone coping' },
+      { title: 'Lounging area', detail: 'Loungers at water level' },
     ],
-    workAlt: 'Concrete swimming pool built by Flipperpool in the Valencia Region:',
-    ctaTitle: 'The next one could be yours',
+    workAlt: 'Illustrative image:',
+    ctaTitle: 'Yours could be next',
     ctaLabel: 'Tell us your idea',
     openAria: 'Enlarge image of',
-    dialogAria: 'Enlarged project:',
+    dialogAria: 'Enlarged image:',
     closeAria: 'Close gallery',
-    prevAria: 'Previous project',
-    nextAria: 'Next project',
+    prevAria: 'Previous image',
+    nextAria: 'Next image',
   },
   testimonials: {
-    tag: 'What our clients say',
-    dotAria: 'Show testimonial',
+    tag: 'What people say on Google',
+    dotAria: 'Show review',
+    source: 'Google review',
+    note: 'Reviews from our Google profile, summarised and translated.',
+    linkLabel: 'Read them in full on Google',
     items: [
-      {
-        quote:
-          'They built our pool in 1998 and renovated it in 2023. Same people, same seriousness. Few companies like this exist: the kind that watch your children grow up around their work.',
-        author: 'The Herrero family',
-        project: 'New build 1998 · Renovation 2023',
-      },
-      {
-        quote:
-          'They asked to see the garden at different times of day before drawing anything. When they filled the pool we understood why: the water catches the entire sunset.',
-        author: 'Marta & Julián',
-        project: 'Villa Horizonte · 2022',
-      },
-      {
-        quote:
-          'On schedule and on budget to the cent. The works were clean and the result: twenty years of swimming without a single crack. We recommend them with our eyes closed.',
-        author: 'Los Almendros community',
-        project: 'Community pool · 2020',
-      },
+      'They built our pool in barely a week. Punctuality, price, quality and know-how. I would call them again without hesitation.',
+      'The best company in the sector: fast, professional, excellent service at a reasonable price.',
+      'Very reliable: they delivered what they promised. Price, deadlines… We are delighted.',
+      'I hired them to build an 8 × 4 pool. Excellent professionals, quality, speed and a good price.',
+      'They exceeded all our expectations. Unbeatable value for money and very good customer service.',
     ],
   },
   contact: {
@@ -191,12 +181,10 @@ export const en: Dictionary = {
     headingBefore: 'Your summer starts with ',
     headingEm: 'one call',
     subtitle:
-      'Tell us about the pool you imagine and we’ll visit you anywhere in the Valencia Region, no strings attached. Ground survey, design proposal and a fixed quote within two weeks — all in English.',
+      'Tell us about the pool you imagine and we’ll visit you anywhere in Alicante or Valencia province, no strings attached. Ground survey, design proposal and a fixed quote within two weeks — all in English.',
     info: {
       phoneLabel: 'Phone',
       emailLabel: 'Email',
-      addressLabel: 'Workshop & showroom',
-      address: 'Camino de la Alberca 19 · Pol. La Fuente · Dénia (Alicante)',
     },
     form: {
       heading: 'Request your quote',
@@ -214,6 +202,11 @@ export const en: Dictionary = {
       municipalityPlaceholder: 'e.g. Dénia, Jávea, Gandía…',
       message: 'What pool do you imagine?',
       messagePlaceholder: 'New build, renovation, approximate size, type of plot…',
+      privacyBefore: 'I have read and accept the',
+      privacyLink: 'privacy policy',
+      privacyAfter: '',
+      privacyNote: 'We will use your details only to reply and prepare the quote.',
+      privacyError: 'You must accept the privacy policy.',
       submit: 'Send request',
       sending: 'Sending…',
       genericError: 'The message could not be sent. Please try again.',
@@ -226,6 +219,7 @@ export const en: Dictionary = {
     tagline:
       'Concrete pool builders in the Valencia Region, Spain. The same craft, the same family, since 1991.',
     copyright: 'Flipperpool · Concrete pool builders in the Valencia Region since 1991',
+    cookieSettings: 'Cookie settings',
     madeWith: 'Made with craft, concrete and clear water',
   },
 };

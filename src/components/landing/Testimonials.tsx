@@ -1,23 +1,28 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import pool3 from '../../assets/pool-3.jpg';
+import { BUSINESS } from '../../business';
 import { useDict } from '../../i18n/context';
-import { EASE, SectionTag } from './shared';
+import { SectionTag } from './shared';
 
 export default function Testimonials() {
-  const dict = useDict();
+  const { tag, dotAria, source, note, linkLabel, items } = useDict().testimonials;
   const [active, setActive] = useState(0);
-  const items = dict.testimonials.items;
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => setActive((current) => (current + 1) % items.length), 7000);
     return () => clearInterval(id);
-  }, [items.length]);
-
-  const testimonial = items[active];
+  }, [items.length, paused, active]);
 
   return (
-    <section className="relative overflow-hidden py-28 md:py-40">
+    <section
+      className="relative overflow-hidden py-28 md:py-40"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {/* Fondo fijo tipo ventana */}
       <div
         className="absolute inset-0 bg-cover bg-fixed bg-center"
@@ -26,50 +31,62 @@ export default function Testimonials() {
       <div className="absolute inset-0 bg-abyss/80" />
 
       <div className="relative mx-auto max-w-4xl px-5 text-center md:px-10">
-        <SectionTag light>{dict.testimonials.tag}</SectionTag>
+        <SectionTag light>{tag}</SectionTag>
 
-        {/* Comillas decorativas */}
         <span aria-hidden="true" className="font-display mt-8 block text-8xl leading-none text-sky/60">
           &ldquo;
         </span>
 
-        <div className="relative min-h-[220px] md:min-h-[190px]">
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={active}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.7, ease: EASE }}
+        {/* Todas apiladas en la misma celda: la altura no salta al cambiar de reseña */}
+        <div className="grid items-center">
+          {items.map((quote, i) => (
+            <blockquote
+              key={quote}
+              aria-hidden={i !== active}
+              className={`col-start-1 row-start-1 transition-[opacity,translate,visibility] duration-700 ${
+                i === active ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-6 opacity-0'
+              }`}
             >
               <p className="font-display text-2xl leading-snug font-medium text-white italic md:text-4xl">
-                {testimonial.quote}
+                {quote}
               </p>
-              <footer className="mt-8">
-                <span className="block text-sm font-semibold tracking-[0.25em] text-sky uppercase">
-                  {testimonial.author}
-                </span>
-                <span className="mt-1 block text-xs font-light tracking-[0.2em] text-white/60 uppercase">
-                  {testimonial.project}
-                </span>
+              <footer className="mt-8 text-sm font-semibold tracking-[0.25em] text-sky uppercase">
+                {source}
               </footer>
-            </motion.blockquote>
-          </AnimatePresence>
-        </div>
-
-        {/* Selectores */}
-        <div className="mt-10 flex justify-center gap-3">
-          {items.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              aria-label={`${dict.testimonials.dotAria} ${i + 1}`}
-              className={`h-2 rounded-full transition-all duration-500 ${
-                i === active ? 'w-10 bg-sky' : 'w-2 bg-white/40 hover:bg-white/70'
-              }`}
-            />
+            </blockquote>
           ))}
         </div>
+
+        {/* Selectores: punto pequeño, zona táctil de 24 px o más */}
+        <div className="mt-8 flex justify-center gap-1">
+          {items.map((quote, i) => (
+            <button
+              key={quote}
+              onClick={() => setActive(i)}
+              aria-label={`${dotAria} ${i + 1}`}
+              aria-current={i === active}
+              className="group flex h-8 min-w-6 cursor-pointer items-center justify-center px-1"
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-500 ${
+                  i === active ? 'w-10 bg-sky' : 'w-2 bg-white/40 group-hover:bg-white/70'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-6 text-sm font-light text-white/70">
+          {note}{' '}
+          <a
+            href={BUSINESS.googleProfile}
+            target="_blank"
+            rel="noopener"
+            className="text-sky underline underline-offset-4"
+          >
+            {linkLabel}
+          </a>
+        </p>
       </div>
     </section>
   );

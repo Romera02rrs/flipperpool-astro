@@ -4,9 +4,9 @@ export const de: Dictionary = {
   lang: 'de',
   ogLocale: 'de_DE',
   meta: {
-    title: 'Flipperpool · Schwimmbadbau aus Beton in der Region Valencia & Costa Blanca seit 1991',
+    title: 'Poolbau in Dénia & an der Costa Blanca | Flipperpool',
     description:
-      'Wir bauen individuelle Pools aus Spritzbeton (Gunite) in Alicante, Valencia und Castellón. Familienbetrieb in Dénia seit 1991: Neubau nach Maß, Sanierung und Wartung. Kostenloses Angebot auf Deutsch.',
+      'Pools aus Spritzbeton nach Maß in Alicante und Valencia. Familienbetrieb in Dénia seit 1991: Neubau, Sanierung, Wartung. Kostenloses Angebot auf Deutsch.',
   },
   nav: {
     badge: 'seit 1991',
@@ -14,7 +14,7 @@ export const de: Dictionary = {
       { href: '#legado', label: 'Geschichte' },
       { href: '#servicios', label: 'Leistungen' },
       { href: '#proceso', label: 'Ablauf' },
-      { href: '#obras', label: 'Projekte' },
+      { href: '#obras', label: 'Galerie' },
       { href: '#contacto', label: 'Kontakt' },
     ],
     cta: 'Angebot',
@@ -24,13 +24,13 @@ export const de: Dictionary = {
     langAria: 'Sprache wählen',
   },
   hero: {
-    kicker: 'Betonpools in der Region Valencia · Seit 1991',
+    kicker: 'Betonpools in Dénia, Alicante und Valencia · Seit 1991',
     title1: 'Die Kunst,',
     title2: 'Wasser zu bauen',
     subtitle:
       'Seit dreieinhalb Jahrzehnten bauen wir maßgefertigte Schwimmbäder aus Spritzbeton zwischen Dénia, Alicante und Valencia. Jedes Projekt ein Unikat, gebaut für Generationen.',
     ctaPrimary: 'Mein Pool beginnt hier',
-    ctaSecondary: 'Projekte ansehen',
+    ctaSecondary: 'Galerie ansehen',
     scrollAria: 'Zum Inhalt scrollen',
     sealText: 'Flipperpool · Schwimmbadbau aus Beton · seit 1991 ·',
   },
@@ -47,16 +47,16 @@ export const de: Dictionary = {
     tag: 'Unsere Geschichte',
     headingBefore: 'Drei Jahrzehnte formen wir Wasser, ',
     headingEm: 'Stein auf Stein',
-    p1: 'Flipperpool entstand 1991 in Dénia als kleiner Familienbetrieb. Heute bauen wir noch genauso — in der ganzen Region Valencia: Pool für Pool, ohne Eile, mit einem Becken aus Spritzbeton und Oberflächen, die in Würde altern.',
+    p1: 'Flipperpool entstand 1991 in Dénia als kleiner Familienbetrieb. Heute bauen wir noch genauso — in den Provinzen Alicante und Valencia: Pool für Pool, ohne Eile, mit einem Becken aus Spritzbeton und Oberflächen, die in Würde altern.',
     p2: 'Wir fertigen nicht in Serie und montieren keine Fertigbecken. Jedes Becken entwerfen wir passend zum Grundstück, zum Licht und zum Leben, das es umgeben wird. Deshalb kommen unsere Pools nie aus der Mode: Sie gehören zum Ort.',
     stats: [
       { value: 35, suffix: '', label: 'Jahre Handwerk' },
       { value: 600, suffix: '+', label: 'Gebaute Pools' },
       { value: 3, suffix: '', label: 'Generationen Handwerker' },
-      { value: 10, suffix: '', label: 'Jahre Garantie auf den Bau' },
+      { value: 25, suffix: '', label: 'Jahre Garantie auf den Bau' },
     ],
-    img1Alt: 'Betonpool in einem mediterranen Innenhof an der Costa Blanca, gebaut von Flipperpool',
-    img2Alt: 'Naturstein-Wasserfall an einem gemauerten Pool in Alicante',
+    img1Alt: 'Rechteckiger Pool in einem weißen Innenhof mit Palmen',
+    img2Alt: 'Wasserfall an einer Natursteinmauer',
   },
   archive: {
     tag: 'Aus dem Archiv',
@@ -86,23 +86,23 @@ export const de: Dictionary = {
       {
         title: 'Neubau nach Maß',
         description:
-          'Pools aus Spritzbeton, entworfen von Grund auf — in Alicante, Valencia und Castellón: Geländeanalyse, technische Planung, Aushub, Rohbau und Ausbau. Der Pool, den Sie sich vorstellen, gebaut für immer.',
+          'Pools aus Spritzbeton, entworfen von Grund auf — in Alicante und Valencia: Geländeanalyse, technische Planung, Aushub, Rohbau und Ausbau. Der Pool, den Sie sich vorstellen, gebaut für immer.',
         tags: ['Spritzbeton', 'Überlaufpool', 'Skimmer'],
-        imgAlt: 'Neubau eines Spritzbeton-Pools in der Region Valencia, Spanien',
+        imgAlt: 'Rechteckiger Pool mit integriertem Spa und roten Liegen',
       },
       {
         title: 'Sanierung & Modernisierung',
         description:
           'Wir erwecken Pools mit Geschichte zu neuem Leben: Abdichtung, neues Glasmosaik, Natursteinabdeckungen, gemauerte Treppen und modernisierte Technik.',
         tags: ['Glasmosaik', 'Abdichtung', 'Beckenrand'],
-        imgAlt: 'Poolsanierung mit Glasmosaik an der Costa Blanca',
+        imgAlt: 'Pool mit hellen Randsteinen neben einem Blumengarten',
       },
       {
         title: 'Komplette Wartung',
         description:
           'Wir pflegen, was wir bauen. Jahreswartungsverträge, Saisonstart, Wasseraufbereitung und Reparaturen — mit der Garantie derer, die jeden Winkel Ihres Pools kennen.',
         tags: ['Saison', 'Wasserpflege', 'Reparatur'],
-        imgAlt: 'Kompletter Wartungsservice für Pools in der Provinz Alicante',
+        imgAlt: 'Holzliegen über dem Wasser eines Pools',
       },
     ],
   },
@@ -116,7 +116,7 @@ export const de: Dictionary = {
       {
         title: 'Zuhören & Entwurf',
         description:
-          'Wir besuchen Ihr Grundstück überall in der Region Valencia, hören zu, wie Sie Ihren Sommer leben, und entwerfen einen Pool, der zu Ihrem Haus gehört. Pläne, Rendering und Festpreisangebot — ohne Überraschungen.',
+          'Wir besuchen Ihr Grundstück überall in den Provinzen Alicante und Valencia, hören zu, wie Sie Ihren Sommer leben, und entwerfen einen Pool, der zu Ihrem Haus gehört. Pläne, Rendering und Festpreisangebot — ohne Überraschungen.',
       },
       {
         title: 'Aushub & Rohbau',
@@ -141,49 +141,39 @@ export const de: Dictionary = {
     ],
   },
   gallery: {
-    tag: 'Ausgewählte Projekte',
-    headingBefore: 'Pools mit ',
-    headingEm: 'eigenem Namen',
+    tag: 'Inspiration',
+    headingBefore: 'Ideen für ',
+    headingEm: 'Ihren Pool',
     subtitle:
-      'Eine Auswahl aktueller Projekte aus der Region Valencia. Jedes trägt den Namen des Ortes, der es inspiriert hat.',
+      'Stile, Oberflächen und Stimmungen für Ihren eigenen Pool. Die Bilder dienen der Illustration und zeigen keine eigenen Projekte.',
     works: [
-      { title: 'Patio Las Palmeras', detail: 'Neubau · Skimmerbecken · 2023' },
-      { title: 'Villa Horizonte', detail: 'Neubau · Integrierter Spa · 2022' },
-      { title: 'Cascada del Roble', detail: 'Sanierung · Naturstein · 2021' },
-      { title: 'Jardín de la Buganvilla', detail: 'Komplettsanierung · Travertin · 2024' },
-      { title: 'Club Los Almendros', detail: 'Neubau · Strandeinstieg · 2020' },
+      { title: 'Innenhof mit Palmen', detail: 'Rechteckiges Becken' },
+      { title: 'Integrierter Spa', detail: 'Wasserfläche und Liegen' },
+      { title: 'Wasserfall', detail: 'Natursteinmauer' },
+      { title: 'Zwischen Blumen', detail: 'Randsteine aus hellem Stein' },
+      { title: 'Ruhebereich', detail: 'Liegen auf Wasserhöhe' },
     ],
-    workAlt: 'Von Flipperpool gebauter Betonpool in der Region Valencia:',
-    ctaTitle: 'Der nächste könnte Ihrer sein',
+    workAlt: 'Beispielbild:',
+    ctaTitle: 'Ihrer könnte der nächste sein',
     ctaLabel: 'Erzählen Sie uns Ihre Idee',
     openAria: 'Bild vergrößern von',
-    dialogAria: 'Vergrößertes Projekt:',
+    dialogAria: 'Vergrößertes Bild:',
     closeAria: 'Galerie schließen',
-    prevAria: 'Vorheriges Projekt',
-    nextAria: 'Nächstes Projekt',
+    prevAria: 'Vorheriges Bild',
+    nextAria: 'Nächstes Bild',
   },
   testimonials: {
-    tag: 'Stimmen unserer Kunden',
-    dotAria: 'Referenz anzeigen',
+    tag: 'Was man auf Google sagt',
+    dotAria: 'Bewertung anzeigen',
+    source: 'Google-Bewertung',
+    note: 'Bewertungen aus unserem Google-Profil, gekürzt und übersetzt.',
+    linkLabel: 'Vollständig auf Google lesen',
     items: [
-      {
-        quote:
-          'Sie bauten unseren Pool 1998 und sanierten ihn 2023. Gleiche Menschen, gleiche Verlässlichkeit. Solche Firmen gibt es selten: solche, die Ihre Kinder rund um ihr Werk aufwachsen sehen.',
-        author: 'Familie Herrero',
-        project: 'Neubau 1998 · Sanierung 2023',
-      },
-      {
-        quote:
-          'Sie wollten den Garten zu verschiedenen Tageszeiten sehen, bevor sie etwas zeichneten. Als das Becken gefüllt war, verstanden wir warum: Das Wasser fängt den ganzen Sonnenuntergang ein.',
-        author: 'Marta & Julián',
-        project: 'Villa Horizonte · 2022',
-      },
-      {
-        quote:
-          'Termine und Budget aufs Cent genau eingehalten. Die Baustelle war sauber und das Ergebnis: zwanzig Jahre Badefreude ohne einen einzigen Riss. Wir empfehlen sie blind weiter.',
-        author: 'Eigentümergemeinschaft Los Almendros',
-        project: 'Gemeinschaftspool · 2020',
-      },
+      'Sie haben unseren Pool in nur einer Woche gebaut. Pünktlichkeit, Preis, Qualität und Können. Ich würde sie ohne Zögern wieder beauftragen.',
+      'Die beste Firma der Branche: schnell, professionell, ausgezeichneter Service zu einem vernünftigen Preis.',
+      'Sehr zuverlässig: Sie haben gehalten, was sie versprochen haben. Preis, Termine… Wir sind begeistert.',
+      'Ich habe den Bau eines 8 × 4 Pools beauftragt. Hervorragende Fachleute, Qualität, Schnelligkeit und guter Preis.',
+      'Sie haben alle unsere Erwartungen übertroffen. Unschlagbares Preis-Leistungs-Verhältnis und sehr guter Kundenservice.',
     ],
   },
   contact: {
@@ -191,12 +181,10 @@ export const de: Dictionary = {
     headingBefore: 'Ihr Sommer beginnt mit ',
     headingEm: 'einem Anruf',
     subtitle:
-      'Erzählen Sie uns von Ihrem Wunschpool — wir besuchen Sie unverbindlich in der gesamten Region Valencia. Geländeanalyse, Designvorschlag und Festpreisangebot in weniger als zwei Wochen, auf Deutsch.',
+      'Erzählen Sie uns von Ihrem Wunschpool — wir besuchen Sie unverbindlich in den Provinzen Alicante und Valencia. Geländeanalyse, Designvorschlag und Festpreisangebot in weniger als zwei Wochen, auf Deutsch.',
     info: {
       phoneLabel: 'Telefon',
       emailLabel: 'E-Mail',
-      addressLabel: 'Werkstatt & Ausstellung',
-      address: 'Camino de la Alberca 19 · Pol. La Fuente · Dénia (Alicante)',
     },
     form: {
       heading: 'Angebot anfordern',
@@ -214,6 +202,11 @@ export const de: Dictionary = {
       municipalityPlaceholder: 'z. B. Dénia, Jávea, Gandía…',
       message: 'Welchen Pool stellen Sie sich vor?',
       messagePlaceholder: 'Neubau, Sanierung, ungefähre Maße, Art des Grundstücks…',
+      privacyBefore: 'Ich habe die',
+      privacyLink: 'Datenschutzerklärung',
+      privacyAfter: ' gelesen und akzeptiere sie',
+      privacyNote: 'Wir verwenden Ihre Daten nur, um Ihnen zu antworten und das Angebot zu erstellen.',
+      privacyError: 'Bitte akzeptieren Sie die Datenschutzerklärung.',
       submit: 'Anfrage senden',
       sending: 'Wird gesendet…',
       genericError: 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
@@ -226,6 +219,7 @@ export const de: Dictionary = {
     tagline:
       'Schwimmbadbau aus Beton in der Region Valencia, Spanien. Dasselbe Handwerk, dieselbe Familie, seit 1991.',
     copyright: 'Flipperpool · Schwimmbadbau in der Region Valencia seit 1991',
+    cookieSettings: 'Cookie-Einstellungen',
     madeWith: 'Gemacht mit Handwerk, Beton und klarem Wasser',
   },
 };

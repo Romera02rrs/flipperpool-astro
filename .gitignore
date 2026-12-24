@@ -32,3 +32,6 @@ pnpm-debug.log*
 .pnpm-store/
 
 pnpm-lock.yaml
+
+# estado local de Wrangler (se regenera al compilar)
+.wrangler/
