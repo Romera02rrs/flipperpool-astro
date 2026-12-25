@@ -51,7 +51,7 @@ export const fr: Dictionary = {
     p2: 'Nous ne fabriquons pas en série et ne posons pas de coques préfabriquées. Nous dessinons chaque bassin à la mesure du terrain, de la lumière et de la vie qui l’entourera. C’est pourquoi nos piscines ne se démodent pas : elles appartiennent au lieu.',
     stats: [
       { value: 35, suffix: '', label: 'Ans de métier' },
-      { value: 600, suffix: '+', label: 'Piscines construites' },
+      { value: 1000, suffix: '+', label: 'Piscines construites' },
       { value: 3, suffix: '', label: 'Générations d’artisans' },
       { value: 10, suffix: '', label: 'Ans de garantie structurelle' },
     ],
@@ -93,7 +93,7 @@ export const fr: Dictionary = {
       {
         title: 'Rénovation & réhabilitation',
         description:
-          'Nous redonnons vie aux piscines chargées d’histoire : étanchéité, nouveaux émaux, margelles en pierre, escaliers maçonnés et installations modernisées.',
+          'Nous redonnons vie aux piscines chargées d’histoire : étanchéité, nouveaux émaux, margelles en pierre et escaliers maçonnés.',
         tags: ['Émaux', 'Étanchéité', 'Margelles'],
         imgAlt: 'Piscine aux margelles en pierre claire près d’un jardin fleuri',
       },
@@ -111,7 +111,7 @@ export const fr: Dictionary = {
     headingBefore: 'De la première visite au ',
     headingEm: 'premier bain',
     subtitle:
-      'Une méthode affinée pendant 35 ans. Environ une semaine de chantier, une communication constante et un interlocuteur unique — en français.',
+      'Une méthode affinée pendant 35 ans. Une fois le contrat signé, nous réalisons le chantier en environ une semaine, avec une communication constante et un interlocuteur unique — en français.',
     steps: [
       {
         title: 'Écoute & conception',
@@ -174,6 +174,48 @@ export const fr: Dictionary = {
       'Très sérieux : ils ont tenu leurs promesses. Prix, délais… Nous sommes ravis.',
       'J’ai fait construire une piscine de 8 × 4. Excellents professionnels, qualité, rapidité et bon prix.',
       'Ils ont dépassé toutes nos attentes. Rapport qualité-prix imbattable et très bon service client.',
+    ],
+  },
+  faq: {
+    tag: 'Questions fréquentes',
+    headingBefore: 'Ce qu’on nous demande ',
+    headingEm: 'avant de commencer',
+    items: [
+      {
+        question: 'Que fait Flipperpool et où ?',
+        answer:
+          'Flipperpool construit, rénove et entretient des piscines en béton projeté dans les provinces d’Alicante et de Valence, en Espagne. C’est une entreprise familiale de Dénia, fondée en 1991, avec plus de mille piscines construites.',
+      },
+      {
+        question: 'Combien de temps faut-il pour construire une piscine ?',
+        answer:
+          'Une fois le contrat signé, nous réalisons le chantier en environ une semaine. Avant cela, nous visitons le terrain et préparons la proposition de conception et le devis ferme en moins de deux semaines.',
+      },
+      {
+        question: 'Combien coûte une piscine en béton ?',
+        answer:
+          'Cela dépend des dimensions, du terrain et des finitions. C’est pourquoi nous visitons votre terrain sans engagement et remettons un devis ferme, sans surprises.',
+      },
+      {
+        question: 'Quelle est la garantie des piscines ?',
+        answer:
+          'Les piscines construites par Flipperpool bénéficient d’une garantie de construction de 10 ans.',
+      },
+      {
+        question: 'Que comprend la rénovation d’une piscine ?',
+        answer:
+          'Étanchéité, nouveaux émaux, margelles en pierre et escaliers maçonnés, selon les besoins de chaque piscine.',
+      },
+      {
+        question: 'Avez-vous un bureau ou un showroom ?',
+        answer:
+          'Nous n’avons pas de local ouvert au public : nous venons sur votre terrain.',
+      },
+      {
+        question: 'Quelles langues parlez-vous ?',
+        answer:
+          'Nous nous adaptons à la langue de chaque client. Écrivez-nous dans la vôtre.',
+      },
     ],
   },
   contact: {

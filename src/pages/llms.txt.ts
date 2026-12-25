@@ -1,0 +1,35 @@
+import type { APIRoute } from 'astro';
+import { BUSINESS } from '../business';
+import { LOCALES, SITE_URL, de, en, es, fr } from '../i18n';
+
+const DICTS = { es, en, de, fr };
+
+/** Resumen para asistentes de IA (llmstxt.org). Sale de los mismos textos que la web: aquí no se escribe nada a mano. */
+export const GET: APIRoute = () => {
+  const text = `# Flipperpool
+
+> ${es.meta.description}
+
+- Teléfono y WhatsApp: ${BUSINESS.phone}
+- Correo: ${BUSINESS.email}
+- Razón social: ${BUSINESS.legalName}
+
+## Servicios
+
+${es.services.items.map((s) => `- **${s.title}**: ${s.description}`).join('\n')}
+
+## ${es.faq.tag}
+
+${es.faq.items.map((f) => `### ${f.question}\n\n${f.answer}`).join('\n\n')}
+
+## Web e idiomas
+
+${LOCALES.map((l) => `- [${l.name}](${new URL(l.path, SITE_URL).href}): ${DICTS[l.code].meta.description}`).join('\n')}
+
+## Perfiles
+
+- [Instagram](${BUSINESS.instagram}): ${BUSINESS.instagramHandle}
+- [Google](${BUSINESS.googleProfile}): ficha y reseñas
+`;
+  return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

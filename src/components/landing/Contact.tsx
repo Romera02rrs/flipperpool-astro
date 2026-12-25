@@ -16,6 +16,13 @@ const ICONS: Record<string, ReactNode> = {
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </>
   ),
+  instagram: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </>
+  ),
 };
 
 const PROVINCES = [
@@ -144,6 +151,7 @@ export default function Contact() {
   const contactItems = [
     { icon: 'phone', label: dict.contact.info.phoneLabel, value: BUSINESS.phone, href: BUSINESS.phoneHref },
     { icon: 'email', label: dict.contact.info.emailLabel, value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
+    { icon: 'instagram', label: 'Instagram', value: BUSINESS.instagramHandle, href: BUSINESS.instagram, external: true },
   ];
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -236,7 +244,11 @@ export default function Contact() {
           <div className="mt-12 space-y-6">
             {contactItems.map((item, i) => (
               <Reveal key={item.label} delay={0.25 + i * 0.1}>
-                <a href={item.href} className="group flex items-center gap-5">
+                <a
+                  href={item.href}
+                  {...(item.external && { target: '_blank', rel: 'noopener' })}
+                  className="group flex items-center gap-5"
+                >
                   <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full border border-sky/30 text-sky transition-all duration-300 group-hover:bg-sky group-hover:text-ink">
                     <svg
                       viewBox="0 0 24 24"

@@ -1,7 +1,9 @@
 import logo from '../../assets/logo.svg';
+import { BUSINESS } from '../../business';
 import { useDict } from '../../i18n/context';
 import type { LocaleCode } from '../../i18n';
 import { LEGAL_DOCS, LEGAL_ROUTES } from '../../i18n/legal-routes';
+import { InstagramIcon } from './shared';
 
 export default function Footer() {
   const dict = useDict();
@@ -18,7 +20,7 @@ export default function Footer() {
         >
           <path
             d="M0,48 C240,95 480,10 720,42 C960,74 1200,20 1440,55 C1680,95 1920,10 2160,42 C2400,74 2640,20 2880,55 L2880,0 L0,0 Z"
-            fill="var(--color-ink)"
+            fill="var(--color-paper)"
           />
         </svg>
       </div>
@@ -33,6 +35,15 @@ export default function Footer() {
             <p className="max-w-xs text-center text-sm font-light text-white/50 md:text-left">
               {dict.footer.tagline}
             </p>
+            <a
+              href={BUSINESS.instagram}
+              target="_blank"
+              rel="noopener"
+              className="flex items-center gap-2.5 py-1 text-sm text-white/80 transition-colors hover:text-sky"
+            >
+              <InstagramIcon />
+              {BUSINESS.instagramHandle}
+            </a>
           </div>
 
           <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3">

@@ -8,6 +8,7 @@ import Process from './Process';
 import Gallery from './Gallery';
 import Testimonials from './Testimonials';
 import Contact from './Contact';
+import Faq from './Faq';
 import Footer from './Footer';
 import { I18nProvider } from '../../i18n/context';
 import type { Dictionary } from '../../i18n';
@@ -26,6 +27,7 @@ export default function Landing({ dict }: { dict: Dictionary }) {
         <Gallery />
         <Testimonials />
         <Contact />
+        <Faq />
         <Footer />
       </main>
     </I18nProvider>

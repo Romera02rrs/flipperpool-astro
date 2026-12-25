@@ -51,7 +51,7 @@ export const de: Dictionary = {
     p2: 'Wir fertigen nicht in Serie und montieren keine Fertigbecken. Jedes Becken entwerfen wir passend zum Grundstück, zum Licht und zum Leben, das es umgeben wird. Deshalb kommen unsere Pools nie aus der Mode: Sie gehören zum Ort.',
     stats: [
       { value: 35, suffix: '', label: 'Jahre Handwerk' },
-      { value: 600, suffix: '+', label: 'Gebaute Pools' },
+      { value: 1000, suffix: '+', label: 'Gebaute Pools' },
       { value: 3, suffix: '', label: 'Generationen Handwerker' },
       { value: 10, suffix: '', label: 'Jahre Garantie auf den Bau' },
     ],
@@ -93,7 +93,7 @@ export const de: Dictionary = {
       {
         title: 'Sanierung & Modernisierung',
         description:
-          'Wir erwecken Pools mit Geschichte zu neuem Leben: Abdichtung, neues Glasmosaik, Natursteinabdeckungen, gemauerte Treppen und modernisierte Technik.',
+          'Wir erwecken Pools mit Geschichte zu neuem Leben: Abdichtung, neues Glasmosaik, Natursteinabdeckungen und gemauerte Treppen.',
         tags: ['Glasmosaik', 'Abdichtung', 'Beckenrand'],
         imgAlt: 'Pool mit hellen Randsteinen neben einem Blumengarten',
       },
@@ -111,7 +111,7 @@ export const de: Dictionary = {
     headingBefore: 'Vom ersten Besuch zum ',
     headingEm: 'ersten Bad',
     subtitle:
-      'Eine in 35 Jahren verfeinerte Methode. Rund eine Woche Bauzeit, ständige Kommunikation und ein fester Ansprechpartner — auf Deutsch.',
+      'Eine in 35 Jahren verfeinerte Methode. Nach der Beauftragung führen wir die Bauarbeiten in rund einer Woche aus, mit ständiger Kommunikation und einem festen Ansprechpartner — auf Deutsch.',
     steps: [
       {
         title: 'Zuhören & Entwurf',
@@ -174,6 +174,48 @@ export const de: Dictionary = {
       'Sehr zuverlässig: Sie haben gehalten, was sie versprochen haben. Preis, Termine… Wir sind begeistert.',
       'Ich habe den Bau eines 8 × 4 Pools beauftragt. Hervorragende Fachleute, Qualität, Schnelligkeit und guter Preis.',
       'Sie haben alle unsere Erwartungen übertroffen. Unschlagbares Preis-Leistungs-Verhältnis und sehr guter Kundenservice.',
+    ],
+  },
+  faq: {
+    tag: 'Häufige Fragen',
+    headingBefore: 'Was man uns fragt, ',
+    headingEm: 'bevor es losgeht',
+    items: [
+      {
+        question: 'Was macht Flipperpool und wo?',
+        answer:
+          'Flipperpool baut, saniert und wartet Pools aus Spritzbeton in den Provinzen Alicante und Valencia in Spanien. Das Familienunternehmen aus Dénia wurde 1991 gegründet und hat mehr als tausend Pools gebaut.',
+      },
+      {
+        question: 'Wie lange dauert der Bau eines Pools?',
+        answer:
+          'Nach der Beauftragung führen wir die Bauarbeiten in rund einer Woche aus. Zuvor besichtigen wir das Grundstück und erstellen Designvorschlag und Festpreisangebot in weniger als zwei Wochen.',
+      },
+      {
+        question: 'Was kostet ein Betonpool?',
+        answer:
+          'Das hängt von Größe, Grundstück und Ausstattung ab. Deshalb besichtigen wir Ihr Grundstück unverbindlich und erstellen ein Festpreisangebot ohne Überraschungen.',
+      },
+      {
+        question: 'Welche Garantie haben die Pools?',
+        answer:
+          'Auf von Flipperpool gebaute Pools gibt es 10 Jahre Garantie auf die Bauausführung.',
+      },
+      {
+        question: 'Was umfasst eine Poolsanierung?',
+        answer:
+          'Abdichtung, neues Glasmosaik, Natursteinabdeckungen und gemauerte Treppen, je nach Bedarf des Pools.',
+      },
+      {
+        question: 'Gibt es ein Büro oder eine Ausstellung?',
+        answer:
+          'Wir haben keine Räume mit Publikumsverkehr: Wir kommen zu Ihrem Grundstück.',
+      },
+      {
+        question: 'Welche Sprachen sprechen Sie?',
+        answer:
+          'Wir richten uns nach der Sprache jedes Kunden. Schreiben Sie uns in Ihrer.',
+      },
     ],
   },
   contact: {

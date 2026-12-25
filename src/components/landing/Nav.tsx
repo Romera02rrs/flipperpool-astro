@@ -99,7 +99,7 @@ export default function Nav() {
         </a>
 
         {/* Enlaces escritorio */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-8 xl:flex">
           {dict.nav.links.map((link) => (
             <li key={link.href}>
               <a
@@ -135,7 +135,7 @@ export default function Nav() {
         </ul>
 
         {/* WhatsApp y menú en móvil */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
         <a
           href={BUSINESS.whatsapp}
           target="_blank"
@@ -182,7 +182,7 @@ export default function Nav() {
             animate={{ opacity: 1, clipPath: 'circle(140% at 92% 6%)' }}
             exit={{ opacity: 0, clipPath: 'circle(0% at 92% 6%)' }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-2 bg-white/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-2 bg-white/95 backdrop-blur-2xl xl:hidden"
           >
             {dict.nav.links.map((link, i) => (
               <motion.a

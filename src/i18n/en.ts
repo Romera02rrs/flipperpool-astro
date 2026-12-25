@@ -51,7 +51,7 @@ export const en: Dictionary = {
     p2: 'We don’t mass-produce or install prefabricated shells. We design every pool around the plot, the light and the life that will surround it. That’s why our pools never go out of fashion: they belong to the place.',
     stats: [
       { value: 35, suffix: '', label: 'Years of craft' },
-      { value: 600, suffix: '+', label: 'Pools built' },
+      { value: 1000, suffix: '+', label: 'Pools built' },
       { value: 3, suffix: '', label: 'Generations of craftsmen' },
       { value: 10, suffix: '', label: 'Years structural warranty' },
     ],
@@ -93,7 +93,7 @@ export const en: Dictionary = {
       {
         title: 'Renovation & refurbishment',
         description:
-          'We bring pools with years of history back to life: waterproofing, new glass mosaic tiling, stone copings, masonry steps and modernised installations.',
+          'We bring pools with years of history back to life: waterproofing, new glass mosaic tiling, stone copings and masonry steps.',
         tags: ['Glass mosaic', 'Waterproofing', 'Coping'],
         imgAlt: 'Pool with pale stone coping beside a flower garden',
       },
@@ -111,7 +111,7 @@ export const en: Dictionary = {
     headingBefore: 'From the first visit to the ',
     headingEm: 'first swim',
     subtitle:
-      'A method refined over 35 years. Around one week of works, constant communication and a single point of contact — in your language.',
+      'A method refined over 35 years. Once you hire us, we complete the works in around one week, with constant communication and a single point of contact — in your language.',
     steps: [
       {
         title: 'Listening & design',
@@ -174,6 +174,48 @@ export const en: Dictionary = {
       'Very reliable: they delivered what they promised. Price, deadlines… We are delighted.',
       'I hired them to build an 8 × 4 pool. Excellent professionals, quality, speed and a good price.',
       'They exceeded all our expectations. Unbeatable value for money and very good customer service.',
+    ],
+  },
+  faq: {
+    tag: 'Frequently asked questions',
+    headingBefore: 'What people ask us ',
+    headingEm: 'before we start',
+    items: [
+      {
+        question: 'What does Flipperpool do, and where?',
+        answer:
+          'Flipperpool builds, renovates and maintains gunite concrete swimming pools in the provinces of Alicante and Valencia, Spain. It is a family business from Dénia, founded in 1991, with more than a thousand pools built.',
+      },
+      {
+        question: 'How long does it take to build a pool?',
+        answer:
+          'Once you hire us, we complete the works in around one week. Before that, we visit your plot and prepare the design proposal and fixed quote within two weeks.',
+      },
+      {
+        question: 'How much does a concrete pool cost?',
+        answer:
+          'It depends on the size, the plot and the finishes. That is why we visit your plot with no obligation and give you a fixed quote, with no surprises.',
+      },
+      {
+        question: 'What warranty do the pools have?',
+        answer:
+          'Pools built by Flipperpool come with a 10-year construction warranty.',
+      },
+      {
+        question: 'What does a pool renovation include?',
+        answer:
+          'Waterproofing, new glass mosaic tiling, stone copings and masonry steps, depending on what each pool needs.',
+      },
+      {
+        question: 'Do you have an office or showroom to visit?',
+        answer:
+          'We have no premises open to the public: we come to your plot.',
+      },
+      {
+        question: 'Which languages do you speak?',
+        answer:
+          'We adapt to each client’s language. Write to us in yours.',
+      },
     ],
   },
   contact: {

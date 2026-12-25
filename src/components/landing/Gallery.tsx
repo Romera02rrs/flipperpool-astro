@@ -31,7 +31,7 @@ function WorkCard({
 }) {
   const dict = useDict();
   return (
-    <motion.figure
+    <motion.div
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
@@ -60,21 +60,21 @@ function WorkCard({
         }`}
       />
       {/* Velo con datos de la obra */}
-      <figcaption className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+      <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
         <span className="translate-y-4 text-[11px] font-medium tracking-[0.3em] text-sky uppercase transition-transform duration-500 group-hover:translate-y-0">
           {work.detail}
         </span>
         <span className="font-display mt-1 translate-y-4 text-2xl font-medium text-white transition-transform delay-75 duration-500 group-hover:translate-y-0 md:text-3xl">
           {work.title}
         </span>
-      </figcaption>
+      </div>
       {/* Esquina decorativa */}
       <span className="absolute top-4 right-4 flex h-10 w-10 -translate-y-2 items-center justify-center rounded-full bg-sky text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-    </motion.figure>
+    </motion.div>
   );
 }
 

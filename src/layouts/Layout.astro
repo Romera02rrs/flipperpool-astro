@@ -2,7 +2,7 @@
 import '@fontsource-variable/cormorant-garamond/index.css';
 import '@fontsource-variable/jost/index.css';
 import '../styles/global.css';
-import { LOCALES, SITE_URL, type LocaleCode } from '../i18n';
+import { LOCALES, SITE_URL, de, en, es, fr, type LocaleCode } from '../i18n';
 import { BUSINESS } from '../business';
 import CookieConsent from '../components/CookieConsent.astro';
 
@@ -21,19 +21,27 @@ const canonicalUrl = new URL(pathFor(lang), SITE_URL).href;
 const ogImageUrl = new URL('/og-cover.jpg', SITE_URL).href;
 const ogLocales: Record<LocaleCode, string> = { es: 'es_ES', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' };
 
+const services = { es, en, de, fr }[lang].services;
+const areaServed = [
+  { '@type': 'AdministrativeArea', name: 'Alicante' },
+  { '@type': 'AdministrativeArea', name: 'Valencia' },
+  { '@type': 'Place', name: 'Costa Blanca' },
+];
+
 // Datos estructurados: negocio local de construcción + sitio web
 const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   '@id': `${SITE_URL}/#business`,
   name: 'Flipperpool',
+  alternateName: 'Flipper Pool', // así figura en Google, Facebook e Instagram
   legalName: BUSINESS.legalName,
   taxID: BUSINESS.taxId,
   ...(paths ? {} : { description }),
   url: `${SITE_URL}/`,
   telephone: BUSINESS.phone,
   email: BUSINESS.email,
-  sameAs: [BUSINESS.googleProfile],
+  sameAs: [BUSINESS.googleProfile, BUSINESS.instagram],
   foundingDate: '1991',
   image: ogImageUrl,
   logo: new URL('/favicon.svg', SITE_URL).href,
@@ -44,12 +52,21 @@ const businessSchema = {
     addressRegion: 'Alicante',
     addressCountry: 'ES',
   },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Alicante' },
-    { '@type': 'AdministrativeArea', name: 'Valencia' },
-    { '@type': 'Place', name: 'Costa Blanca' },
-  ],
-  knowsLanguage: ['es', 'en', 'de', 'fr'],
+  areaServed,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: services.tag,
+    itemListElement: services.items.map(({ title, description }) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: title,
+        description,
+        areaServed,
+        provider: { '@id': `${SITE_URL}/#business` },
+      },
+    })),
+  },
 };
 
 const websiteSchema = {

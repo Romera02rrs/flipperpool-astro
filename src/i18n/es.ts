@@ -49,7 +49,7 @@ export const es = {
     p2: 'No fabricamos en serie ni instalamos prefabricados. Diseñamos cada vaso a medida del terreno, de la luz y de la vida que va a rodearlo. Por eso nuestras piscinas no pasan de moda: pertenecen al lugar.',
     stats: [
       { value: 35, suffix: '', label: 'Años de oficio' },
-      { value: 600, suffix: '+', label: 'Piscinas construidas' },
+      { value: 1000, suffix: '+', label: 'Piscinas construidas' },
       { value: 3, suffix: '', label: 'Generaciones de artesanos' },
       { value: 10, suffix: '', label: 'Años de garantía de obra' },
     ],
@@ -91,7 +91,7 @@ export const es = {
       {
         title: 'Reforma y rehabilitación',
         description:
-          'Devolvemos la vida a piscinas con años de historia: impermeabilización, cambio de gresite, coronaciones de piedra, escaleras de obra y modernización de instalaciones.',
+          'Devolvemos la vida a piscinas con años de historia: impermeabilización, cambio de gresite, coronaciones de piedra y escaleras de obra.',
         tags: ['Gresite', 'Impermeabilización', 'Coronación'],
         imgAlt: 'Piscina con coronación de piedra clara junto a un jardín con flores',
       },
@@ -109,7 +109,7 @@ export const es = {
     headingBefore: 'De la primera visita al ',
     headingEm: 'primer baño',
     subtitle:
-      'Un método pulido durante 35 años. Alrededor de una semana de obra, comunicación constante y un único interlocutor.',
+      'Un método pulido durante 35 años. Una vez contratada, hacemos la obra en alrededor de una semana, con comunicación constante y un único interlocutor.',
     steps: [
       {
         title: 'Escucha y diseño',
@@ -172,6 +172,48 @@ export const es = {
       'Muy serios: lo que prometieron, lo han cumplido. Precio, plazos… Hemos quedado encantados.',
       'Contraté la construcción de una piscina de 8 × 4. Excelentes profesionales, calidad, rapidez y buen precio.',
       'Superaron todas nuestras expectativas. Calidad-precio imbatible y muy buena atención al cliente.',
+    ],
+  },
+  faq: {
+    tag: 'Preguntas frecuentes',
+    headingBefore: 'Lo que nos preguntan ',
+    headingEm: 'antes de empezar',
+    items: [
+      {
+        question: '¿Qué hace Flipperpool y dónde trabaja?',
+        answer:
+          'Flipperpool construye, reforma y mantiene piscinas de obra de hormigón gunitado en las provincias de Alicante y Valencia. Es una empresa familiar de Dénia, fundada en 1991, con más de mil piscinas construidas.',
+      },
+      {
+        question: '¿Cuánto se tarda en construir una piscina?',
+        answer:
+          'Una vez contratada, hacemos la obra en alrededor de una semana. Antes visitamos el terreno y preparamos la propuesta de diseño y el presupuesto cerrado, en menos de dos semanas.',
+      },
+      {
+        question: '¿Cuánto cuesta una piscina de obra?',
+        answer:
+          'Depende de las medidas, el terreno y los acabados. Por eso visitamos el terreno sin compromiso y entregamos un presupuesto cerrado, sin sorpresas.',
+      },
+      {
+        question: '¿Qué garantía tienen las piscinas?',
+        answer:
+          'Las piscinas que construye Flipperpool tienen 10 años de garantía de obra.',
+      },
+      {
+        question: '¿Qué incluye la reforma de una piscina?',
+        answer:
+          'Impermeabilización, cambio de gresite, coronaciones de piedra y escaleras de obra, según lo que necesite cada piscina.',
+      },
+      {
+        question: '¿Tenéis oficina o exposición para visitar?',
+        answer:
+          'No tenemos local de atención al público: vamos nosotros a tu terreno.',
+      },
+      {
+        question: '¿En qué idiomas atendéis?',
+        answer:
+          'Nos adaptamos al idioma de cada cliente. Escríbenos en el tuyo.',
+      },
     ],
   },
   contact: {
