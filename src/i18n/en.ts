@@ -176,6 +176,19 @@ export const en: Dictionary = {
       'They exceeded all our expectations. Unbeatable value for money and very good customer service.',
     ],
   },
+  value: {
+    tag: 'An investment in your home',
+    headingBefore: 'What the pool costs, ',
+    headingEm: 'your home can give back',
+    body: 'You enjoy a pool every summer, and it also increases the value of your home. According to Fotocasa (2026), homes with a pool reach prices up to 30% higher in some Spanish cities.',
+    figures: [
+      { label: 'Your house without a pool', value: '€200,000' },
+      { label: 'Building the pool', value: '€20,000' },
+      { label: 'With a pool, up to', value: '€260,000' },
+      { label: 'Added value, up to', value: '+€60,000' },
+    ],
+    note: 'Illustrative example. Not a valuation or a quote. The 30% is the highest figure recorded by Fotocasa. The increase in value depends on the home, the location and the market.',
+  },
   faq: {
     tag: 'Frequently asked questions',
     headingBefore: 'What people ask us ',
@@ -195,6 +208,11 @@ export const en: Dictionary = {
         question: 'How much does a concrete pool cost?',
         answer:
           'It depends on the size, the plot and the finishes. That is why we visit your plot with no obligation and give you a fixed quote, with no surprises.',
+      },
+      {
+        question: 'Does a pool add value to a home?',
+        answer:
+          'Yes. A home with a pool is worth up to 30% more than a similar one without, according to the Spanish property portal Fotocasa (2026). On a €200,000 house, that is up to €60,000 more.',
       },
       {
         question: 'What warranty do the pools have?',

@@ -176,6 +176,19 @@ export const fr: Dictionary = {
       'Ils ont dépassé toutes nos attentes. Rapport qualité-prix imbattable et très bon service client.',
     ],
   },
+  value: {
+    tag: 'Un investissement dans votre maison',
+    headingBefore: 'Ce que coûte la piscine, ',
+    headingEm: 'votre maison peut vous le rendre',
+    body: 'Une piscine se savoure chaque été et, en plus, elle augmente la valeur de votre logement. Selon Fotocasa (2026), les logements avec piscine atteignent des prix jusqu’à 30\u00a0% plus élevés dans certaines villes d’Espagne.',
+    figures: [
+      { label: 'Votre maison sans piscine', value: '200 000 €' },
+      { label: 'Construire la piscine', value: '20 000 €' },
+      { label: 'Avec piscine, jusqu’à', value: '260 000 €' },
+      { label: 'Valeur ajoutée, jusqu’à', value: '+60 000 €' },
+    ],
+    note: 'Exemple indicatif. Ni estimation immobilière ni devis. Les 30\u00a0% sont le maximum relevé par Fotocasa. La valorisation dépend du logement, de l’emplacement et du marché.',
+  },
   faq: {
     tag: 'Questions fréquentes',
     headingBefore: 'Ce qu’on nous demande ',
@@ -195,6 +208,11 @@ export const fr: Dictionary = {
         question: 'Combien coûte une piscine en béton ?',
         answer:
           'Cela dépend des dimensions, du terrain et des finitions. C’est pourquoi nous visitons votre terrain sans engagement et remettons un devis ferme, sans surprises.',
+      },
+      {
+        question: 'Une piscine valorise-t-elle un logement ?',
+        answer:
+          'Oui. Un logement avec piscine vaut jusqu’à 30 % de plus qu’un bien similaire sans piscine, selon le portail immobilier espagnol Fotocasa (2026). Pour une maison à 200 000 €, c’est jusqu’à 60 000 € de plus.',
       },
       {
         question: 'Quelle est la garantie des piscines ?',

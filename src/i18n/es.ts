@@ -174,6 +174,19 @@ export const es = {
       'Superaron todas nuestras expectativas. Calidad-precio imbatible y muy buena atención al cliente.',
     ],
   },
+  value: {
+    tag: 'Una inversión en tu casa',
+    headingBefore: 'Lo que cuesta la piscina, ',
+    headingEm: 'tu casa puede devolvértelo',
+    body: 'Una piscina se disfruta cada verano y, además, aumenta el valor de tu vivienda. Según Fotocasa (2026), las viviendas con piscina alcanzan precios hasta un 30\u00a0% superiores en algunas ciudades de España.',
+    figures: [
+      { label: 'Tu casa sin piscina', value: '200.000 €' },
+      { label: 'Construir la piscina', value: '20.000 €' },
+      { label: 'Con piscina, hasta', value: '260.000 €' },
+      { label: 'Valor añadido, hasta', value: '+60.000 €' },
+    ],
+    note: 'Ejemplo orientativo. No es una tasación ni un presupuesto. El 30\u00a0% es el máximo registrado por Fotocasa. La revalorización depende de la vivienda, la ubicación y el mercado.',
+  },
   faq: {
     tag: 'Preguntas frecuentes',
     headingBefore: 'Lo que nos preguntan ',
@@ -193,6 +206,11 @@ export const es = {
         question: '¿Cuánto cuesta una piscina de obra?',
         answer:
           'Depende de las medidas, el terreno y los acabados. Por eso visitamos el terreno sin compromiso y entregamos un presupuesto cerrado, sin sorpresas.',
+      },
+      {
+        question: '¿Una piscina revaloriza la vivienda?',
+        answer:
+          'Sí. Una vivienda con piscina vale hasta un 30 % más que otra similar sin ella, según Fotocasa (2026). En una casa de 200.000 €, son hasta 60.000 € más.',
       },
       {
         question: '¿Qué garantía tienen las piscinas?',

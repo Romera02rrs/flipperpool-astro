@@ -176,6 +176,19 @@ export const de: Dictionary = {
       'Sie haben alle unsere Erwartungen übertroffen. Unschlagbares Preis-Leistungs-Verhältnis und sehr guter Kundenservice.',
     ],
   },
+  value: {
+    tag: 'Eine Investition in Ihr Haus',
+    headingBefore: 'Was der Pool kostet, ',
+    headingEm: 'kann Ihr Haus zurückgeben',
+    body: 'Einen Pool genießt man jeden Sommer, und er steigert auch den Wert Ihrer Immobilie. Laut Fotocasa (2026) erzielen Immobilien mit Pool in einigen Städten Spaniens bis zu 30\u00a0% höhere Preise.',
+    figures: [
+      { label: 'Ihr Haus ohne Pool', value: '200.000 €' },
+      { label: 'Bau des Pools', value: '20.000 €' },
+      { label: 'Mit Pool, bis zu', value: '260.000 €' },
+      { label: 'Mehrwert, bis zu', value: '+60.000 €' },
+    ],
+    note: 'Unverbindliches Beispiel. Weder Wertgutachten noch Angebot. Die 30\u00a0% sind der von Fotocasa ermittelte Höchstwert. Die Wertsteigerung hängt von Immobilie, Lage und Markt ab.',
+  },
   faq: {
     tag: 'Häufige Fragen',
     headingBefore: 'Was man uns fragt, ',
@@ -195,6 +208,11 @@ export const de: Dictionary = {
         question: 'Was kostet ein Betonpool?',
         answer:
           'Das hängt von Größe, Grundstück und Ausstattung ab. Deshalb besichtigen wir Ihr Grundstück unverbindlich und erstellen ein Festpreisangebot ohne Überraschungen.',
+      },
+      {
+        question: 'Steigert ein Pool den Wert einer Immobilie?',
+        answer:
+          'Ja. Eine Immobilie mit Pool ist laut dem spanischen Immobilienportal Fotocasa (2026) bis zu 30 % mehr wert als eine ähnliche ohne Pool. Bei einem Haus für 200.000 € sind das bis zu 60.000 € mehr.',
       },
       {
         question: 'Welche Garantie haben die Pools?',

@@ -7,6 +7,7 @@ import Services from './Services';
 import Process from './Process';
 import Gallery from './Gallery';
 import Testimonials from './Testimonials';
+import Value from './Value';
 import Contact from './Contact';
 import Faq from './Faq';
 import Footer from './Footer';
@@ -26,6 +27,7 @@ export default function Landing({ dict }: { dict: Dictionary }) {
         <Process />
         <Gallery />
         <Testimonials />
+        <Value />
         <Contact />
         <Faq />
         <Footer />
