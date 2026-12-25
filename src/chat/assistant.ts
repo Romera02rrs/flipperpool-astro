@@ -100,7 +100,7 @@ async function complete(
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${getEnv('DEEPSEEK_API_KEY')}`,
+      Authorization: `Bearer ${getEnv('IA_API_KEY')}`,
     },
     body: JSON.stringify({ model: MODEL, messages, thinking: { type: 'disabled' }, ...options }),
     signal: AbortSignal.timeout(timeout),

@@ -42,8 +42,8 @@ export const POST: APIRoute = async ({ request, url }) => {
   const text = typeof body.message === 'string' ? body.message.trim() : '';
   if (!text) return json(400, { error: 'invalid' });
   if (text.length > LIMITS.messageChars) return json(413, { error: 'too_long' });
-  if (!getEnv('DEEPSEEK_API_KEY')) {
-    console.error('Falta DEEPSEEK_API_KEY');
+  if (!getEnv('IA_API_KEY')) {
+    console.error('Falta IA_API_KEY');
     return json(503, { error: 'unavailable' });
   }
 

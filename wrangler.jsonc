@@ -21,6 +21,6 @@
 		"CHAT_LOG_EMAIL": "contacto@rubenromera.com"
 	},
 	"secrets": {
-		"required": ["GMAIL_APP_PASSWORD", "DEEPSEEK_API_KEY"]
+		"required": ["GMAIL_APP_PASSWORD", "IA_API_KEY"]
 	}
 }
