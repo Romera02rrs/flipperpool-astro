@@ -3,6 +3,9 @@ import type { LocaleCode } from './index';
 export type LegalDoc = 'notice' | 'privacy' | 'cookies';
 export const LEGAL_DOCS: LegalDoc[] = ['notice', 'privacy', 'cookies'];
 
+/** Apartado del aviso legal sobre el chat, al que enlaza el propio chat. */
+export const CHAT_LEGAL_ID = 'chat';
+
 /** Rutas y nombres de las páginas legales (sin los textos, para no cargarlos en la portada). */
 export const LEGAL_ROUTES: Record<LocaleCode, Record<LegalDoc, { path: string; label: string }>> = {
   es: {

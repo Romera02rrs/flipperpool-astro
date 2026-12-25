@@ -4,6 +4,7 @@ import '@fontsource-variable/jost/index.css';
 import '../styles/global.css';
 import { LOCALES, SITE_URL, de, en, es, fr, type LocaleCode } from '../i18n';
 import { BUSINESS } from '../business';
+import Chat from '../components/Chat';
 import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
@@ -21,7 +22,7 @@ const canonicalUrl = new URL(pathFor(lang), SITE_URL).href;
 const ogImageUrl = new URL('/og-cover.jpg', SITE_URL).href;
 const ogLocales: Record<LocaleCode, string> = { es: 'es_ES', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' };
 
-const services = { es, en, de, fr }[lang].services;
+const { services, chat } = { es, en, de, fr }[lang];
 const areaServed = [
   { '@type': 'AdministrativeArea', name: 'Alicante' },
   { '@type': 'AdministrativeArea', name: 'Valencia' },
@@ -123,6 +124,7 @@ const websiteSchema = {
   </head>
   <body>
     <slot />
+    <Chat client:idle lang={lang} t={chat} />
     <CookieConsent lang={lang} />
   </body>
 </html>

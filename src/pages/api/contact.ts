@@ -1,44 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { env } from 'cloudflare:workers';
-import tls from 'node:tls';
-import nodemailer from 'nodemailer';
-
-const SMTP_HOST = 'smtp.gmail.com';
-const SMTP_TIMEOUT_MS = 15_000;
-
-// En workerd, nodemailer >= 10 resuelve el DNS por su cuenta y se queda con una
-// IPv6 aunque la red no tenga salida IPv6 (ENETUNREACH). Abrimos el socket por
-// nombre de host para que el runtime elija una dirección alcanzable.
-function openSmtpSocket(
-  callback: (err: Error | null, socket?: { connection: tls.TLSSocket; secured: boolean }) => void,
-) {
-  const socket = tls.connect({ host: SMTP_HOST, port: 465, servername: SMTP_HOST });
-  const onError = (err: Error) => callback(err);
-  socket.setTimeout(SMTP_TIMEOUT_MS, () => socket.destroy(new Error('SMTP connection timeout')));
-  socket.once('error', onError);
-  socket.once('secureConnect', () => {
-    socket.setTimeout(0);
-    socket.removeListener('error', onError);
-    callback(null, { connection: socket, secured: true });
-  });
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
-
-function getEnv(name: string): string | undefined {
-  const fromWorker = (env as Record<string, string | undefined>)[name];
-  if (fromWorker) return fromWorker;
-  return import.meta.env[name] as string | undefined;
-}
+import { escapeHtml, getEnv, sendMail } from '../../lib/mail';
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -97,17 +60,7 @@ export const POST: APIRoute = async ({ request }) => {
     const safeMunicipio = escapeHtml(municipio.trim());
     const safeMensaje = escapeHtml(mensaje.trim());
 
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: gmailUser,
-        pass: gmailAppPassword,
-      },
-      getSocket: (_options, callback) => openSmtpSocket(callback),
-    });
-
-    const info = await transporter.sendMail({
-      from: gmailUser,
+    const info = await sendMail({
       to: recipient,
       ...(recipientCc ? { cc: recipientCc } : {}),
       replyTo: email.trim(),
