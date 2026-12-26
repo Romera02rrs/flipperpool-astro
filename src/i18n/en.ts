@@ -11,11 +11,9 @@ export const en: Dictionary = {
   nav: {
     badge: 'since 1991',
     links: [
-      { href: '#legado', label: 'Legacy' },
       { href: '#servicios', label: 'Services' },
-      { href: '#proceso', label: 'Process' },
       { href: '#obras', label: 'Gallery' },
-      { href: '#contacto', label: 'Contact' },
+      { href: '/en/pool-simulator/', label: 'Simulator' },
     ],
     cta: 'Get a quote',
     ctaMobile: 'Request a quote',
@@ -139,6 +137,16 @@ export const en: Dictionary = {
           'Filtration, lighting and home automation if you wish. We fill the pool, balance the water and hand you the keys to your summer.',
       },
     ],
+  },
+  simulator: {
+    tag: 'Simulator',
+    headingBefore: 'See how it would look ',
+    headingEm: 'in your garden',
+    body:
+      'Take a photo of your garden, choose the pool you like and put it in its place. It is free, very easy and there is no sign-up. If you like the result, send it to us and we will prepare a quote.',
+    cta: 'Try the simulator',
+    before: 'Your photo',
+    after: 'With your pool',
   },
   gallery: {
     tag: 'Inspiration',

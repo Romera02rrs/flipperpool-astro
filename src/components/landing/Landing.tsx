@@ -5,6 +5,7 @@ import Legacy from './Legacy';
 import Archive from './Archive';
 import Services from './Services';
 import Process from './Process';
+import SimulatorTeaser from './SimulatorTeaser';
 import Gallery from './Gallery';
 import Testimonials from './Testimonials';
 import Value from './Value';
@@ -25,6 +26,7 @@ export default function Landing({ dict }: { dict: Dictionary }) {
         <Archive />
         <Services />
         <Process />
+        <SimulatorTeaser />
         <Gallery />
         <Testimonials />
         <Value />

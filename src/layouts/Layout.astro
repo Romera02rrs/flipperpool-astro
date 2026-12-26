@@ -13,9 +13,11 @@ interface Props {
   description: string;
   /** Ruta de esta página en cada idioma; por defecto, las portadas. */
   paths?: Record<LocaleCode, string>;
+  /** El chat se quita donde su botón taparía los de la página. */
+  chat?: boolean;
 }
 
-const { lang, title, description, paths } = Astro.props;
+const { lang, title, description, paths, chat: showChat = true } = Astro.props;
 const pathFor = (code: LocaleCode) => paths?.[code] ?? LOCALES.find((l) => l.code === code)!.path;
 
 const canonicalUrl = new URL(pathFor(lang), SITE_URL).href;
@@ -124,7 +126,7 @@ const websiteSchema = {
   </head>
   <body>
     <slot />
-    <Chat client:idle lang={lang} t={chat} />
+    {showChat && <Chat client:idle lang={lang} t={chat} />}
     <CookieConsent lang={lang} />
   </body>
 </html>

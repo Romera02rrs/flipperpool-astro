@@ -1,0 +1,36 @@
+---
+import logo from '../assets/logo.svg';
+import { LOCALES, type LocaleCode } from '../i18n';
+
+interface Props {
+  lang: LocaleCode;
+  /** Ruta de esta página en cada idioma */
+  paths: Record<LocaleCode, string>;
+  /** Clase con el ancho máximo del contenido */
+  width?: string;
+}
+
+const { lang, paths, width = 'max-w-3xl' } = Astro.props;
+const home = LOCALES.find((l) => l.code === lang)!.path;
+---
+
+<header class="border-b border-ink/10 bg-white">
+  <div class:list={['mx-auto flex flex-wrap items-center justify-between gap-4 px-5 py-4', width]}>
+    <a href={home} class="flex items-center gap-3">
+      <img src={logo.src} alt="" width="44" height="40" />
+      <span class="font-display text-2xl font-semibold">Flipperpool</span>
+    </a>
+    <nav class="flex gap-1 text-xs font-medium uppercase">
+      {LOCALES.map((l) => (
+        <a
+          href={paths[l.code]}
+          hreflang={l.hreflang}
+          lang={l.code}
+          title={l.name}
+          aria-current={l.code === lang ? 'page' : undefined}
+          class:list={['flex h-9 min-w-9 items-center justify-center', l.code === lang ? 'font-bold text-deep' : 'text-ink/70 hover:text-deep']}
+        >{l.code}</a>
+      ))}
+    </nav>
+  </div>
+</header>

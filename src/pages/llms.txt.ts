@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { BUSINESS } from '../business';
 import { LOCALES, SITE_URL, de, en, es, fr } from '../i18n';
+import { SIMULATOR } from '../i18n/simulator';
+import { SIMULATOR_ROUTES } from '../i18n/simulator-routes';
 
 const DICTS = { es, en, de, fr };
 
@@ -21,6 +23,10 @@ ${es.services.items.map((s) => `- **${s.title}**: ${s.description}`).join('\n')}
 ## ${es.faq.tag}
 
 ${es.faq.items.map((f) => `### ${f.question}\n\n${f.answer}`).join('\n\n')}
+
+## Simulador de piscinas
+
+${LOCALES.map((l) => `- [${SIMULATOR[l.code].heading}](${new URL(SIMULATOR_ROUTES[l.code], SITE_URL).href}): ${SIMULATOR[l.code].meta.description}`).join('\n')}
 
 ## Web e idiomas
 

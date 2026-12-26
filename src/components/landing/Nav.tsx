@@ -50,6 +50,8 @@ export default function Nav() {
 
   // Sobre fondo claro (scroll o menú móvil abierto) la cabecera va en oscuro
   const dark = scrolled || open;
+  // «Servicios» se queda solo en el pie
+  const links = dict.nav.links.filter((link) => link.href !== '#servicios');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -99,8 +101,8 @@ export default function Nav() {
         </a>
 
         {/* Enlaces escritorio */}
-        <ul className="hidden items-center gap-8 xl:flex">
-          {dict.nav.links.map((link) => (
+        <ul className="hidden items-center gap-8 whitespace-nowrap xl:flex">
+          {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -184,7 +186,7 @@ export default function Nav() {
             transition={{ duration: 0.6, ease: EASE }}
             className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-2 bg-white/95 backdrop-blur-2xl xl:hidden"
           >
-            {dict.nav.links.map((link, i) => (
+            {links.map((link, i) => (
               <motion.a
                 key={link.href}
                 href={link.href}
@@ -202,7 +204,7 @@ export default function Nav() {
               onClick={() => setOpen(false)}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + dict.nav.links.length * 0.07, duration: 0.5, ease: EASE }}
+              transition={{ delay: 0.15 + links.length * 0.07, duration: 0.5, ease: EASE }}
               className="mt-6 rounded-full bg-deep px-10 py-4 text-sm font-medium tracking-[0.25em] text-white uppercase"
             >
               {dict.nav.ctaMobile}
@@ -213,7 +215,7 @@ export default function Nav() {
               aria-label={dict.nav.langAria}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + dict.nav.links.length * 0.07, duration: 0.5, ease: EASE }}
+              transition={{ delay: 0.2 + links.length * 0.07, duration: 0.5, ease: EASE }}
               className="mt-8 flex gap-3"
             >
               {LOCALES.map((locale) => (

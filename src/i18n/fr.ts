@@ -11,11 +11,9 @@ export const fr: Dictionary = {
   nav: {
     badge: 'depuis 1991',
     links: [
-      { href: '#legado', label: 'Héritage' },
       { href: '#servicios', label: 'Services' },
-      { href: '#proceso', label: 'Méthode' },
       { href: '#obras', label: 'Galerie' },
-      { href: '#contacto', label: 'Contact' },
+      { href: '/fr/simulateur-piscine/', label: 'Simulateur' },
     ],
     cta: 'Devis',
     ctaMobile: 'Demander un devis',
@@ -139,6 +137,16 @@ export const fr: Dictionary = {
           'Filtration, éclairage et domotique si vous le souhaitez. Nous remplissons, équilibrons l’eau et vous remettons les clés de votre été.',
       },
     ],
+  },
+  simulator: {
+    tag: 'Simulateur',
+    headingBefore: 'Voyez votre piscine ',
+    headingEm: 'dans votre jardin',
+    body:
+      'Photographiez votre jardin, choisissez la piscine qui vous plaît et mettez-la à sa place. C’est gratuit, très simple et sans inscription. Si le résultat vous plaît, envoyez-le-nous et nous préparons un devis.',
+    cta: 'Essayer le simulateur',
+    before: 'Votre photo',
+    after: 'Avec votre piscine',
   },
   gallery: {
     tag: 'Inspiration',

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import logo from '../assets/logo.svg';
+import PageHeader from '../components/PageHeader.astro';
 import { LOCALES, type LocaleCode } from '../i18n';
 import { LEGAL } from '../i18n/legal';
 import { LEGAL_DOCS, LEGAL_ROUTES, type LegalDoc } from '../i18n/legal-routes';
@@ -24,26 +24,7 @@ const paths = Object.fromEntries(
 ---
 
 <Layout lang={lang} title={`${page.title} | Flipperpool`} description={page.description} paths={paths}>
-  <header class="border-b border-ink/10 bg-white">
-    <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-      <a href={home} class="flex items-center gap-3">
-        <img src={logo.src} alt="" width="44" height="40" />
-        <span class="font-display text-2xl font-semibold">Flipperpool</span>
-      </a>
-      <nav class="flex gap-1 text-xs font-medium uppercase">
-        {LOCALES.map((l) => (
-          <a
-            href={paths[l.code]}
-            hreflang={l.hreflang}
-            lang={l.code}
-            title={l.name}
-            aria-current={l.code === lang ? 'page' : undefined}
-            class:list={['flex h-9 min-w-9 items-center justify-center', l.code === lang ? 'font-bold text-deep' : 'text-ink/70 hover:text-deep']}
-          >{l.code}</a>
-        ))}
-      </nav>
-    </div>
-  </header>
+  <PageHeader lang={lang} paths={paths} />
 
   <main class="legal mx-auto max-w-3xl px-5 py-12 md:py-20">
     <h1 class="font-display text-4xl font-medium md:text-6xl">{page.title}</h1>

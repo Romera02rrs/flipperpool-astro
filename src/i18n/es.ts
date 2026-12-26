@@ -13,6 +13,7 @@ export const es = {
       { href: '#servicios', label: 'Servicios' },
       //{ href: '#proceso', label: 'Proceso' },
       { href: '#obras', label: 'Galería' },
+      { href: '/simulador/', label: 'Simulador' },
       //{ href: '#contacto', label: 'Contacto' },
     ],
     cta: 'Presupuesto',
@@ -137,6 +138,16 @@ export const es = {
           'Instalación de depuración, iluminación y domótica si la deseas. Llenamos, equilibramos el agua y te entregamos las llaves de tu verano.',
       },
     ],
+  },
+  simulator: {
+    tag: 'Simulador',
+    headingBefore: 'Mira cómo quedaría ',
+    headingEm: 'en tu jardín',
+    body:
+      'Haz una foto de tu jardín, elige la piscina que te gusta y colócala en su sitio. Es gratis, muy fácil y no hace falta registrarse. Si te convence, nos la mandas y te preparamos un presupuesto.',
+    cta: 'Probar el simulador',
+    before: 'Tu foto',
+    after: 'Con tu piscina',
   },
   gallery: {
     tag: 'Inspiración',

@@ -1,5 +1,6 @@
 import { BUSINESS } from '../business';
-import { es } from '../i18n';
+import { es, SITE_URL } from '../i18n';
+import { SIMULATOR_ROUTES } from '../i18n/simulator-routes';
 import { getEnv } from '../lib/mail';
 import { extractContact } from './contact-data';
 import type { Conversation, Message } from './emails';
@@ -57,6 +58,8 @@ Historia: ${es.legacy.p1} ${es.legacy.p2}
 
 Preguntas frecuentes:
 ${es.faq.items.map((f) => `- ${f.question} ${f.answer}`).join('\n')}
+
+Simulador: en la web hay una página gratuita donde el visitante diseña su piscina y la ve sobre una foto de su jardín. La imagen es orientativa. Si quiere hacerse una idea de cómo quedaría, dale la dirección de su idioma: ${Object.entries(SIMULATOR_ROUTES).map(([code, path]) => `${code}: ${SITE_URL}${path}`).join(', ')}.
 
 Tras recibir una solicitud, el equipo se pone en contacto en menos de 48 horas para concertar la visita.`;
 

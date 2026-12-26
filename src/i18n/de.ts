@@ -11,11 +11,9 @@ export const de: Dictionary = {
   nav: {
     badge: 'seit 1991',
     links: [
-      { href: '#legado', label: 'Geschichte' },
       { href: '#servicios', label: 'Leistungen' },
-      { href: '#proceso', label: 'Ablauf' },
       { href: '#obras', label: 'Galerie' },
-      { href: '#contacto', label: 'Kontakt' },
+      { href: '/de/pool-simulator/', label: 'Simulator' },
     ],
     cta: 'Angebot',
     ctaMobile: 'Angebot anfordern',
@@ -139,6 +137,16 @@ export const de: Dictionary = {
           'Filtertechnik, Beleuchtung und auf Wunsch Smart-Home-Steuerung. Wir befüllen das Becken, stellen das Wasser ein und übergeben Ihnen die Schlüssel zu Ihrem Sommer.',
       },
     ],
+  },
+  simulator: {
+    tag: 'Simulator',
+    headingBefore: 'So sähe Ihr Pool ',
+    headingEm: 'in Ihrem Garten aus',
+    body:
+      'Fotografieren Sie Ihren Garten, wählen Sie Ihren Pool und setzen Sie ihn an die richtige Stelle. Kostenlos, ganz einfach und ohne Anmeldung. Gefällt Ihnen das Ergebnis, schicken Sie es uns und wir erstellen ein Angebot.',
+    cta: 'Simulator ausprobieren',
+    before: 'Ihr Foto',
+    after: 'Mit Ihrem Pool',
   },
   gallery: {
     tag: 'Inspiration',

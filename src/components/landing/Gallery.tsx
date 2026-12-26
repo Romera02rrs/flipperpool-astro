@@ -220,7 +220,7 @@ export default function Gallery() {
   const works: Work[] = dict.gallery.works.map((text, i) => ({ ...text, ...WORK_MEDIA[i] }));
 
   return (
-    <section id="obras" className="relative bg-paper pb-24 md:pb-32">
+    <section id="obras" className="relative bg-paper py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <div className="mb-14 flex flex-col items-start justify-between gap-6 md:mb-20 md:flex-row md:items-end">
           <div>

@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LOCALES, type LocaleCode } from '../i18n';
+import { LEGAL } from '../i18n/legal';
+import { LEGAL_DOCS, LEGAL_ROUTES } from '../i18n/legal-routes';
+import { SIMULATOR } from '../i18n/simulator';
+import { SIMULATOR_ROUTES } from '../i18n/simulator-routes';
+import PageHeader from './PageHeader.astro';
+import Simulator from './simulator/Simulator';
+
+const { lang } = Astro.props as { lang: LocaleCode };
+const t = SIMULATOR[lang];
+const home = LOCALES.find((l) => l.code === lang)!.path;
+---
+
+<Layout lang={lang} title={t.meta.title} description={t.meta.description} paths={SIMULATOR_ROUTES} chat={false}>
+  <PageHeader lang={lang} paths={SIMULATOR_ROUTES} width="max-w-7xl md:px-8" />
+  <main>
+    <div class="mx-auto max-w-7xl px-4 pt-6 pb-3 md:px-8 md:pt-8">
+      <h1 class="font-display text-3xl leading-tight font-medium md:text-5xl">{t.heading}</h1>
+      <p class="mt-2 text-lg leading-snug md:text-xl">{t.intro}</p>
+    </div>
+    <Simulator client:load lang={lang} t={t} />
+  </main>
+  <footer class="border-t border-ink/10 pb-24 lg:pb-0">
+    <nav class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-5 py-6 text-base md:px-8">
+      <a href={home} class="text-deep">← {LEGAL[lang].back}</a>
+      {LEGAL_DOCS.map((d) => <a href={LEGAL_ROUTES[lang][d].path} class="hover:text-deep">{LEGAL_ROUTES[lang][d].label}</a>)}
+    </nav>
+  </footer>
+</Layout>
