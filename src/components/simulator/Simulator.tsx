@@ -266,8 +266,8 @@ export default function Simulator({ lang, t }: { lang: LocaleCode; t: SimulatorT
       className="mx-auto max-w-7xl px-4 pb-32 md:px-8 lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pb-12"
     >
       {/* La imagen, siempre a la vista. No se fija en pantallas muy bajas ni, en el móvil, al rellenar el formulario:
-          con el teclado abierto lo taparía todo */}
-      <div className={`sticky top-0 z-10 -mx-4 bg-paper px-4 py-2 [--stage:42dvh] md:-mx-8 md:px-8 lg:top-4 lg:mx-0 lg:px-0 lg:[--stage:80dvh] [@media(max-height:480px)]:static ${quoting ? 'max-lg:static' : ''}`}>
+          con el teclado abierto lo taparía todo. En svh, para que no cambie de tamaño al esconderse la barra del navegador */}
+      <div className={`sticky top-0 z-10 -mx-4 bg-paper px-4 py-2 [--stage:42svh] md:-mx-8 md:px-8 lg:top-4 lg:mx-0 lg:px-0 lg:[--stage:80svh] [@media(max-height:480px)]:static ${quoting ? 'max-lg:static' : ''}`}>
         <div
           className="relative mx-auto overflow-hidden rounded-2xl bg-mist shadow-lg shadow-ink/15"
           style={{ aspectRatio: aspect, width: `min(100%, calc(var(--stage) * ${aspect}))` }}

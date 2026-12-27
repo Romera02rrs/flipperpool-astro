@@ -159,9 +159,12 @@ export class PoolScene {
 
   /** Tamaño en píxeles reales del lienzo. */
   resize(width: number, height: number) {
+    const { width: before, height: tall } = this.renderer.domElement;
+    if (width === before && height === tall) return;
     this.renderer.setPixelRatio(1);
     this.renderer.setSize(width, height, false);
-    this.invalidate();
+    // Cambiar el tamaño borra el lienzo: sin esperar al siguiente fotograma, o parpadea
+    this.render();
   }
 
   start() {
