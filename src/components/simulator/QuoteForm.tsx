@@ -70,7 +70,7 @@ export default function QuoteForm({
 
   if (state === 'sent') {
     return (
-      <div role="status" className="mt-8 rounded-2xl bg-mist p-6">
+      <div role="status" className="mt-8 rounded-2xl border-2 border-deep bg-mist p-6">
         <h3 className="font-display text-3xl font-semibold text-deep">{t.form.sentTitle}</h3>
         <p className="mt-3 text-xl">{t.form.sentBody}</p>
       </div>
