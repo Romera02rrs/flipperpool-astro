@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "start_url": "https://cys-piscinasmarinaalta.com/",
+    "canonical_host": "cys-piscinasmarinaalta.com",
+    "pages_crawled": 4,
+    "max_pages": 30,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 0,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 4
+    },
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "duplicate_h1s": [],
+    "missing_titles": [],
+    "missing_descriptions": [
+      "https://cys-piscinasmarinaalta.com/aviso-legal",
+      "https://cys-piscinasmarinaalta.com/politica-de-cookies-ue",
+      "https://cys-piscinasmarinaalta.com/politica-de-privacidad"
+    ],
+    "thin_pages_under_300w": [],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://cys-piscinasmarinaalta.com/",
+        "inlinks": 3
+      },
+      {
+        "url": "https://cys-piscinasmarinaalta.com/aviso-legal",
+        "inlinks": 3
+      },
+      {
+        "url": "https://cys-piscinasmarinaalta.com/politica-de-cookies-ue",
+        "inlinks": 3
+      },
+      {
+        "url": "https://cys-piscinasmarinaalta.com/politica-de-privacidad",
+        "inlinks": 3
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://cys-piscinasmarinaalta.com/",
+        "inlinks": 3
+      },
+      {
+        "url": "https://cys-piscinasmarinaalta.com/aviso-legal",
+        "inlinks": 3
+      },
+      {
+        "url": "https://cys-piscinasmarinaalta.com/politica-de-cookies-ue",
+        "inlinks": 3
+      },
+      {
+        "url": "https://cys-piscinasmarinaalta.com/politica-de-privacidad",
+        "inlinks": 3
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://cys-piscinasmarinaalta.com/",
+      "final_url": "https://cys-piscinasmarinaalta.com/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Empresa de construcci\u00f3n y reformas de piscinas | Marina Alta",
+      "title_len": 60,
+      "meta_description": "Somos una empresa de construcci\u00f3n y reformas de piscinas en Denia, con experiencia desde 2005. \u00a1Cont\u00e1ctanos y haz realidad tu piscina ideal!",
+      "desc_len": 140,
+      "h1": [
+        "EMPRESA DE CONSTRUCCI\u00d3N Y REFORMAS DE PISCINAS EN DENIA"
+      ],
+      "h1_count": 1,
+      "word_count": 1860,
+      "canonical": "https://cys-piscinasmarinaalta.com/",
+      "inlinks": 3,
+      "outlinks": 3,
+      "images_total": 20,
+      "images_content_total": 17,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "HomeAndConstructionBusiness",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://cys-piscinasmarinaalta.com/aviso-legal",
+      "final_url": "https://cys-piscinasmarinaalta.com/aviso-legal",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Aviso Legal - PISCINAS MARINA ALTA | Construcci\u00f3n de piscinas en Denia. Instalaci\u00f3n y rehabilitaci\u00f3n de piscinas en Denia",
+      "title_len": 121,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 3164,
+      "canonical": null,
+      "inlinks": 3,
+      "outlinks": 3,
+      "images_total": 2,
+      "images_content_total": 1,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "HomeAndConstructionBusiness",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://cys-piscinasmarinaalta.com/politica-de-cookies-ue",
+      "final_url": "https://cys-piscinasmarinaalta.com/politica-de-cookies-ue",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pol\u00edtica de cookies (UE) - PISCINAS MARINA ALTA | Construcci\u00f3n de piscinas en Denia. Instalaci\u00f3n y rehabilitaci\u00f3n de piscinas en Denia",
+      "title_len": 134,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [
+        "Pol\u00edtica de cookies (UE)"
+      ],
+      "h1_count": 1,
+      "word_count": 1299,
+      "canonical": null,
+      "inlinks": 3,
+      "outlinks": 3,
+      "images_total": 2,
+      "images_content_total": 1,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "HomeAndConstructionBusiness",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://cys-piscinasmarinaalta.com/politica-de-privacidad",
+      "final_url": "https://cys-piscinasmarinaalta.com/politica-de-privacidad",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pol\u00edtica de Privacidad - PISCINAS MARINA ALTA | Construcci\u00f3n de piscinas en Denia. Instalaci\u00f3n y rehabilitaci\u00f3n de piscinas en Denia",
+      "title_len": 132,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 1213,
+      "canonical": null,
+      "inlinks": 3,
+      "outlinks": 3,
+      "images_total": 2,
+      "images_content_total": 1,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "HomeAndConstructionBusiness",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

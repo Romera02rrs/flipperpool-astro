@@ -1,0 +1,41 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://flipperpool.com/#business",
+  "name": "Flipperpool",
+  "alternateName": "Flipper Pool",
+  "legalName": "Construcciones y Promociones Criferro, S.L.",
+  "taxID": "B53209227",
+  "url": "https://flipperpool.com/",
+  "telephone": "+34 661 260 491",
+  "email": "info@flipperpool.com",
+  "foundingDate": "1991",
+  "image": "https://flipperpool.com/og-cover.jpg",
+  "logo": "https://flipperpool.com/favicon.svg",
+  "priceRange": "€€€",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dénia",
+    "addressRegion": "Alicante",
+    "addressCountry": "ES"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Alicante"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Valencia"
+    },
+    {
+      "@type": "Place",
+      "name": "Costa Blanca"
+    }
+  ],
+  "sameAs": [
+    "https://maps.app.goo.gl/xeCfpgNC7hsDHwUD7",
+    "https://www.facebook.com/piscinasflipperpool/",
+    "https://www.instagram.com/flipper_pool/"
+  ]
+}

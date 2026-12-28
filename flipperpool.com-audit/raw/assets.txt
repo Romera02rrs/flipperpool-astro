@@ -1,0 +1,15 @@
+/_astro/Landing.CoiJPUak.js
+/_astro/client.D8MJXIhW.js
+/_astro/hero-poster.Bs6zY5A5.webp
+/_astro/hero-video.BNMVP6Su.mp4
+/_astro/hero-video.oLTJRCgi.webm
+/_astro/logo.B5K1pkB8.css
+/_astro/logo.CE79UDsI.svg
+/_astro/periodico.DBpCx696.jpeg
+/_astro/pool-1.D0xIp_iE.jpg
+/_astro/pool-2.C3k5Z0lr.jpg
+/_astro/pool-3.CwnYxYb4.jpg
+/_astro/pool-4.DaiTvb7T.jpg
+/_astro/pool-5.BaQiRNyE.jpg
+/favicon.svg
+/og-cover.jpg

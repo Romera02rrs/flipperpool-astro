@@ -1,0 +1,1106 @@
+{
+  "meta": {
+    "domain": "flipperpool.com",
+    "url": "https://flipperpool.com/",
+    "audit_date": "2026-12-25",
+    "pages_crawled": 16,
+    "html_pages": 16,
+    "sitemap_urls": 16,
+    "data_sources": [
+      "render_page",
+      "crawl_site",
+      "transport_check",
+      "page_checks",
+      "agentic_check",
+      "Lighthouse 13.8.0 (local)",
+      "Playwright",
+      "WebSearch",
+      "código del repositorio"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "DataForSEO",
+      "Bing Webmaster",
+      "Common Crawl"
+    ]
+  },
+  "summary": {
+    "health_score": 69.3,
+    "business_type": "Negocio local de servicios: construcción de piscinas en Dénia",
+    "top_findings": [
+      "No hay obras reales: la galería avisa de que las fotos no son propias",
+      "Una sola página intenta posicionar todos los servicios",
+      "Nombre, dirección y teléfono no coinciden entre fichas",
+      "La web no salió en ninguna de las 12 búsquedas; falta confirmarlo en Search Console"
+    ],
+    "quick_wins": [
+      "Decidir si se permite el uso por IA y, en ese caso, quitar el robots.txt gestionado",
+      "Verificar el dominio en Search Console y Bing, enviar el sitemap e inspeccionar las 4 portadas",
+      "Unificar nombre, dirección y teléfono en Google, Facebook, QDQ y Piscinas.com",
+      "Revisar la zona de servicio de la ficha de Google",
+      "Redirigir www al dominio principal",
+      "Poner reseñas literales con nombre y fecha",
+      "Aclarar qué incluye la semana de obra",
+      "Liberar el botón principal del aviso de cookies en móvil",
+      "Publicar los datos estructurados nuevos y añadir HSTS"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 84,
+      "weight": 22,
+      "what_works": [
+        "16 de 16 URLs responden 200 y coinciden con las 16 del sitemap",
+        "HTML completo desde servidor (928 palabras sin JavaScript)",
+        "Canonical y hreflang recíprocos (es, en, de, fr, x-default)",
+        "HTTP a HTTPS en un solo salto 301; TLS 1.3; los 404 son reales"
+      ],
+      "findings": [
+        {
+          "title": "www.flipperpool.com no redirige a flipperpool.com",
+          "severity": "Medium",
+          "description": "https://www.flipperpool.com/ responde 200 con la misma web. La canonical apunta a la versión sin www, lo que mitiga el duplicado, pero no sustituye a la redirección.",
+          "recommendation": "Crear en Cloudflare una Redirect Rule 301 de www.flipperpool.com/* a https://flipperpool.com/$1. El fichero _redirects solo casa rutas, no dominios, así que no sirve para esto.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -sI https://www.flipperpool.com/ devuelve 301 con Location https://flipperpool.com/"
+        },
+        {
+          "title": "Falta la cabecera HSTS",
+          "severity": "Low",
+          "description": "La respuesta HTTPS no envía Strict-Transport-Security. Es higiene de seguridad, no un factor de posicionamiento demostrado.",
+          "recommendation": "Añadir 'Strict-Transport-Security: max-age=31536000' a public/_headers.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -sI https://flipperpool.com/ muestra strict-transport-security"
+        },
+        {
+          "title": "El sitemap no relaciona las traducciones legales",
+          "severity": "Low",
+          "description": "Aviso legal y privacidad tienen slugs distintos por idioma y el plugin de sitemap no los empareja. El hreflang del HTML sí es correcto, por lo que el impacto es mínimo.",
+          "recommendation": "No hacer nada, o excluir las legales del sitemap.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Revisar sitemap-0.xml"
+        },
+        {
+          "title": "Las URLs sin barra final redirigen con 307",
+          "severity": "Info",
+          "description": "/en y /aviso-legal responden 307 hacia la versión con barra. Los enlaces internos ya usan la barra final.",
+          "recommendation": "Sin acción; usar siempre la barra final en enlaces externos.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -sI https://flipperpool.com/en"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 55,
+      "weight": 23,
+      "what_works": [
+        "Historia propia y verificable: el anuncio de prensa de 1991",
+        "Textos sin relleno (content_quality 87/100)",
+        "Las fotos de la galería se declaran ilustrativas, sin engañar"
+      ],
+      "findings": [
+        {
+          "title": "No hay ni una obra propia en la web",
+          "severity": "High",
+          "description": "La web afirma más de 600 piscinas construidas, pero la galería dice literalmente 'Son imágenes ilustrativas, no obras nuestras'. Es la mayor carencia de confianza para un cliente y de experiencia demostrable para Google.",
+          "recommendation": "Publicar de 6 a 10 obras reales con fotos, municipio, medidas, acabado, año y plazo. Pedir permiso a los propietarios.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "La galería muestra obras con municipio y año, y desaparece el aviso de imágenes ilustrativas"
+        },
+        {
+          "title": "Reseñas resumidas y sin autor",
+          "severity": "Medium",
+          "description": "Las cinco citas se presentan como reseñas de Google 'resumidas', sin nombre, fecha ni nota. Un texto parafraseado entre comillas pierde valor como prueba.",
+          "recommendation": "Usar el texto literal con nombre y fecha tal como aparece en la ficha, enlazando a ella.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Cada cita coincide palabra por palabra con la ficha de Google"
+        },
+        {
+          "title": "Sin precios orientativos ni preguntas frecuentes",
+          "severity": "High",
+          "description": "Las búsquedas de precio las ocupan Habitissimo, Cronoshare e Idealista con cifras genéricas. La web no da ningún rango, ni habla de licencias.",
+          "recommendation": "Crear una página de precios con rangos reales por medida y qué incluye, más preguntas frecuentes sobre licencia, plazo y garantía.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "La página existe y Search Console registra impresiones para consultas con 'precio' o 'cuánto cuesta'"
+        },
+        {
+          "title": "'Alrededor de una semana de obra' necesita contexto",
+          "severity": "Medium",
+          "description": "El proceso incluye excavación, ferrallado, gunitado, gresite, coronación y puesta en marcha. Una reseña respalda el plazo, pero sin explicar qué cubre esa semana puede restar credibilidad.",
+          "recommendation": "Aclarar qué fases entran en la semana y qué queda aparte, como la licencia, el curado o el llenado.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "El texto del proceso especifica el alcance del plazo"
+        },
+        {
+          "title": "'35 años de oficio' caduca en 2027",
+          "severity": "Low",
+          "description": "La cifra está escrita a mano en los cuatro idiomas y la empresa data de 1991.",
+          "recommendation": "Calcularla desde 1991 o escribir 'desde 1991'.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "grep de '35' en src/i18n"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 62,
+      "weight": 20,
+      "what_works": [
+        "Título (50 caracteres) y descripción (145) correctos y únicos por idioma",
+        "Un solo H1 con la palabra clave y jerarquía sin saltos",
+        "47 comprobaciones on-page sin fallos en la portada española"
+      ],
+      "findings": [
+        {
+          "title": "Una sola página para todas las búsquedas",
+          "severity": "High",
+          "description": "Quitando las 12 legales, hay 4 URLs: la misma portada en 4 idiomas. Obra nueva, reforma, mantenimiento, precios y municipios compiten dentro de una única página, y el menú solo enlaza a anclas.",
+          "recommendation": "Crear páginas propias para construcción, reforma y mantenimiento, y después precios y obras. Empezar en español; traducir lo que funcione.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Search Console muestra impresiones repartidas entre las URLs nuevas a los 60-90 días"
+        },
+        {
+          "title": "El aviso de cookies tapa el botón principal en móvil",
+          "severity": "Medium",
+          "description": "En la captura móvil de la primera visita, el banner cubre parte de 'Empezar mi piscina' y todo lo que hay debajo.",
+          "recommendation": "Compactar el banner en móvil, manteniendo aceptar y rechazar al mismo nivel, o subir el bloque del botón.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Nueva captura móvil con el botón visible entero"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 74,
+      "weight": 10,
+      "what_works": [
+        "HomeAndConstructionBusiness y WebSite válidos en todas las páginas",
+        "Datos centralizados en src/business.ts"
+      ],
+      "findings": [
+        {
+          "title": "Dirección sin calle en los datos estructurados",
+          "severity": "Info",
+          "description": "PostalAddress solo lleva Dénia, Alicante y España, sin calle ni código postal. La dirección legal sí se publica en el aviso legal.",
+          "recommendation": "Dejarlo así: el propietario confirma que no hay local abierto al público y prefiere no mostrar la calle. Ocultarla también en la ficha de Google.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validar en validator.schema.org y en Rich Results Test"
+        },
+        {
+          "title": "Servicios y perfiles sin marcar",
+          "severity": "Low",
+          "description": "No hay marcado Service para los tres servicios, ni alternateName 'Flipper Pool', ni Facebook en sameAs.",
+          "recommendation": "Aplicar fixes/01 y fixes/02 tras confirmar los datos. No garantiza resultados enriquecidos; ayuda a identificar la empresa.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Los nodos aparecen en validator.schema.org"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 93,
+      "weight": 10,
+      "what_works": [
+        "Lighthouse móvil 100 en 3 de 3 pasadas: LCP 1,1 s, TBT 0 ms, CLS 0,002",
+        "Escritorio 100, con LCP 0,3 s",
+        "Recursos con caché de un año"
+      ],
+      "findings": [
+        {
+          "title": "La portada descarga 2,8 MB en móvil",
+          "severity": "Medium",
+          "description": "1.988 KiB son ahorrables en imágenes, según Lighthouse. No penaliza el LCP, pero sí el consumo de datos. pool-3.jpg (299 kB) se carga de entrada como fondo CSS de las reseñas.",
+          "recommendation": "Servir imágenes adaptadas al tamaño y cargar el fondo de reseñas en diferido.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Lighthouse móvil por debajo de 1.000 KiB en total"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 60,
+      "weight": 10,
+      "what_works": [
+        "Contenido legible sin JavaScript",
+        "Buscadores de IA como OAI-SearchBot y PerplexityBot no bloqueados",
+        "CLS y nombres accesibles correctos"
+      ],
+      "findings": [
+        {
+          "title": "La empresa figura con datos distintos según el sitio",
+          "severity": "High",
+          "description": "La web usa 'Flipperpool'; Google Maps, Facebook y QDQ usan 'Flipper Pool'. QDQ indica Calle Hermita 41, un fragmento de búsqueda menciona Calle Sertori 22 y el aviso legal dice Calle Espigol 14. Facebook aparece con otro teléfono, +34 673 45 98 21.",
+          "recommendation": "Elegir un nombre, una dirección y un teléfono, y corregir primero Google, luego Facebook, QDQ y Piscinas.com.",
+          "effort": "Medium",
+          "surface": "Off-Site Accounts",
+          "verify_check": "Las cuatro fichas muestran exactamente los mismos datos y enlazan a flipperpool.com"
+        },
+        {
+          "title": "La web no aparece en las búsquedas comprobadas",
+          "severity": "High",
+          "description": "En 12 búsquedas con WebSearch, incluida una limitada al dominio, no salió ninguna URL de flipperpool.com. Sí salieron su Facebook y directorios. Es un buscador intermediario: no demuestra que Google no la tenga indexada.",
+          "recommendation": "Verificar el dominio en Search Console, enviar el sitemap e inspeccionar las 4 portadas. Hacer lo mismo en Bing.",
+          "effort": "Low",
+          "surface": "Off-Site Accounts",
+          "verify_check": "La inspección de URL en Search Console dice 'La URL está en Google'"
+        },
+        {
+          "title": "Las tarjetas de la galería fallan en accesibilidad para agentes",
+          "severity": "Low",
+          "description": "Lighthouse Agentic Browsing da 1/2: figure con role=button no es un rol válido.",
+          "recommendation": "Mantener figure y poner dentro un button real.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Lighthouse Agentic Browsing pasa a 2/2"
+        },
+        {
+          "title": "Cloudflare bloquea Google-Extended y otros rastreadores de IA",
+          "severity": "Medium",
+          "description": "El robots.txt publicado bloquea GPTBot, ClaudeBot y Google-Extended, entre otros. No está en el repositorio: lo añade Cloudflare. Según la documentación de Google, Google-Extended controla también si Gemini puede usar la web para fundamentar sus respuestas. No afecta a Google Search.",
+          "recommendation": "Si se quiere aparecer en asistentes de IA, desactivar el robots.txt gestionado en Cloudflare. A cambio, el contenido también podrá usarse para entrenar modelos: es decisión del propietario.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "https://flipperpool.com/robots.txt ya no contiene Google-Extended con Disallow"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 62,
+      "weight": 5,
+      "what_works": [
+        "12 de 12 imágenes de contenido con texto alternativo",
+        "Ancho y alto declarados, y carga diferida"
+      ],
+      "findings": [
+        {
+          "title": "JPEG de 1920 px sin srcset ni WebP",
+          "severity": "Medium",
+          "description": "pool-1.jpg pesa 965 kB y se muestra a 268 px de ancho en móvil; pool-4.jpg, 618 kB. Ninguna foto ofrece variantes.",
+          "recommendation": "Generar WebP o AVIF a 480, 800 y 1200 px y añadir srcset y sizes. Con React, usar getImage() en la página .astro y pasar el resultado como prop.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "image-delivery-insight sin ahorro relevante en Lighthouse"
+        },
+        {
+          "title": "Las mismas cinco fotos se repiten",
+          "severity": "Low",
+          "description": "Las fotos de servicios e historia se reutilizan en la galería, y la imagen para redes es la misma pool-2.jpg.",
+          "recommendation": "Sustituirlas por obras propias a medida que se tengan.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Fotos distintas por sección"
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Volumen, dificultad numérica y posición sin medir. La oportunidad es una valoración cualitativa.",
+    "items": [
+      {
+        "keyword": "Flipperpool",
+        "cluster": "Marca",
+        "intent": "Navigational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Unificar nombre y verificar indexación",
+        "target_url": "https://flipperpool.com/"
+      },
+      {
+        "keyword": "construcción de piscinas de obra en Dénia",
+        "cluster": "Obra nueva",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Crear página",
+        "target_url": "https://flipperpool.com/construccion-piscinas/"
+      },
+      {
+        "keyword": "empresa de piscinas Dénia",
+        "cluster": "Obra nueva",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Portada y ficha de Google",
+        "target_url": "https://flipperpool.com/"
+      },
+      {
+        "keyword": "piscinas gunitado Alicante",
+        "cluster": "Obra nueva",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Crear página",
+        "target_url": "https://flipperpool.com/construccion-piscinas/"
+      },
+      {
+        "keyword": "piscinas de obra Jávea",
+        "cluster": "Obra nueva",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Sección con obras reales de la zona",
+        "target_url": "https://flipperpool.com/construccion-piscinas/"
+      },
+      {
+        "keyword": "piscinas de obra Moraira",
+        "cluster": "Obra nueva",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Sección con obras reales de la zona",
+        "target_url": "https://flipperpool.com/construccion-piscinas/"
+      },
+      {
+        "keyword": "piscinas de obra Gandía",
+        "cluster": "Obra nueva",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Sección con obras reales de la zona",
+        "target_url": "https://flipperpool.com/construccion-piscinas/"
+      },
+      {
+        "keyword": "piscina desbordante Alicante",
+        "cluster": "Obra nueva",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Sección propia con ejemplo",
+        "target_url": "https://flipperpool.com/construccion-piscinas/"
+      },
+      {
+        "keyword": "reforma de piscinas Dénia",
+        "cluster": "Reforma",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Crear página",
+        "target_url": "https://flipperpool.com/reforma-piscinas/"
+      },
+      {
+        "keyword": "cambiar gresite piscina precio",
+        "cluster": "Reforma",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Bloque de precio en reforma",
+        "target_url": "https://flipperpool.com/reforma-piscinas/"
+      },
+      {
+        "keyword": "reparar fugas piscina Dénia",
+        "cluster": "Reforma",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Bloque en reforma, si se ofrece",
+        "target_url": "https://flipperpool.com/reforma-piscinas/"
+      },
+      {
+        "keyword": "mantenimiento de piscinas Dénia",
+        "cluster": "Mantenimiento",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Crear página",
+        "target_url": "https://flipperpool.com/mantenimiento-piscinas/"
+      },
+      {
+        "keyword": "cuánto cuesta una piscina de obra 8x4",
+        "cluster": "Precio",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Crear página",
+        "target_url": "https://flipperpool.com/precio-piscina-de-obra/"
+      },
+      {
+        "keyword": "licencia de obra piscina Dénia",
+        "cluster": "Precio",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Bloque de licencias",
+        "target_url": "https://flipperpool.com/precio-piscina-de-obra/"
+      },
+      {
+        "keyword": "piscinas de obra ejemplos reales",
+        "cluster": "Obras",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Página de obras",
+        "target_url": "https://flipperpool.com/obras/"
+      },
+      {
+        "keyword": "pool builders Dénia",
+        "cluster": "Internacional",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Ampliar portada inglesa",
+        "target_url": "https://flipperpool.com/en/"
+      },
+      {
+        "keyword": "pool renovation Costa Blanca",
+        "cluster": "Internacional",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Traducir página de reforma",
+        "target_url": "https://flipperpool.com/en/"
+      },
+      {
+        "keyword": "Poolbau Denia",
+        "cluster": "Internacional",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No aparece (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Ampliar portada alemana",
+        "target_url": "https://flipperpool.com/de/"
+      },
+      {
+        "keyword": "construction piscine Dénia",
+        "cluster": "Internacional",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "No comprobado",
+        "serp_features": [],
+        "recommended_action": "Ampliar portada francesa",
+        "target_url": "https://flipperpool.com/fr/"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "¿Cuánto cuesta una piscina de obra de 8x4?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/precio-piscina-de-obra/",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "¿Cuánto se tarda en construir una piscina de gunitado?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://flipperpool.com/construccion-piscinas/",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "¿Qué licencia hace falta para una piscina en Dénia?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/precio-piscina-de-obra/",
+        "serp_format": "How-to steps"
+      },
+      {
+        "question": "¿Qué diferencia hay entre gunitado y poliéster?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/construccion-piscinas/",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "¿Cuándo hay que cambiar el gresite?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/reforma-piscinas/",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "¿Qué garantía tiene una piscina de obra?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://flipperpool.com/construccion-piscinas/",
+        "serp_format": "Direct answer block"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Empresas de la Marina Alta que salieron en la búsqueda de categoría",
+    "competitors": [
+      "cys-piscinasmarinaalta.com",
+      "arconstruccionesypiscinas.com",
+      "gunitadoslamarina.com"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Páginas comerciales",
+        "your_site": "1 por idioma",
+        "competitors": "cys: 1; AR: 1 por idioma (sitemap)",
+        "winner": "Empate"
+      },
+      {
+        "dimension": "Idiomas",
+        "your_site": "4",
+        "competitors": "AR: 6; cys: no se detectaron otros",
+        "winner": "AR"
+      },
+      {
+        "dimension": "Texto de portada sin JavaScript",
+        "your_site": "850 palabras",
+        "competitors": "cys: 1.860; AR: 10",
+        "winner": "cys"
+      },
+      {
+        "dimension": "Aparece en búsqueda de categoría",
+        "your_site": "No",
+        "competitors": "Las tres, en una consulta",
+        "winner": "Competencia"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Obras reales",
+      "gap_type": "Missing proof",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "La web reconoce que sus fotos no son obras propias",
+      "recommended_format": "Case study",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Páginas por servicio",
+      "gap_type": "Missing page",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Tres servicios comparten una sola URL",
+      "recommended_format": "Service page",
+      "priority": "High",
+      "effort": "High"
+    },
+    {
+      "topic": "Precios orientativos",
+      "gap_type": "Missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Solo responden portales con cifras genéricas",
+      "recommended_format": "Guide",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Licencias y plazos",
+      "gap_type": "Missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Duda previa a pedir presupuesto",
+      "recommended_format": "FAQ",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "Gunitado frente a poliéster",
+      "gap_type": "Missing comparison",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "Los portales comparan materiales y la web no",
+      "recommended_format": "Comparison page",
+      "priority": "Low",
+      "effort": "Medium"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "Contenido legible para máquinas; falla la coherencia de la empresa fuera de la web.",
+    "score": 60,
+    "citability_score": null,
+    "agentic_fraction": "1/2",
+    "llms_txt": "Missing",
+    "crawlers": {
+      "GPTBot": "Bloqueado",
+      "ClaudeBot": "Bloqueado",
+      "Google-Extended": "Bloqueado",
+      "OAI-SearchBot": "Permitido",
+      "PerplexityBot": "Permitido",
+      "Googlebot": "Permitido"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-25",
+    "recheck_date": "2027-01-24",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Foto puntual y orientativa; no son respuestas reales de asistentes.",
+    "queries": [
+      {
+        "query": "Flipperpool piscinas Dénia",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "denia.net",
+          "airbnb.com"
+        ],
+        "factual_errors": "None"
+      },
+      {
+        "query": "flipperpool.com",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": false,
+        "sources_cited": [
+          "facebook.com/piscinasflipperpool"
+        ],
+        "factual_errors": "None"
+      },
+      {
+        "query": "\"Flipperpool\" constructores piscinas Dénia reseñas teléfono 661 260 491",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": false,
+        "sources_cited": [
+          "facebook.com",
+          "qdq.com",
+          "piscinas.com"
+        ],
+        "factual_errors": "El resumen trató 661 26 04 91 y 661 260 491 como números distintos; son el mismo"
+      },
+      {
+        "query": "construcción de piscinas de obra en Dénia",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "cronoshare.com",
+          "habitissimo.es"
+        ],
+        "factual_errors": "None"
+      },
+      {
+        "query": "pool builders Dénia Jávea Moraira Costa Blanca",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "firstestateconstruction.com",
+          "cronoshare.com"
+        ],
+        "factual_errors": "None"
+      },
+      {
+        "query": "Poolbau Denia Costa Blanca Pool bauen lassen",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "traum-ferienwohnungen.de",
+          "vctbuilders"
+        ],
+        "factual_errors": "None"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "Flipperpool",
+    "alternate_names": [
+      "Flipper Pool",
+      "Flipper Pool Piscinas"
+    ],
+    "profiles": [
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/flipper_pool/",
+        "links_to_site": null,
+        "name_match": "Split",
+        "facts_status": "No verificado",
+        "notes": "Cuenta indicada por el propietario; figura como Flipper Pool"
+      },
+      {
+        "platform": "GBP",
+        "url": "https://maps.app.goo.gl/xeCfpgNC7hsDHwUD7",
+        "links_to_site": null,
+        "name_match": "Split",
+        "facts_status": "No verificado",
+        "notes": "El enlace abre 'Flipper Pool'. Las coordenadas (35,67, -6,81) no son Dénia; quizá la zona de servicio sea toda España. Hay que mirarlo en el panel"
+      },
+      {
+        "platform": "Facebook",
+        "url": "https://www.facebook.com/piscinasflipperpool/",
+        "links_to_site": true,
+        "name_match": "Split",
+        "facts_status": "Contradicts site",
+        "notes": "'Flipper Pool Piscinas'. El enlace a la web y el teléfono 673 45 98 21 salen de un fragmento de búsqueda"
+      },
+      {
+        "platform": "QDQ",
+        "url": "https://www.qdq.com/flipper-pool-piscinas-366492",
+        "links_to_site": null,
+        "name_match": "Split",
+        "facts_status": "Contradicts site",
+        "notes": "Calle Hermita 41, comprobado en la página"
+      },
+      {
+        "platform": "Piscinas.com",
+        "url": "https://www.piscinas.com/empresas/flipperpool",
+        "links_to_site": null,
+        "name_match": "Exact",
+        "facts_status": "Contradicts site",
+        "notes": "Hermita 41, 27 años y nota 4,3 con 6 reseñas, según fragmento de búsqueda; la página no se pudo abrir"
+      }
+    ],
+    "fact_contradictions": [
+      "Direcciones: Espigol 14 (aviso legal), Hermita 41 (QDQ), Sertori 22 (fragmento de búsqueda)",
+      "Teléfonos: 661 260 491 (web) y 673 45 98 21 (Facebook, fragmento de búsqueda)"
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: Nombre público: Flipperpool o Flipper Pool",
+      "TO CONFIRM: Si el teléfono +34 673 45 98 21 de Facebook sigue activo",
+      "TO CONFIRM: Que la página de Facebook es de la empresa",
+      "TO CONFIRM: Horario de atención",
+      "TO CONFIRM: Rangos de precio reales",
+      "TO CONFIRM: Si las fotos de Instagram son de obras propias y se pueden usar en la web"
+    ],
+    "files": [
+      {
+        "filename": "01-organization-schema.jsonld",
+        "type": "jsonld",
+        "title": "Datos de empresa",
+        "target": "src/layouts/Layout.astro",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "02-service-schema.jsonld",
+        "type": "jsonld",
+        "title": "Marcado de los tres servicios",
+        "target": "Portada o páginas de servicio",
+        "impact": "Low",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "03-robots-or-llms.txt",
+        "type": "txt",
+        "title": "Borrador opcional de llms.txt",
+        "target": "public/llms.txt",
+        "impact": "Low",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Títulos para las páginas nuevas",
+        "target": "Páginas nuevas",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "Textos y fichas externas",
+        "target": "Web y perfiles",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {
+      "status": "No medido"
+    },
+    "sxo": {
+      "note": "En las búsquedas de categoría dominan directorios; en las de precio, guías. La portada no cubre ninguno de los dos formatos."
+    },
+    "visual_mobile": {
+      "horizontal_scroll": false,
+      "h1_visible": true,
+      "note": "El aviso de cookies tapa el botón principal"
+    }
+  },
+  "limitations": [
+    "Sin Search Console, GA4 ni CrUX: no hay datos de tráfico, indexación ni usuarios reales.",
+    "Sin herramienta de palabras clave: volumen, dificultad y posición quedan sin medir.",
+    "WebSearch opera desde EE. UU. y no equivale a los resultados de Google en España.",
+    "Enlaces entrantes no medidos: la descarga de Common Crawl superó el límite de 500 MiB.",
+    "Ficha de Google no auditada por dentro; Facebook y Piscinas.com solo se vieron por fragmentos de búsqueda.",
+    "Competidores leídos en parte: gunitadoslamarina.com respondió 403 y AR carga su contenido con JavaScript.",
+    "Rendimiento medido en laboratorio desde una sola máquina."
+  ],
+  "recheck": {
+    "target_date": "2027-01-24",
+    "checks": [
+      "Repetir las 6 búsquedas",
+      "Estado de indexación en Search Console",
+      "curl a www",
+      "Validar los datos estructurados",
+      "Lighthouse móvil"
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Quick Wins",
+        "timeframe": "Days 1-7",
+        "items": [
+          {
+            "title": "Decidir si se permite el uso por IA y, en ese caso, quitar el robots.txt gestionado",
+            "priority": "High",
+            "surface": "Hosting/DNS",
+            "effort": "Low",
+            "depends_on": "Decisión del propietario",
+            "verify_check": "robots.txt sin bloqueo a Google-Extended",
+            "leading_indicator": "Menciones en asistentes"
+          },
+          {
+            "title": "Verificar el dominio en Search Console y Bing, enviar el sitemap e inspeccionar las 4 portadas",
+            "priority": "High",
+            "surface": "Off-Site Accounts",
+            "effort": "Low",
+            "depends_on": "Ninguna; desbloquea toda la medición",
+            "verify_check": "Estado de inspección de URL",
+            "leading_indicator": "Páginas indexadas"
+          },
+          {
+            "title": "Unificar nombre, dirección y teléfono en Google, Facebook, QDQ y Piscinas.com",
+            "priority": "High",
+            "surface": "Off-Site Accounts",
+            "effort": "Medium",
+            "depends_on": "Dirección confirmada: Calle Espigol 14. Falta confirmar nombre y teléfono",
+            "verify_check": "Las cuatro fichas coinciden",
+            "leading_indicator": "Búsquedas de marca y llamadas desde la ficha"
+          },
+          {
+            "title": "Revisar la zona de servicio de la ficha de Google",
+            "priority": "High",
+            "surface": "Off-Site Accounts",
+            "effort": "Low",
+            "depends_on": "Acceso a la ficha",
+            "verify_check": "La zona abarca Alicante y Valencia, no toda España",
+            "leading_indicator": "Impresiones en Maps"
+          },
+          {
+            "title": "Redirigir www al dominio principal",
+            "priority": "Medium",
+            "surface": "Hosting/DNS",
+            "effort": "Low",
+            "depends_on": "Ninguna",
+            "verify_check": "curl devuelve 301",
+            "leading_indicator": "Un solo host en Search Console"
+          },
+          {
+            "title": "Poner reseñas literales con nombre y fecha",
+            "priority": "Medium",
+            "surface": "Codebase/CMS",
+            "effort": "Low",
+            "depends_on": "Ficha de Google",
+            "verify_check": "Texto idéntico al original",
+            "leading_indicator": "Clics al formulario"
+          },
+          {
+            "title": "Aclarar qué incluye la semana de obra",
+            "priority": "Medium",
+            "surface": "Codebase/CMS",
+            "effort": "Low",
+            "depends_on": "Confirmar alcance",
+            "verify_check": "Texto actualizado en 4 idiomas",
+            "leading_indicator": "Consultas recibidas"
+          },
+          {
+            "title": "Liberar el botón principal del aviso de cookies en móvil",
+            "priority": "Medium",
+            "surface": "Codebase/CMS",
+            "effort": "Low",
+            "depends_on": "Ninguna",
+            "verify_check": "Captura móvil",
+            "leading_indicator": "Clics en el botón"
+          },
+          {
+            "title": "Publicar los datos estructurados nuevos y añadir HSTS",
+            "priority": "Medium",
+            "surface": "Codebase/CMS",
+            "effort": "Low",
+            "depends_on": "Ninguna",
+            "verify_check": "validator.schema.org",
+            "leading_indicator": "Sin errores en Search Console"
+          }
+        ]
+      },
+      {
+        "name": "Phase 2: Strategic Investments",
+        "timeframe": "Weeks 2-8",
+        "items": [
+          {
+            "title": "Publicar de 6 a 10 obras reales",
+            "priority": "High",
+            "surface": "Codebase/CMS",
+            "effort": "Medium",
+            "depends_on": "Fotos y permisos",
+            "verify_check": "Obras con municipio y año",
+            "leading_indicator": "Tiempo en página y solicitudes"
+          },
+          {
+            "title": "Crear páginas de construcción, reforma y mantenimiento",
+            "priority": "High",
+            "surface": "Codebase/CMS",
+            "effort": "High",
+            "depends_on": "Mejor con obras reales",
+            "verify_check": "URLs indexadas",
+            "leading_indicator": "Impresiones por servicio"
+          },
+          {
+            "title": "Crear página de precios, licencias y preguntas",
+            "priority": "High",
+            "surface": "Codebase/CMS",
+            "effort": "Medium",
+            "depends_on": "Rangos reales del propietario",
+            "verify_check": "URL indexada",
+            "leading_indicator": "Impresiones con 'precio'"
+          },
+          {
+            "title": "Servir fotos adaptadas en WebP o AVIF",
+            "priority": "Medium",
+            "surface": "Codebase/CMS",
+            "effort": "Medium",
+            "depends_on": "Ninguna",
+            "verify_check": "Menos de 1.000 KiB en móvil",
+            "leading_indicator": "Peso de página"
+          },
+          {
+            "title": "Traducir las páginas que funcionen a inglés, alemán y francés",
+            "priority": "Medium",
+            "surface": "Codebase/CMS",
+            "effort": "Medium",
+            "depends_on": "Datos de Search Console",
+            "verify_check": "hreflang recíproco",
+            "leading_indicator": "Impresiones por país"
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  }
+}

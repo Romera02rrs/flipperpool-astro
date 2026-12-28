@@ -1,0 +1,57 @@
+{
+  "name": "Content Quality",
+  "score": 55,
+  "weight": 23,
+  "what_works": [
+    "Historia propia y verificable: el anuncio de prensa de 1991",
+    "Textos sin relleno (content_quality 87/100)",
+    "Las fotos de la galería se declaran ilustrativas, sin engañar"
+  ],
+  "findings": [
+    {
+      "title": "No hay ni una obra propia en la web",
+      "severity": "High",
+      "description": "La web afirma más de 600 piscinas construidas, pero la galería dice literalmente 'Son imágenes ilustrativas, no obras nuestras'. Es la mayor carencia de confianza para un cliente y de experiencia demostrable para Google.",
+      "recommendation": "Publicar de 6 a 10 obras reales con fotos, municipio, medidas, acabado, año y plazo. Pedir permiso a los propietarios.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "La galería muestra obras con municipio y año, y desaparece el aviso de imágenes ilustrativas"
+    },
+    {
+      "title": "Reseñas resumidas y sin autor",
+      "severity": "Medium",
+      "description": "Las cinco citas se presentan como reseñas de Google 'resumidas', sin nombre, fecha ni nota. Un texto parafraseado entre comillas pierde valor como prueba.",
+      "recommendation": "Usar el texto literal con nombre y fecha tal como aparece en la ficha, enlazando a ella.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Cada cita coincide palabra por palabra con la ficha de Google"
+    },
+    {
+      "title": "Sin precios orientativos ni preguntas frecuentes",
+      "severity": "High",
+      "description": "Las búsquedas de precio las ocupan Habitissimo, Cronoshare e Idealista con cifras genéricas. La web no da ningún rango, ni habla de licencias.",
+      "recommendation": "Crear una página de precios con rangos reales por medida y qué incluye, más preguntas frecuentes sobre licencia, plazo y garantía.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "La página existe y Search Console registra impresiones para consultas con 'precio' o 'cuánto cuesta'"
+    },
+    {
+      "title": "'Alrededor de una semana de obra' necesita contexto",
+      "severity": "Medium",
+      "description": "El proceso incluye excavación, ferrallado, gunitado, gresite, coronación y puesta en marcha. Una reseña respalda el plazo, pero sin explicar qué cubre esa semana puede restar credibilidad.",
+      "recommendation": "Aclarar qué fases entran en la semana y qué queda aparte, como la licencia, el curado o el llenado.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "El texto del proceso especifica el alcance del plazo"
+    },
+    {
+      "title": "'35 años de oficio' caduca en 2027",
+      "severity": "Low",
+      "description": "La cifra está escrita a mano en los cuatro idiomas y la empresa data de 1991.",
+      "recommendation": "Calcularla desde 1991 o escribir 'desde 1991'.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "grep de '35' en src/i18n"
+    }
+  ]
+}

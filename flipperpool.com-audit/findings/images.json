@@ -1,0 +1,29 @@
+{
+  "name": "Images",
+  "score": 62,
+  "weight": 5,
+  "what_works": [
+    "12 de 12 imágenes de contenido con texto alternativo",
+    "Ancho y alto declarados, y carga diferida"
+  ],
+  "findings": [
+    {
+      "title": "JPEG de 1920 px sin srcset ni WebP",
+      "severity": "Medium",
+      "description": "pool-1.jpg pesa 965 kB y se muestra a 268 px de ancho en móvil; pool-4.jpg, 618 kB. Ninguna foto ofrece variantes.",
+      "recommendation": "Generar WebP o AVIF a 480, 800 y 1200 px y añadir srcset y sizes. Con React, usar getImage() en la página .astro y pasar el resultado como prop.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "image-delivery-insight sin ahorro relevante en Lighthouse"
+    },
+    {
+      "title": "Las mismas cinco fotos se repiten",
+      "severity": "Low",
+      "description": "Las fotos de servicios e historia se reutilizan en la galería, y la imagen para redes es la misma pool-2.jpg.",
+      "recommendation": "Sustituirlas por obras propias a medida que se tengan.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Fotos distintas por sección"
+    }
+  ]
+}

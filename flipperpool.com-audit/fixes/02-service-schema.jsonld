@@ -1,0 +1,62 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Construcción de piscinas de obra",
+      "serviceType": "Construcción de piscinas de obra",
+      "description": "Piscinas de hormigón gunitado diseñadas a medida: estudio del terreno, proyecto técnico, excavación, estructura y acabados.",
+      "provider": {
+        "@id": "https://flipperpool.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Alicante"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Valencia"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Reforma y rehabilitación de piscinas",
+      "serviceType": "Reforma y rehabilitación de piscinas",
+      "description": "Impermeabilización, cambio de gresite, coronaciones de piedra y escaleras de obra.",
+      "provider": {
+        "@id": "https://flipperpool.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Alicante"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Valencia"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Mantenimiento de piscinas",
+      "serviceType": "Mantenimiento de piscinas",
+      "description": "Planes de mantenimiento anual, puesta a punto de temporada, tratamiento del agua y reparaciones.",
+      "provider": {
+        "@id": "https://flipperpool.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Alicante"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Valencia"
+        }
+      ]
+    }
+  ]
+}

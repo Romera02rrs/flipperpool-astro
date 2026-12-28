@@ -1,0 +1,113 @@
+{
+  "url": "https://flipperpool.com/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Piscinas de obra en D\u00e9nia y Alicante | Flipperpool",
+    "title_length": 50,
+    "title_count": 1,
+    "meta_description": "Piscinas de obra de hormig\u00f3n gunitado a medida en Alicante y Valencia. Empresa familiar en D\u00e9nia desde 1991: obra nueva, reforma y mantenimiento.",
+    "meta_description_length": 145,
+    "h1": [
+      "Piscinas de obra en D\u00e9nia, Alicante y Valencia \u00b7 Desde 1991 El arte de construir agua"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://flipperpool.com/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": null,
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 5,
+    "lang": "es",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 13,
+      "content_total": 12,
+      "control_total": 0,
+      "decorative_total": 1,
+      "missing_alt": 0,
+      "control_missing_alt": 0,
+      "decorative_missing_alt": 0,
+      "empty_alt": 1,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 11,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 24,
+      "query_params": []
+    },
+    "html_bytes": 84722,
+    "dom": {
+      "nodes": 584,
+      "max_depth": 14,
+      "max_children": 32,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:site_name": "Flipperpool",
+      "og:title": "Piscinas de obra en D\u00e9nia y Alicante | Flipperpool",
+      "og:description": "Piscinas de obra de hormig\u00f3n gunitado a medida en Alicante y Valencia. Empresa familiar en D\u00e9nia desde 1991: obra nueva, reforma y mantenimiento.",
+      "og:url": "https://flipperpool.com/",
+      "og:image": "https://flipperpool.com/og-cover.jpg",
+      "og:image:width": "1920",
+      "og:image:height": "1280",
+      "og:locale": "es_ES",
+      "og:locale:alternate": "en_GB"
+    },
+    "jsonld_blocks": 2,
+    "jsonld_invalid": 0,
+    "word_count": 810,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 1.0
+  },
+  "findings": [],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Low": 0,
+    "total": 0,
+    "checks_run": 47
+  }
+}

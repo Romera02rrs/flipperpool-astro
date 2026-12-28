@@ -1,0 +1,8 @@
+/_astro/cormorant-garamond-cyrillic-ext-wght-normal.Bg62sWL9.woff2
+/_astro/cormorant-garamond-cyrillic-wght-normal.BWCqVJN0.woff2
+/_astro/cormorant-garamond-latin-ext-wght-normal.ltf1AbuM.woff2
+/_astro/cormorant-garamond-latin-wght-normal.CUoBjw-S.woff2
+/_astro/cormorant-garamond-vietnamese-wght-normal.CDLFB6hb.woff2
+/_astro/jost-cyrillic-wght-normal.CjwCQKo9.woff2
+/_astro/jost-latin-ext-wght-normal.BDUtSsKd.woff2
+/_astro/jost-latin-wght-normal.ObQm3Zd1.woff2

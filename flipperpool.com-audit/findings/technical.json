@@ -1,0 +1,49 @@
+{
+  "name": "Technical SEO",
+  "score": 84,
+  "weight": 22,
+  "what_works": [
+    "16 de 16 URLs responden 200 y coinciden con las 16 del sitemap",
+    "HTML completo desde servidor (928 palabras sin JavaScript)",
+    "Canonical y hreflang recíprocos (es, en, de, fr, x-default)",
+    "HTTP a HTTPS en un solo salto 301; TLS 1.3; los 404 son reales"
+  ],
+  "findings": [
+    {
+      "title": "www.flipperpool.com no redirige a flipperpool.com",
+      "severity": "Medium",
+      "description": "https://www.flipperpool.com/ responde 200 con la misma web. La canonical apunta a la versión sin www, lo que mitiga el duplicado, pero no sustituye a la redirección.",
+      "recommendation": "Crear en Cloudflare una Redirect Rule 301 de www.flipperpool.com/* a https://flipperpool.com/$1. El fichero _redirects solo casa rutas, no dominios, así que no sirve para esto.",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "curl -sI https://www.flipperpool.com/ devuelve 301 con Location https://flipperpool.com/"
+    },
+    {
+      "title": "Falta la cabecera HSTS",
+      "severity": "Low",
+      "description": "La respuesta HTTPS no envía Strict-Transport-Security. Es higiene de seguridad, no un factor de posicionamiento demostrado.",
+      "recommendation": "Añadir 'Strict-Transport-Security: max-age=31536000' a public/_headers.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "curl -sI https://flipperpool.com/ muestra strict-transport-security"
+    },
+    {
+      "title": "El sitemap no relaciona las traducciones legales",
+      "severity": "Low",
+      "description": "Aviso legal y privacidad tienen slugs distintos por idioma y el plugin de sitemap no los empareja. El hreflang del HTML sí es correcto, por lo que el impacto es mínimo.",
+      "recommendation": "No hacer nada, o excluir las legales del sitemap.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Revisar sitemap-0.xml"
+    },
+    {
+      "title": "Las URLs sin barra final redirigen con 307",
+      "severity": "Info",
+      "description": "/en y /aviso-legal responden 307 hacia la versión con barra. Los enlaces internos ya usan la barra final.",
+      "recommendation": "Sin acción; usar siempre la barra final en enlaces externos.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "curl -sI https://flipperpool.com/en"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Schema / Structured Data",
+  "score": 74,
+  "weight": 10,
+  "what_works": [
+    "HomeAndConstructionBusiness y WebSite válidos en todas las páginas",
+    "Datos centralizados en src/business.ts"
+  ],
+  "findings": [
+    {
+      "title": "Dirección sin calle en los datos estructurados",
+      "severity": "Info",
+      "description": "PostalAddress solo lleva Dénia, Alicante y España, sin calle ni código postal. La dirección legal sí se publica en el aviso legal.",
+      "recommendation": "Dejarlo así: el propietario confirma que no hay local abierto al público y prefiere no mostrar la calle. Ocultarla también en la ficha de Google.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Validar en validator.schema.org y en Rich Results Test"
+    },
+    {
+      "title": "Servicios y perfiles sin marcar",
+      "severity": "Low",
+      "description": "No hay marcado Service para los tres servicios, ni alternateName 'Flipper Pool', ni Facebook en sameAs.",
+      "recommendation": "Aplicar fixes/01 y fixes/02 tras confirmar los datos. No garantiza resultados enriquecidos; ayuda a identificar la empresa.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Los nodos aparecen en validator.schema.org"
+    }
+  ]
+}

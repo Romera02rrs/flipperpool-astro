@@ -1,0 +1,20 @@
+Capturing mobile screenshot...
+  [OK] Saved to /home/rubenromera/Proyectos/flipperpool-claude/flipperpool.com-audit/screenshots/flipperpool_com_mobile.png
+{
+  "captures": [
+    {
+      "url": "https://flipperpool.com/",
+      "output": "/home/rubenromera/Proyectos/flipperpool-claude/flipperpool.com-audit/screenshots/flipperpool_com_mobile.png",
+      "viewport": "mobile",
+      "success": true,
+      "sandbox": true,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    }
+  ]
+}

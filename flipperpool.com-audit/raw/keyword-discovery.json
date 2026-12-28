@@ -1,0 +1,950 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC or DataForSEO for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "de cookies",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 16.5,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "keyword": "politique de",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 16.5,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/fr/confidentialite",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "keyword": "pol\u00edtica de",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 16.5,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/privacidad"
+      ]
+    },
+    {
+      "keyword": "piscinas de obra",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "aviso legal",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "legal",
+      "urls": [
+        "https://flipperpool.com/aviso-legal"
+      ]
+    },
+    {
+      "keyword": "legal notice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "legal",
+      "urls": [
+        "https://flipperpool.com/en/legal-notice"
+      ]
+    },
+    {
+      "keyword": "costa blanca",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 9.0,
+      "cluster": "costa",
+      "urls": [
+        "https://flipperpool.com/de",
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "keyword": "de obra",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "en d\u00e9nia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "d\u00e9nia",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "piscinas de",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "de obra en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "obra en d\u00e9nia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "d\u00e9nia",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "politique de confidentialit\u00e9",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/fr/confidentialite"
+      ]
+    },
+    {
+      "keyword": "politique de cookies",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "keyword": "pol\u00edtica de cookies",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/cookies"
+      ]
+    },
+    {
+      "keyword": "pol\u00edtica de privacidad",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/privacidad"
+      ]
+    },
+    {
+      "keyword": "cookie policy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "policy",
+      "urls": [
+        "https://flipperpool.com/en/cookies"
+      ]
+    },
+    {
+      "keyword": "cookie richtlinie",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "cookie",
+      "urls": [
+        "https://flipperpool.com/de/cookies"
+      ]
+    },
+    {
+      "keyword": "de confidentialit\u00e9",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/fr/confidentialite"
+      ]
+    },
+    {
+      "keyword": "de privacidad",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/privacidad"
+      ]
+    },
+    {
+      "keyword": "mentions l\u00e9gales",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "mentions",
+      "urls": [
+        "https://flipperpool.com/fr/mentions-legales"
+      ]
+    },
+    {
+      "keyword": "obra en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "en",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "privacy policy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "policy",
+      "urls": [
+        "https://flipperpool.com/en/privacy"
+      ]
+    },
+    {
+      "keyword": "alicante and valencia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.75,
+      "cluster": "alicante",
+      "urls": [
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "keyword": "alicante et valence",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.75,
+      "cluster": "et",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "alicante und valencia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.75,
+      "cluster": "und",
+      "urls": [
+        "https://flipperpool.com/de"
+      ]
+    },
+    {
+      "keyword": "piscines en b\u00e9ton",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.75,
+      "cluster": "en",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "alicante et",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "et",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "alicante und",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "und",
+      "urls": [
+        "https://flipperpool.com/de"
+      ]
+    },
+    {
+      "keyword": "alicante valencia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "alicante",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "concrete pools",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "pools",
+      "urls": [
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "keyword": "depuis 1991",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "depuis",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "desde 1991",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "desde",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "en b\u00e9ton",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "en",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "et valence",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "et",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "piscines en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "en",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "seit 1991",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "seit",
+      "urls": [
+        "https://flipperpool.com/de"
+      ]
+    },
+    {
+      "keyword": "since 1991",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "since",
+      "urls": [
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "keyword": "und valencia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "und",
+      "urls": [
+        "https://flipperpool.com/de"
+      ]
+    },
+    {
+      "keyword": "de flipperpool",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "flipperpool",
+      "urls": [
+        "https://flipperpool.com/aviso-legal",
+        "https://flipperpool.com/fr/mentions-legales"
+      ]
+    },
+    {
+      "keyword": "et comment",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "et",
+      "urls": [
+        "https://flipperpool.com/fr/confidentialite",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "keyword": "builders in d\u00e9nia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "d\u00e9nia",
+      "urls": [
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "keyword": "construction de piscines",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "de piscines d\u00e9nia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "de",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "der costa blanca",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "costa",
+      "urls": [
+        "https://flipperpool.com/de"
+      ]
+    },
+    {
+      "keyword": "d\u00e9nia an der",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "d\u00e9nia",
+      "urls": [
+        "https://flipperpool.com/de"
+      ]
+    },
+    {
+      "keyword": "d\u00e9nia costa blanca",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "d\u00e9nia",
+      "urls": [
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "keyword": "d\u00e9nia et alicante",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "et",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    },
+    {
+      "keyword": "en d\u00e9nia alicante",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "d\u00e9nia",
+      "urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "keyword": "piscines d\u00e9nia et",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "et",
+      "urls": [
+        "https://flipperpool.com/fr"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does costa blanca work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/de",
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "question": "How does de cookies work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "question": "How does politique de work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/fr/confidentialite",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "question": "How does pol\u00edtica de work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/privacidad"
+      ]
+    },
+    {
+      "question": "What is costa blanca?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/de",
+        "https://flipperpool.com/en"
+      ]
+    },
+    {
+      "question": "What is de cookies?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "question": "What is politique de?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/fr/confidentialite",
+        "https://flipperpool.com/fr/cookies"
+      ]
+    },
+    {
+      "question": "What is pol\u00edtica de?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/privacidad"
+      ]
+    },
+    {
+      "question": "How does aviso legal work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/aviso-legal"
+      ]
+    },
+    {
+      "question": "How does de obra work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "question": "How does legal notice work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/en/legal-notice"
+      ]
+    },
+    {
+      "question": "How does piscinas de obra work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "question": "What is aviso legal?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/aviso-legal"
+      ]
+    },
+    {
+      "question": "What is de obra?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/"
+      ]
+    },
+    {
+      "question": "What is legal notice?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/en/legal-notice"
+      ]
+    },
+    {
+      "question": "What is piscinas de obra?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://flipperpool.com/"
+      ]
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "costa blanca",
+      "page_count": 2,
+      "urls": [
+        "https://flipperpool.com/de",
+        "https://flipperpool.com/en"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "de cookies",
+      "page_count": 2,
+      "urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/fr/cookies"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "politique de",
+      "page_count": 2,
+      "urls": [
+        "https://flipperpool.com/fr/confidentialite",
+        "https://flipperpool.com/fr/cookies"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "pol\u00edtica de",
+      "page_count": 2,
+      "urls": [
+        "https://flipperpool.com/cookies",
+        "https://flipperpool.com/privacidad"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    }
+  ]
+}

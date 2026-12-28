@@ -1,0 +1,30 @@
+{
+  "name": "On-Page SEO",
+  "score": 62,
+  "weight": 20,
+  "what_works": [
+    "Título (50 caracteres) y descripción (145) correctos y únicos por idioma",
+    "Un solo H1 con la palabra clave y jerarquía sin saltos",
+    "47 comprobaciones on-page sin fallos en la portada española"
+  ],
+  "findings": [
+    {
+      "title": "Una sola página para todas las búsquedas",
+      "severity": "High",
+      "description": "Quitando las 12 legales, hay 4 URLs: la misma portada en 4 idiomas. Obra nueva, reforma, mantenimiento, precios y municipios compiten dentro de una única página, y el menú solo enlaza a anclas.",
+      "recommendation": "Crear páginas propias para construcción, reforma y mantenimiento, y después precios y obras. Empezar en español; traducir lo que funcione.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "Search Console muestra impresiones repartidas entre las URLs nuevas a los 60-90 días"
+    },
+    {
+      "title": "El aviso de cookies tapa el botón principal en móvil",
+      "severity": "Medium",
+      "description": "En la captura móvil de la primera visita, el banner cubre parte de 'Empezar mi piscina' y todo lo que hay debajo.",
+      "recommendation": "Compactar el banner en móvil, manteniendo aceptar y rechazar al mismo nivel, o subir el bloque del botón.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Nueva captura móvil con el botón visible entero"
+    }
+  ]
+}

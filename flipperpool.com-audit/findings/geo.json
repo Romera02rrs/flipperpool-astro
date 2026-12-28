@@ -1,0 +1,48 @@
+{
+  "name": "AI Search Readiness",
+  "score": 60,
+  "weight": 10,
+  "what_works": [
+    "Contenido legible sin JavaScript",
+    "Buscadores de IA como OAI-SearchBot y PerplexityBot no bloqueados",
+    "CLS y nombres accesibles correctos"
+  ],
+  "findings": [
+    {
+      "title": "La empresa figura con datos distintos según el sitio",
+      "severity": "High",
+      "description": "La web usa 'Flipperpool'; Google Maps, Facebook y QDQ usan 'Flipper Pool'. QDQ indica Calle Hermita 41, un fragmento de búsqueda menciona Calle Sertori 22 y el aviso legal dice Calle Espigol 14. Facebook aparece con otro teléfono, +34 673 45 98 21.",
+      "recommendation": "Elegir un nombre, una dirección y un teléfono, y corregir primero Google, luego Facebook, QDQ y Piscinas.com.",
+      "effort": "Medium",
+      "surface": "Off-Site Accounts",
+      "verify_check": "Las cuatro fichas muestran exactamente los mismos datos y enlazan a flipperpool.com"
+    },
+    {
+      "title": "La web no aparece en las búsquedas comprobadas",
+      "severity": "High",
+      "description": "En 12 búsquedas con WebSearch, incluida una limitada al dominio, no salió ninguna URL de flipperpool.com. Sí salieron su Facebook y directorios. Es un buscador intermediario: no demuestra que Google no la tenga indexada.",
+      "recommendation": "Verificar el dominio en Search Console, enviar el sitemap e inspeccionar las 4 portadas. Hacer lo mismo en Bing.",
+      "effort": "Low",
+      "surface": "Off-Site Accounts",
+      "verify_check": "La inspección de URL en Search Console dice 'La URL está en Google'"
+    },
+    {
+      "title": "Las tarjetas de la galería fallan en accesibilidad para agentes",
+      "severity": "Low",
+      "description": "Lighthouse Agentic Browsing da 1/2: figure con role=button no es un rol válido.",
+      "recommendation": "Mantener figure y poner dentro un button real.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Lighthouse Agentic Browsing pasa a 2/2"
+    },
+    {
+      "title": "Cloudflare bloquea Google-Extended y otros rastreadores de IA",
+      "severity": "Medium",
+      "description": "El robots.txt publicado bloquea GPTBot, ClaudeBot y Google-Extended, entre otros. No está en el repositorio: lo añade Cloudflare. Según la documentación de Google, Google-Extended controla también si Gemini puede usar la web para fundamentar sus respuestas. No afecta a Google Search.",
+      "recommendation": "Si se quiere aparecer en asistentes de IA, desactivar el robots.txt gestionado en Cloudflare. A cambio, el contenido también podrá usarse para entrenar modelos: es decisión del propietario.",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "https://flipperpool.com/robots.txt ya no contiene Google-Extended con Disallow"
+    }
+  ]
+}
