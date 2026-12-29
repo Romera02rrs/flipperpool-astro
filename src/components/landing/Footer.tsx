@@ -3,6 +3,7 @@ import { BUSINESS } from '../../business';
 import { useDict } from '../../i18n/context';
 import type { LocaleCode } from '../../i18n';
 import { LEGAL_DOCS, LEGAL_ROUTES } from '../../i18n/legal-routes';
+import { SERVICE_PAGES, SERVICE_ROUTES } from '../../i18n/service-routes';
 import { InstagramIcon, WAVE } from './shared';
 
 export default function Footer() {
@@ -59,7 +60,18 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-light text-white/70 md:justify-start">
+        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/80 md:justify-start">
+          {SERVICE_PAGES.map((page) => {
+            const { path, label } = SERVICE_ROUTES[dict.lang as LocaleCode][page];
+            return (
+              <a key={page} href={path} className="py-1 transition-colors hover:text-sky">
+                {label}
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-light text-white/70 md:justify-start">
           {LEGAL_DOCS.map((doc) => {
             const { path, label } = LEGAL_ROUTES[dict.lang as LocaleCode][doc];
             return (
