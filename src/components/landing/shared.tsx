@@ -97,27 +97,28 @@ export function Counter({
   );
 }
 
-/** Onda decorativa para separar secciones. */
-export function WaveDivider({
-  fill,
-  flip = false,
-  className = '',
-}: {
-  fill: string;
-  flip?: boolean;
-  className?: string;
-}) {
+/** Dos olas iguales seguidas (viewBox de 2880 × 90): al desplazarla la mitad, encaja y no da saltos. */
+export const WAVE =
+  'M0,48 C240,130 480,-30 720,42 C960,114 1200,-34 1440,48 C1680,130 1920,-30 2160,42 C2400,114 2640,-34 2880,48';
+
+/**
+ * Onda en movimiento para separar secciones. Solo se desliza de lado, que no obliga a repintar.
+ * Sobresale 1 px de la sección: si no, con el zoom o el escalado de pantalla se cuela el fondo por
+ * el borde y se ve como una línea.
+ */
+export function WaveDivider({ fill, flip = false }: { fill: string; flip?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 1440 90"
-      preserveAspectRatio="none"
-      className={`block h-[50px] w-full md:h-[90px] ${flip ? 'rotate-180' : ''} ${className}`}
+    <div
       aria-hidden="true"
+      className={`relative h-[50px] overflow-hidden md:h-[90px] ${flip ? '-top-px rotate-180' : 'top-px'}`}
     >
-      <path
-        d="M0,48 C240,95 480,10 720,42 C960,74 1200,20 1440,55 L1440,90 L0,90 Z"
-        fill={fill}
-      />
-    </svg>
+      <svg
+        viewBox="0 0 2880 90"
+        preserveAspectRatio="none"
+        className="absolute top-0 left-0 h-full w-[200%] animate-[marquee_15s_linear_infinite]"
+      >
+        <path d={`${WAVE} L2880,90 L0,90 Z`} fill={fill} />
+      </svg>
+    </div>
   );
 }

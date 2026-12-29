@@ -222,14 +222,14 @@ export default function Contact() {
     'w-full border-b border-white/25 bg-transparent py-3 text-white placeholder-white/40 outline-none transition-colors duration-300 focus:border-sky';
 
   return (
-    <section id="contacto" className="relative overflow-hidden bg-ink py-24 md:py-32">
+    <section id="contacto" data-dark="0" className="relative overflow-hidden bg-ink py-24 md:py-32">
       {/* Ondas decorativas de fondo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.07]">
         <svg viewBox="0 0 1440 800" className="h-full w-full" preserveAspectRatio="none">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <path
               key={i}
-              d={`M-100,${140 + i * 120} C300,${80 + i * 120} 700,${220 + i * 120} 1540,${120 + i * 120}`}
+              d={`M-100,${140 + i * 120} C350,${i * 120} 850,${330 + i * 120} 1540,${100 + i * 120}`}
               fill="none"
               stroke="#8cccff"
               strokeWidth="1.5"

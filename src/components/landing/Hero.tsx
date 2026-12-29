@@ -17,7 +17,7 @@ export default function Hero() {
   const indicatorOpacity = useTransform(scrollY, [0, 450], [1, 0]);
 
   return (
-    <section id="inicio" className="relative h-svh min-h-[620px] overflow-hidden">
+    <section id="inicio" data-dark="0" className="relative h-svh min-h-[620px] overflow-hidden">
       {/* Vídeo de fondo con parallax */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 will-change-transform">
         <video

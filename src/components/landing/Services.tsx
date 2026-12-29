@@ -12,8 +12,8 @@ export default function Services() {
   const dict = useDict();
 
   return (
-    <section id="servicios" className="relative overflow-x-clip bg-ink">
-      <WaveDivider fill="var(--color-mist)" flip className="-mb-px" />
+    <section id="servicios" data-dark="45 45" className="relative overflow-x-clip bg-ink">
+      <WaveDivider fill="var(--color-mist)" flip />
 
       <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 md:px-10 md:py-32">
         <div className="mb-16 text-center md:mb-24">
@@ -108,7 +108,7 @@ export default function Services() {
         </div>
       </div>
 
-      <WaveDivider fill="var(--color-paper)" className="-mt-px rotate-0" />
+      <WaveDivider fill="var(--color-paper)" />
     </section>
   );
 }

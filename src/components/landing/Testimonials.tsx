@@ -17,6 +17,8 @@ export default function Testimonials() {
 
   return (
     <section
+      id="resenas"
+      data-dark="0"
       className="relative overflow-hidden py-28 md:py-40"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

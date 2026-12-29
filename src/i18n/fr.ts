@@ -20,6 +20,21 @@ export const fr: Dictionary = {
     menuOpen: 'Ouvrir le menu',
     menuClose: 'Fermer le menu',
     langAria: 'Choisir la langue',
+    sectionsAria: 'Sections de la page',
+    // Línea de puntos lateral: el id de cada sección, en el orden de la página
+    sections: {
+      inicio: 'Accueil',
+      legado: 'Héritage',
+      hemeroteca: 'Archives',
+      servicios: 'Services',
+      proceso: 'Méthode',
+      simulador: 'Simulateur',
+      obras: 'Galerie',
+      resenas: 'Avis',
+      valor: 'Investissement',
+      contacto: 'Demander un devis',
+      preguntas: 'Questions fréquentes',
+    },
   },
   hero: {
     kicker: 'Piscines en béton à Dénia, Alicante et Valence · Depuis 1991',
@@ -50,7 +65,7 @@ export const fr: Dictionary = {
     stats: [
       { value: 35, suffix: '', label: 'Ans de métier' },
       { value: 1000, suffix: '+', label: 'Piscines construites' },
-      { value: 3, suffix: '', label: 'Générations d’artisans' },
+      { value: 3, suffix: '', label: 'Générations de constructeurs' },
       { value: 10, suffix: '', label: 'Ans de garantie structurelle' },
     ],
     img1Alt: 'Piscine rectangulaire dans un patio blanc avec palmiers',

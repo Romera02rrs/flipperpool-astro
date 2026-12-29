@@ -22,7 +22,7 @@ export default function Archive() {
   const clippingY = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-mist py-24 md:py-32">
+    <section id="hemeroteca" ref={ref} className="relative overflow-hidden bg-mist py-24 md:py-32">
       {/* Marca de agua de hemeroteca */}
       <span
         aria-hidden="true"

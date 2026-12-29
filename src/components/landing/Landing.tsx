@@ -1,4 +1,5 @@
 import Nav from './Nav';
+import SectionRail from './SectionRail';
 import Hero from './Hero';
 import Marquee from './Marquee';
 import Legacy from './Legacy';
@@ -20,6 +21,7 @@ export default function Landing({ dict }: { dict: Dictionary }) {
     <I18nProvider dict={dict}>
       <main className="overflow-x-clip">
         <Nav />
+        <SectionRail />
         <Hero />
         <Marquee />
         <Legacy />

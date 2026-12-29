@@ -3,23 +3,23 @@ import { BUSINESS } from '../../business';
 import { useDict } from '../../i18n/context';
 import type { LocaleCode } from '../../i18n';
 import { LEGAL_DOCS, LEGAL_ROUTES } from '../../i18n/legal-routes';
-import { InstagramIcon } from './shared';
+import { InstagramIcon, WAVE } from './shared';
 
 export default function Footer() {
   const dict = useDict();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-abyss">
+    <footer data-dark="45" className="relative overflow-hidden bg-abyss">
       {/* Ola superior animada */}
       <div className="relative h-14 overflow-hidden md:h-20" aria-hidden="true">
         <svg
           viewBox="0 0 2880 90"
           preserveAspectRatio="none"
-          className="absolute top-0 left-0 h-full w-[200%] animate-[marquee_18s_linear_infinite]"
+          className="absolute top-0 left-0 h-full w-[200%] animate-[marquee_9s_linear_infinite]"
         >
           <path
-            d="M0,48 C240,95 480,10 720,42 C960,74 1200,20 1440,55 C1680,95 1920,10 2160,42 C2400,74 2640,20 2880,55 L2880,0 L0,0 Z"
+            d={`${WAVE} L2880,0 L0,0 Z`}
             fill="var(--color-paper)"
           />
         </svg>
@@ -29,7 +29,7 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-10 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-center gap-4 md:items-start">
             <div className="flex items-center gap-3">
-              <img src={logo.src} alt="" width="48" height="43" className="w-12 brightness-0 invert" />
+              <img src={logo.src} alt="" width="48" height="43" loading="lazy" className="w-12 brightness-0 invert" />
               <span className="font-display text-3xl font-semibold text-white">Flipperpool</span>
             </div>
             <p className="max-w-xs text-center text-sm font-light text-white/50 md:text-left">

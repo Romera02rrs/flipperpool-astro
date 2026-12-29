@@ -21,6 +21,21 @@ export const es = {
     menuOpen: 'Abrir menú',
     menuClose: 'Cerrar menú',
     langAria: 'Seleccionar idioma',
+    sectionsAria: 'Secciones de la página',
+    // Línea de puntos lateral: el id de cada sección, en el orden de la página
+    sections: {
+      inicio: 'Inicio',
+      legado: 'Legado',
+      hemeroteca: 'Hemeroteca',
+      servicios: 'Servicios',
+      proceso: 'Proceso',
+      simulador: 'Simulador',
+      obras: 'Galería',
+      resenas: 'Reseñas',
+      valor: 'Inversión',
+      contacto: 'Pedir presupuesto',
+      preguntas: 'Preguntas frecuentes',
+    },
   },
   hero: {
     kicker: 'Piscinas de obra en Dénia, Alicante y Valencia · Desde 1991',
@@ -51,7 +66,7 @@ export const es = {
     stats: [
       { value: 35, suffix: '', label: 'Años de oficio' },
       { value: 1000, suffix: '+', label: 'Piscinas construidas' },
-      { value: 3, suffix: '', label: 'Generaciones de artesanos' },
+      { value: 3, suffix: '', label: 'Generaciones de constructores' },
       { value: 10, suffix: '', label: 'Años de garantía de obra' },
     ],
     img1Alt: 'Piscina rectangular en un patio blanco con palmeras',

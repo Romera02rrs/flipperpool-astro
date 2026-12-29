@@ -20,6 +20,21 @@ export const de: Dictionary = {
     menuOpen: 'Menü öffnen',
     menuClose: 'Menü schließen',
     langAria: 'Sprache wählen',
+    sectionsAria: 'Seitenabschnitte',
+    // Línea de puntos lateral: el id de cada sección, en el orden de la página
+    sections: {
+      inicio: 'Start',
+      legado: 'Geschichte',
+      hemeroteca: 'Archiv',
+      servicios: 'Leistungen',
+      proceso: 'Ablauf',
+      simulador: 'Simulator',
+      obras: 'Galerie',
+      resenas: 'Bewertungen',
+      valor: 'Investition',
+      contacto: 'Angebot anfordern',
+      preguntas: 'Häufige Fragen',
+    },
   },
   hero: {
     kicker: 'Betonpools in Dénia, Alicante und Valencia · Seit 1991',
@@ -50,7 +65,7 @@ export const de: Dictionary = {
     stats: [
       { value: 35, suffix: '', label: 'Jahre Handwerk' },
       { value: 1000, suffix: '+', label: 'Gebaute Pools' },
-      { value: 3, suffix: '', label: 'Generationen Handwerker' },
+      { value: 3, suffix: '', label: 'Generationen Poolbauer' },
       { value: 10, suffix: '', label: 'Jahre Garantie auf den Bau' },
     ],
     img1Alt: 'Rechteckiger Pool in einem weißen Innenhof mit Palmen',

@@ -3,7 +3,7 @@ import preview from '../../assets/simulator/preview.webp';
 import type { LocaleCode } from '../../i18n';
 import { useDict } from '../../i18n/context';
 import { SIMULATOR_ROUTES } from '../../i18n/simulator-routes';
-import { Reveal, SectionTag } from './shared';
+import { Reveal, SectionTag, WaveDivider } from './shared';
 
 /** Invitación al simulador. La imagen está hecha con él: el jardín de ejemplo, antes y después. */
 export default function SimulatorTeaser() {
@@ -13,8 +13,9 @@ export default function SimulatorTeaser() {
   const label = 'rounded-full bg-white/95 px-2 py-0.5 text-xs font-medium text-ink shadow-sm md:px-3 md:py-1 md:text-sm';
 
   return (
-    <section id="simulador" className="bg-mist py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+    <section id="simulador" className="relative overflow-x-clip bg-mist">
+      <WaveDivider fill="var(--color-paper)" flip />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
         <div>
           <SectionTag>{t.tag}</SectionTag>
           <Reveal delay={0.1}>
@@ -62,6 +63,7 @@ export default function SimulatorTeaser() {
           </a>
         </Reveal>
       </div>
+      <WaveDivider fill="var(--color-paper)" />
     </section>
   );
 }

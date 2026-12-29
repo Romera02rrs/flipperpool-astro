@@ -15,7 +15,7 @@ export default function Marquee() {
   ));
 
   return (
-    <div className="relative z-10 overflow-hidden bg-deep py-5 md:py-6" aria-hidden="true">
+    <div data-dark="0" className="relative z-10 overflow-hidden bg-deep py-5 md:py-6" aria-hidden="true">
       <div className="animate-marquee flex w-max">
         <div className="flex">{row}</div>
         <div className="flex">{row}</div>

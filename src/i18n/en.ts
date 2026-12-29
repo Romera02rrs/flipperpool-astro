@@ -20,6 +20,21 @@ export const en: Dictionary = {
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     langAria: 'Select language',
+    sectionsAria: 'Page sections',
+    // Línea de puntos lateral: el id de cada sección, en el orden de la página
+    sections: {
+      inicio: 'Home',
+      legado: 'Legacy',
+      hemeroteca: 'Archive',
+      servicios: 'Services',
+      proceso: 'Process',
+      simulador: 'Simulator',
+      obras: 'Gallery',
+      resenas: 'Reviews',
+      valor: 'Investment',
+      contacto: 'Request a quote',
+      preguntas: 'Frequently asked questions',
+    },
   },
   hero: {
     kicker: 'Concrete pools in Dénia, Alicante and Valencia · Since 1991',
@@ -50,7 +65,7 @@ export const en: Dictionary = {
     stats: [
       { value: 35, suffix: '', label: 'Years of craft' },
       { value: 1000, suffix: '+', label: 'Pools built' },
-      { value: 3, suffix: '', label: 'Generations of craftsmen' },
+      { value: 3, suffix: '', label: 'Generations of builders' },
       { value: 10, suffix: '', label: 'Years structural warranty' },
     ],
     img1Alt: 'Rectangular pool in a white courtyard with palm trees',
