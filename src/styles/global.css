@@ -114,3 +114,46 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Mosaico de obras: cada letra es una pieza y las filas encajan sin huecos.
+   La última (k) es la tarjeta de contacto. */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 34vw;
+  gap: 0.75rem;
+  grid-template-areas:
+    'a a'
+    'a a'
+    'c g'
+    'c g'
+    'd d'
+    'b f'
+    'b f'
+    'i i'
+    'h j'
+    'e e'
+    'e e'
+    'k k';
+}
+
+@media (width >= 40rem) {
+  .mosaic {
+    grid-auto-rows: 29vw;
+    gap: 1.25rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: min(17vw, 15.5rem);
+    grid-template-areas:
+      'a a c g'
+      'a a c g'
+      'b d d f'
+      'b i i f'
+      'e e h h'
+      'e e j k';
+  }
+}

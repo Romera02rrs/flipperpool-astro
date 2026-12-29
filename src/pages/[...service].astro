@@ -1,10 +1,4 @@
 ---
-import construction from '../assets/services/construction.webp';
-import constructionSmall from '../assets/services/construction-small.webp';
-import cost from '../assets/services/cost.webp';
-import costSmall from '../assets/services/cost-small.webp';
-import renovation from '../assets/services/renovation.webp';
-import renovationSmall from '../assets/services/renovation-small.webp';
 import { BUSINESS } from '../business';
 import PageHeader from '../components/PageHeader.astro';
 import { LOCALES, SITE_URL, de, en, es, fr, type LocaleCode } from '../i18n';
@@ -13,6 +7,7 @@ import { SERVICES } from '../i18n/services';
 import { SERVICE_PAGES, SERVICE_ROUTES, type ServicePage } from '../i18n/service-routes';
 import { SIMULATOR_ROUTES } from '../i18n/simulator-routes';
 import Layout from '../layouts/Layout.astro';
+import { photo, type PhotoId } from '../photos';
 
 export function getStaticPaths() {
   return LOCALES.flatMap(({ code }) =>
@@ -33,11 +28,14 @@ const paths = Object.fromEntries(
   LOCALES.map(({ code }) => [code, SERVICE_ROUTES[code][id].path]),
 ) as Record<LocaleCode, string>;
 
-const image = {
-  construction: { large: construction, small: constructionSmall, alt: dict.services.items[0].imgAlt },
-  renovation: { large: renovation, small: renovationSmall, alt: dict.services.items[1].imgAlt },
-  cost: { large: cost, small: costSmall, alt: dict.legacy.img1Alt },
-}[id];
+const PHOTOS: Record<ServicePage, PhotoId> = {
+  construction: 'piscina-vistas-denia',
+  renovation: 'piscina-cascada-muro-piedra',
+  cost: 'piscina-casa-de-campo',
+};
+const image = photo(PHOTOS[id]);
+const work = dict.gallery.works.find((w) => w.photo === PHOTOS[id])!;
+const ogImage = `/og-${id}.jpg`;
 
 const url = new URL(routes[id].path, SITE_URL).href;
 const breadcrumbSchema = {
@@ -55,6 +53,7 @@ const serviceSchema = id !== 'cost' && {
   name: page.heading,
   description: page.meta.description,
   url,
+  image: new URL(image.src, SITE_URL).href,
   provider: { '@id': `${SITE_URL}/#business` },
   areaServed: [
     { '@type': 'City', name: 'Dénia' },
@@ -67,7 +66,7 @@ const primary =
   'inline-flex min-h-12 items-center justify-center rounded-full bg-deep px-7 py-3 font-medium text-white transition-colors hover:bg-ink';
 ---
 
-<Layout lang={lang} title={page.meta.title} description={page.meta.description} paths={paths}>
+<Layout lang={lang} title={page.meta.title} description={page.meta.description} paths={paths} image={ogImage}>
   <PageHeader lang={lang} paths={paths} width="max-w-5xl" />
 
   <main class="mx-auto max-w-5xl px-5 pt-6 pb-16 md:pb-24">
@@ -86,16 +85,16 @@ const primary =
 
     <figure class="mt-10">
       <img
-        src={image.large.src}
-        srcset={`${image.small.src} 800w, ${image.large.src} 1600w`}
-        sizes="(min-width: 1024px) 984px, 100vw"
-        width={image.large.width}
-        height={image.large.height}
-        alt={image.alt}
+        src={image.src}
+        srcset={image.srcSet}
+        sizes="(min-width: 1024px) 984px, (min-width: 640px) 100vw, 60vw"
+        width={image.width}
+        height={image.height}
+        alt={work.alt}
         fetchpriority="high"
         class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[2/1]"
       />
-      <figcaption class="mt-2 text-sm text-ink/70">{t.imageNote}</figcaption>
+      <figcaption class="mt-2 text-sm text-ink/70">{work.title}. {work.detail}.</figcaption>
     </figure>
 
     {page.sections.map(({ heading, body, list }) => (

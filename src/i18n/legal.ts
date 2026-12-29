@@ -62,7 +62,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Imágenes y reseñas`,
             body: [
-              `Las fotografías de piscinas y el vídeo de portada son ilustrativos y no muestran obras propias, salvo que se indique.`,
+              `El vídeo de portada es ilustrativo.`,
               `Las opiniones son una selección de reseñas publicadas en nuestra ficha de Google, resumidas y, en su caso, traducidas. No comprobamos si quienes las escriben han contratado nuestros servicios. Los textos completos pueden leerse en Google.`,
             ],
           },
@@ -221,7 +221,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Images and reviews`,
             body: [
-              `The pool photographs and the opening video are illustrative and do not show our own projects unless stated.`,
+              `The opening video is illustrative.`,
               `The opinions are a selection of reviews published on our Google profile, summarised and, where applicable, translated. We do not check whether their authors have hired us. The full texts can be read on Google.`,
             ],
           },
@@ -380,7 +380,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Bilder und Bewertungen`,
             body: [
-              `Die Poolfotos und das Titelvideo dienen der Illustration und zeigen keine eigenen Projekte, sofern nicht anders angegeben.`,
+              `Das Titelvideo dient der Illustration.`,
               `Die Meinungen sind eine Auswahl von Bewertungen aus unserem Google-Profil, gekürzt und gegebenenfalls übersetzt. Wir prüfen nicht, ob die Verfasser uns beauftragt haben. Die vollständigen Texte sind bei Google zu lesen.`,
             ],
           },
@@ -539,7 +539,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Images et avis`,
             body: [
-              `Les photos de piscines et la vidéo d’accueil sont des illustrations et ne montrent pas nos réalisations, sauf mention contraire.`,
+              `La vidéo d’accueil est une illustration.`,
               `Les opinions sont une sélection d’avis publiés sur notre fiche Google, résumés et, le cas échéant, traduits. Nous ne vérifions pas si leurs auteurs ont fait appel à nous. Les textes complets sont consultables sur Google.`,
             ],
           },

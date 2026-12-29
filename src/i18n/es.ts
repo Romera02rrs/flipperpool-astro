@@ -1,3 +1,5 @@
+import type { PhotoId } from '../photos';
+
 export const es = {
   lang: 'es',
   ogLocale: 'es_ES',
@@ -69,8 +71,6 @@ export const es = {
       { value: 3, suffix: '', label: 'Generaciones de constructores' },
       { value: 10, suffix: '', label: 'Años de garantía de obra' },
     ],
-    img1Alt: 'Piscina rectangular en un patio blanco con palmeras',
-    img2Alt: 'Cascada de agua sobre un muro de piedra natural',
   },
   archive: {
     tag: 'De la hemeroteca',
@@ -102,21 +102,18 @@ export const es = {
         description:
           'Piscinas de hormigón gunitado diseñadas desde cero en Alicante y Valencia: estudio del terreno, proyecto técnico, excavación, estructura y acabados. La piscina que imaginas, construida para siempre.',
         tags: ['Gunitado', 'Desbordante', 'Skimmer'],
-        imgAlt: 'Piscina rectangular con spa integrado y tumbonas rojas',
       },
       {
         title: 'Reforma y rehabilitación',
         description:
           'Devolvemos la vida a piscinas con años de historia: impermeabilización, cambio de gresite, coronaciones de piedra y escaleras de obra.',
         tags: ['Gresite', 'Impermeabilización', 'Coronación'],
-        imgAlt: 'Piscina con coronación de piedra clara junto a un jardín con flores',
       },
       {
         title: 'Mantenimiento integral',
         description:
           'Cuidamos lo que construimos. Planes de mantenimiento anual, puesta a punto de temporada, tratamiento del agua y reparaciones con la garantía de quien conoce cada rincón de tu piscina.',
         tags: ['Temporada', 'Tratamiento', 'Reparación'],
-        imgAlt: 'Tumbonas de madera sobre el agua de una piscina',
       },
     ],
   },
@@ -165,19 +162,72 @@ export const es = {
     after: 'Con tu piscina',
   },
   gallery: {
-    tag: 'Inspiración',
-    headingBefore: 'Ideas para ',
-    headingEm: 'tu piscina',
-    subtitle:
-      'Estilos, acabados y ambientes para empezar a imaginar la tuya. Son imágenes ilustrativas, no obras nuestras.',
+    tag: 'Nuestras obras',
+    headingBefore: 'Algunas de ',
+    headingEm: 'nuestras piscinas',
+    subtitle: 'Desbordantes, con spa, con playa, con mosaico… Cada una hecha a medida para su casa y su terreno.',
     works: [
-      { title: 'Patio con palmeras', detail: 'Vaso rectangular' },
-      { title: 'Spa integrado', detail: 'Lámina de agua y tumbonas' },
-      { title: 'Cascada', detail: 'Muro de piedra natural' },
-      { title: 'Entre flores', detail: 'Coronación de piedra clara' },
-      { title: 'Zona de descanso', detail: 'Tumbonas a ras de agua' },
+      {
+        photo: 'piscina-vistas-denia' as PhotoId,
+        title: 'Vistas a Dénia',
+        detail: 'Focos, playa y escalera de obra',
+        alt: 'Piscina de obra iluminada con focos al anochecer, con playa y escalera, y vistas al castillo y al puerto de Dénia',
+      },
+      {
+        photo: 'piscina-con-spa' as PhotoId,
+        title: 'Piscina con spa',
+        detail: 'Gresite y piedra natural',
+        alt: 'Piscina de gresite azul con spa circular y suelo de piedra natural, vista desde arriba',
+      },
+      {
+        photo: 'piscina-jardin-cesped' as PhotoId,
+        title: 'En el jardín',
+        detail: 'Playa y borde de piedra clara',
+        alt: 'Piscina rectangular con playa y borde de piedra clara en un jardín con césped',
+      },
+      {
+        photo: 'piscina-borde-infinito-mar' as PhotoId,
+        title: 'Borde infinito',
+        detail: 'Terraza de barro y vistas al mar',
+        alt: 'Piscina de borde infinito con terraza de barro y vistas al mar',
+      },
+      {
+        photo: 'piscina-cascada-muro-piedra' as PhotoId,
+        title: 'Muro con cascadas',
+        detail: 'Piedra natural y dos profundidades',
+        alt: 'Piscina con dos caños de agua que caen desde un muro de piedra natural',
+      },
+      {
+        photo: 'piscina-moderna-playa' as PhotoId,
+        title: 'Líneas modernas',
+        detail: 'Playa, escalera y suelo gris',
+        alt: 'Piscina moderna alargada con playa, escalera de obra y suelo gris',
+      },
+      {
+        photo: 'piscina-palmeras-mosaico' as PhotoId,
+        title: 'Entre palmeras',
+        detail: 'Desbordante con dibujo en el fondo',
+        alt: 'Piscina desbordante de gresite azul con un dibujo en el fondo, rodeada de palmeras',
+      },
+      {
+        photo: 'piscina-desbordante-olivo' as PhotoId,
+        title: 'Desbordante',
+        detail: 'Escalera curva y piedra clara',
+        alt: 'Piscina desbordante con escalera curva y borde de piedra clara junto a un olivo',
+      },
+      {
+        photo: 'piscina-gresite-tortuga' as PhotoId,
+        title: 'La tortuga',
+        detail: 'Mosaico a medida y barro cocido',
+        alt: 'Piscina de gresite verde con una tortuga de mosaico en el fondo y suelo de barro cocido',
+      },
+      {
+        photo: 'piscina-casa-de-campo' as PhotoId,
+        title: 'Casa de campo',
+        detail: 'Repisa ancha y vaso elevado',
+        alt: 'Piscina elevada con repisa ancha delante de una casa de campo blanca',
+      },
     ],
-    workAlt: 'Imagen ilustrativa:',
     ctaTitle: 'La tuya puede ser la siguiente',
     ctaLabel: 'Cuéntanos tu idea',
     openAria: 'Ampliar imagen de',

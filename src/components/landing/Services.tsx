@@ -1,11 +1,9 @@
 import { motion } from 'framer-motion';
-import pool2 from '../../assets/pool-2.jpg';
-import pool3 from '../../assets/pool-3.jpg';
-import pool5 from '../../assets/pool-5.jpg';
 import { useDict } from '../../i18n/context';
+import { photo, type PhotoId } from '../../photos';
 import { EASE, Reveal, SectionTag, WaveDivider } from './shared';
 
-const IMAGES = [pool2, pool3, pool5];
+const PHOTOS: PhotoId[] = ['piscina-moderna-playa', 'piscina-gresite-tortuga', 'piscina-desbordante-olivo'];
 const NUMBERS = ['01', '02', '03'];
 
 export default function Services() {
@@ -30,7 +28,7 @@ export default function Services() {
         <div className="space-y-20 md:space-y-28">
           {dict.services.items.map((service, i) => {
             const reversed = i % 2 === 1;
-            const image = IMAGES[i];
+            const id = PHOTOS[i];
             const number = NUMBERS[i];
             return (
               <div
@@ -58,10 +56,9 @@ export default function Services() {
                   />
                   <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-abyss">
                     <img
-                      src={image.src}
-                      alt={service.imgAlt}
-                      width={image.width}
-                      height={image.height}
+                      {...photo(id)}
+                      sizes="(min-width: 1024px) 560px, 60vw"
+                      alt={dict.gallery.works.find((w) => w.photo === id)!.alt}
                       className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                       loading="lazy"
                       decoding="async"

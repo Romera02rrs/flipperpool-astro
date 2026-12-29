@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import pool3 from '../../assets/pool-3.jpg';
+import gresite from '../../assets/gresite.svg';
 import { BUSINESS } from '../../business';
 import { useDict } from '../../i18n/context';
 import { SectionTag } from './shared';
@@ -19,18 +19,22 @@ export default function Testimonials() {
     <section
       id="resenas"
       data-dark="0"
-      className="relative overflow-hidden py-28 md:py-40"
+      className="relative overflow-hidden bg-abyss py-28 md:py-40"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Fondo fijo tipo ventana */}
+      {/* Gresite: se ve en los bordes y se apaga hacia el centro, donde va el texto */}
       <div
-        className="absolute inset-0 bg-cover bg-fixed bg-center"
-        style={{ backgroundImage: `url(${pool3.src})` }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-center [mask-image:radial-gradient(ellipse_62%_70%_at_center,rgb(0_0_0/0.16)_30%,black_110%)]"
+        style={{ backgroundImage: `url("${gresite.src}")` }}
       />
-      <div className="absolute inset-0 bg-abyss/80" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_60%_75%_at_center,color-mix(in_srgb,var(--color-deep)_27%,transparent),transparent)]"
+      />
 
       <div className="relative mx-auto max-w-4xl px-5 text-center md:px-10">
         <SectionTag light>{tag}</SectionTag>

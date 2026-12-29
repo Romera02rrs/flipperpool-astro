@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import pool1 from '../../assets/pool-1.jpg';
-import pool4 from '../../assets/pool-4.jpg';
 import { useDict } from '../../i18n/context';
+import { photo, type PhotoId } from '../../photos';
 import { Counter, Reveal, SectionTag } from './shared';
 
 export default function Legacy() {
   const dict = useDict();
+  const altOf = (id: PhotoId) => dict.gallery.works.find((w) => w.photo === id)!.alt;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const yFast = useTransform(scrollYProgress, [0, 1], [60, -60]);
@@ -28,10 +28,9 @@ export default function Legacy() {
           <motion.div style={{ y: ySlow }} className="relative z-10 w-[72%]">
             <div className="overflow-hidden rounded-t-[10rem] rounded-b-2xl shadow-2xl shadow-deep/20">
               <img
-                src={pool1.src}
-                alt={dict.legacy.img1Alt}
-                width={pool1.width}
-                height={pool1.height}
+                {...photo('piscina-jardin-cesped')}
+                sizes="(min-width: 1024px) 420px, 60vw"
+                alt={altOf('piscina-jardin-cesped')}
                 className="aspect-[3/4.4] w-full object-cover transition-transform duration-700 hover:scale-105"
                 loading="lazy"
                 decoding="async"
@@ -41,10 +40,9 @@ export default function Legacy() {
           <motion.div style={{ y: yFast }} className="absolute right-0 bottom-[-8%] z-20 w-[46%]">
             <div className="overflow-hidden rounded-2xl border-8 border-paper shadow-2xl shadow-deep/25">
               <img
-                src={pool4.src}
-                alt={dict.legacy.img2Alt}
-                width={pool4.width}
-                height={pool4.height}
+                {...photo('piscina-cascada-muro-piedra')}
+                sizes="(min-width: 1024px) 480px, 40vw"
+                alt={altOf('piscina-cascada-muro-piedra')}
                 className="aspect-[3/4] w-full object-cover transition-transform duration-700 hover:scale-105"
                 loading="lazy"
                 decoding="async"

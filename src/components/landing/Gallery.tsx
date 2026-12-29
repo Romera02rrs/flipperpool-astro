@@ -1,24 +1,28 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import pool1 from '../../assets/pool-1.jpg';
-import pool2 from '../../assets/pool-2.jpg';
-import pool3 from '../../assets/pool-3.jpg';
-import pool4 from '../../assets/pool-4.jpg';
-import pool5 from '../../assets/pool-5.jpg';
 import { useDict } from '../../i18n/context';
 import type { Dictionary } from '../../i18n';
+import { fullPhoto, photo, type PhotoId } from '../../photos';
 import { EASE, Reveal, SectionTag } from './shared';
 
-// La parte visual de cada obra; los textos viven en el diccionario (mismo orden)
-const WORK_MEDIA = [
-  { image: pool1, tall: true },
-  { image: pool2, tall: false },
-  { image: pool4, tall: true },
-  { image: pool3, tall: false },
-  { image: pool5, tall: true },
-];
+type Work = Dictionary['gallery']['works'][number];
 
-type Work = Dictionary['gallery']['works'][number] & (typeof WORK_MEDIA)[number];
+// Hueco de cada foto en el mosaico (`.mosaic` en global.css) y parte que se ve al recortarla.
+// `sizes` cuenta con el recorte: en una pieza vertical la foto se pinta más ancha que la pieza.
+const BIG = '(min-width: 1280px) 670px, (min-width: 1024px) 50vw, (min-width: 640px) 92vw, 60vw';
+const SMALL = '(min-width: 1280px) 350px, (min-width: 1024px) 27vw, (min-width: 640px) 46vw, 40vw';
+const TILES: Record<PhotoId, { area: string; position: string; sizes: string }> = {
+  'piscina-vistas-denia': { area: 'a', position: '50% 50%', sizes: BIG },
+  'piscina-con-spa': { area: 'b', position: '82% 50%', sizes: BIG },
+  'piscina-jardin-cesped': { area: 'c', position: '50% 50%', sizes: BIG },
+  'piscina-borde-infinito-mar': { area: 'd', position: '50% 42%', sizes: BIG },
+  'piscina-cascada-muro-piedra': { area: 'e', position: '50% 60%', sizes: BIG },
+  'piscina-moderna-playa': { area: 'f', position: '62% 50%', sizes: BIG },
+  'piscina-palmeras-mosaico': { area: 'g', position: '38% 50%', sizes: BIG },
+  'piscina-desbordante-olivo': { area: 'h', position: '50% 45%', sizes: BIG },
+  'piscina-gresite-tortuga': { area: 'i', position: '50% 62%', sizes: BIG },
+  'piscina-casa-de-campo': { area: 'j', position: '50% 60%', sizes: SMALL },
+};
 
 function WorkCard({
   work,
@@ -30,8 +34,10 @@ function WorkCard({
   onOpen: () => void;
 }) {
   const dict = useDict();
+  const tile = TILES[work.photo];
   return (
     <motion.div
+      style={{ gridArea: tile.area }}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
@@ -46,25 +52,23 @@ function WorkCard({
           onOpen();
         }
       }}
-      className="group relative mb-5 break-inside-avoid cursor-pointer overflow-hidden rounded-2xl md:mb-6"
+      className="group relative cursor-pointer overflow-hidden rounded-2xl"
     >
       <img
-        src={work.image.src}
-        alt={`${dict.gallery.workAlt} ${work.title}, ${work.detail}`}
-        width={work.image.width}
-        height={work.image.height}
+        {...photo(work.photo)}
+        sizes={tile.sizes}
+        style={{ objectPosition: tile.position }}
+        alt={work.alt}
         loading="lazy"
         decoding="async"
-        className={`w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110 ${
-          work.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
-        }`}
+        className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
       />
       {/* Velo con datos de la obra */}
-      <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
-        <span className="translate-y-4 text-[11px] font-medium tracking-[0.3em] text-sky uppercase transition-transform duration-500 group-hover:translate-y-0">
+      <div className="absolute inset-0 flex flex-col justify-end [text-shadow:0_1px_10px_rgb(2_18_38/0.9)] bg-gradient-to-t from-abyss/85 via-abyss/20 to-transparent p-3.5 opacity-0 sm:p-6 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+        <span className="hidden translate-y-4 text-[11px] sm:block [@media(hover:none)]:translate-y-0 font-medium tracking-[0.12em] xl:tracking-[0.25em] text-sky uppercase transition-transform duration-500 group-hover:translate-y-0">
           {work.detail}
         </span>
-        <span className="font-display mt-1 translate-y-4 text-2xl font-medium text-white transition-transform delay-75 duration-500 group-hover:translate-y-0 md:text-3xl">
+        <span className="font-display mt-1 translate-y-4 [@media(hover:none)]:translate-y-0 text-lg leading-tight font-medium text-white sm:text-2xl transition-transform delay-75 duration-500 group-hover:translate-y-0">
           {work.title}
         </span>
       </div>
@@ -92,6 +96,9 @@ function Lightbox({
   const dict = useDict();
   const [direction, setDirection] = useState(0);
   const work = works[index];
+  const { preview, ...full } = fullPhoto(work.photo);
+  // Entera y tan grande como quepa, sin pasar nunca de su resolución original
+  const fit = `min(100vw - 1.5rem, (100svh - var(--chrome)) * ${full.width / full.height}, ${full.width}px)`;
 
   const prev = useCallback(() => {
     setDirection(-1);
@@ -118,7 +125,7 @@ function Lightbox({
   }, [onClose, prev, next]);
 
   const arrowClasses =
-    'group absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-sky hover:text-ink hover:border-sky md:h-14 md:w-14';
+    'group absolute bottom-5 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-abyss/50 text-white backdrop-blur-md transition-all duration-300 hover:bg-sky hover:text-ink hover:border-sky lg:top-1/2 lg:bottom-auto lg:h-14 lg:w-14 lg:-translate-y-1/2 [@media(max-height:500px)]:top-1/2 [@media(max-height:500px)]:bottom-auto [@media(max-height:500px)]:-translate-y-1/2';
 
   return (
     <motion.div
@@ -130,7 +137,7 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${dict.gallery.dialogAria} ${work.title}`}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-abyss/95 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-abyss/95 backdrop-blur-md [--chrome:11rem] [@media(max-height:500px)]:[--chrome:4.5rem]"
     >
       {/* Cerrar */}
       <button
@@ -157,7 +164,7 @@ function Lightbox({
           prev();
         }}
         aria-label={dict.gallery.prevAria}
-        className={`${arrowClasses} left-3 md:left-8`}
+        className={`${arrowClasses} left-4 lg:left-6`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M19 12H5m6-6-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -166,7 +173,7 @@ function Lightbox({
 
       {/* Imagen + pie */}
       <div
-        className="flex max-h-[86svh] w-full max-w-5xl flex-col items-center px-16 md:px-28"
+        className="flex flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
         <AnimatePresence mode="wait" custom={direction}>
@@ -177,18 +184,23 @@ function Lightbox({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: direction * -80, scale: 0.96 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="flex min-h-0 flex-col items-center"
+            className="flex flex-col items-center"
           >
             <img
-              src={work.image.src}
-              alt={`${dict.gallery.workAlt} ${work.title}, ${work.detail}`}
-              className="min-h-0 max-h-[68svh] w-auto max-w-full rounded-2xl object-contain shadow-2xl shadow-black/50"
+              {...full}
+              alt={work.alt}
+              style={{
+                width: `calc(${fit})`,
+                aspectRatio: full.width / full.height,
+                backgroundImage: `url(${preview})`,
+              }}
+              className="h-auto max-w-none rounded-xl bg-cover shadow-2xl shadow-black/50"
             />
-            <figcaption className="mt-5 text-center">
-              <span className="font-display block text-2xl font-medium text-white md:text-3xl">
+            <figcaption className="mt-3 h-14 px-20 text-center [@media(max-height:500px)]:mt-2 [@media(max-height:500px)]:h-7">
+              <span className="font-display block text-xl leading-tight font-medium text-white md:text-2xl">
                 {work.title}
               </span>
-              <span className="mt-1 block text-[11px] font-medium tracking-[0.3em] text-sky uppercase">
+              <span className="mt-1 block [@media(max-height:500px)]:hidden text-[10px] font-medium tracking-[0.15em] text-sky uppercase md:text-[11px] md:tracking-[0.3em]">
                 {work.detail}
               </span>
             </figcaption>
@@ -203,7 +215,7 @@ function Lightbox({
           next();
         }}
         aria-label={dict.gallery.nextAria}
-        className={`${arrowClasses} right-3 md:right-8`}
+        className={`${arrowClasses} right-4 lg:right-6`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -217,7 +229,7 @@ export default function Gallery() {
   const dict = useDict();
   const [active, setActive] = useState<number | null>(null);
 
-  const works: Work[] = dict.gallery.works.map((text, i) => ({ ...text, ...WORK_MEDIA[i] }));
+  const { works } = dict.gallery;
 
   return (
     <section id="obras" className="relative bg-paper py-24 md:py-32">
@@ -237,7 +249,7 @@ export default function Gallery() {
           </Reveal>
         </div>
 
-        <div className="columns-1 gap-5 sm:columns-2 md:gap-6 lg:columns-3">
+        <div className="mosaic">
           {works.map((work, i) => (
             <WorkCard key={work.title} work={work} index={i} onOpen={() => setActive(i)} />
           ))}
@@ -245,16 +257,17 @@ export default function Gallery() {
           {/* Tarjeta CTA dentro del muro */}
           <motion.a
             href="#contacto"
+            style={{ gridArea: 'k' }}
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            className="group mb-5 flex aspect-[4/3] break-inside-avoid flex-col items-center justify-center gap-4 rounded-2xl border border-deep/20 bg-mist text-center transition-colors duration-500 hover:bg-deep md:mb-6"
+            className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-deep/20 bg-mist p-4 text-center transition-colors duration-500 hover:bg-deep"
           >
-            <span className="font-display px-8 text-3xl font-medium text-deep transition-colors duration-500 group-hover:text-white">
+            <span className="font-display text-2xl leading-tight font-medium text-deep transition-colors duration-500 group-hover:text-white">
               {dict.gallery.ctaTitle}
             </span>
-            <span className="flex items-center gap-2 text-xs font-medium tracking-[0.3em] text-ink/60 uppercase transition-colors duration-500 group-hover:text-sky">
+            <span className="flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-ink/60 uppercase transition-colors duration-500 group-hover:text-sky">
               {dict.gallery.ctaLabel}
               <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />

@@ -20,7 +20,6 @@ interface ServiceTexts {
   breadcrumbAria: string;
   quote: string;
   call: string;
-  imageNote: string;
   faqHeading: string;
   closing: { heading: string; text: string; simulator: string };
   related: string;
@@ -32,7 +31,6 @@ const es: ServiceTexts = {
   breadcrumbAria: 'Ruta de navegación',
   quote: 'Pedir presupuesto',
   call: 'Llamar',
-  imageNote: 'Imagen ilustrativa',
   faqHeading: 'Preguntas frecuentes',
   closing: {
     heading: '¿Hablamos de tu piscina?',
@@ -207,7 +205,6 @@ const en: ServiceTexts = {
   breadcrumbAria: 'Breadcrumb',
   quote: 'Get a quote',
   call: 'Call',
-  imageNote: 'Illustrative image',
   faqHeading: 'Frequently asked questions',
   closing: {
     heading: 'Shall we talk about your pool?',
@@ -387,7 +384,6 @@ const de: ServiceTexts = {
   breadcrumbAria: 'Navigationspfad',
   quote: 'Angebot anfordern',
   call: 'Anrufen',
-  imageNote: 'Beispielbild',
   faqHeading: 'Häufige Fragen',
   closing: {
     heading: 'Sprechen wir über Ihren Pool?',
@@ -567,7 +563,6 @@ const fr: ServiceTexts = {
   breadcrumbAria: 'Fil d’Ariane',
   quote: 'Demander un devis',
   call: 'Appeler',
-  imageNote: 'Image d’illustration',
   faqHeading: 'Questions fréquentes',
   closing: {
     heading: 'Parlons de votre piscine',

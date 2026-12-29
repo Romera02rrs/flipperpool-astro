@@ -4,6 +4,7 @@ import '@fontsource-variable/jost/index.css';
 import '../styles/global.css';
 import { LOCALES, SITE_URL, de, en, es, fr, type LocaleCode } from '../i18n';
 import { BUSINESS } from '../business';
+import { photo, type PhotoId } from '../photos';
 import Chat from '../components/Chat';
 import CookieConsent from '../components/CookieConsent.astro';
 
@@ -13,17 +14,20 @@ interface Props {
   description: string;
   /** Ruta de esta página en cada idioma; por defecto, las portadas. */
   paths?: Record<LocaleCode, string>;
+  /** Imagen al compartir la página (1200 × 630) */
+  image?: string;
   /** El chat se quita donde su botón taparía los de la página. */
   chat?: boolean;
 }
 
-const { lang, title, description, paths, chat: showChat = true } = Astro.props;
+const { lang, title, description, paths, image = '/og-cover.jpg', chat: showChat = true } = Astro.props;
 const pathFor = (code: LocaleCode) => paths?.[code] ?? LOCALES.find((l) => l.code === code)!.path;
 
 const canonicalUrl = new URL(pathFor(lang), SITE_URL).href;
-const ogImageUrl = new URL('/og-cover.jpg', SITE_URL).href;
+const ogImageUrl = new URL(image, SITE_URL).href;
 const ogLocales: Record<LocaleCode, string> = { es: 'es_ES', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' };
 
+const WORK_PHOTOS: PhotoId[] = ['piscina-vistas-denia', 'piscina-moderna-playa', 'piscina-con-spa'];
 const { services, chat } = { es, en, de, fr }[lang];
 const areaServed = [
   { '@type': 'AdministrativeArea', name: 'Alicante' },
@@ -46,7 +50,7 @@ const businessSchema = {
   email: BUSINESS.email,
   sameAs: [BUSINESS.googleProfile, BUSINESS.instagram],
   foundingDate: '1991',
-  image: ogImageUrl,
+  image: WORK_PHOTOS.map((id) => new URL(photo(id).src, SITE_URL).href),
   logo: new URL('/favicon.svg', SITE_URL).href,
   priceRange: '€€€',
   address: {
@@ -88,7 +92,8 @@ const websiteSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0461c1" />
 
@@ -109,8 +114,8 @@ const websiteSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1280" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={ogLocales[lang]} />
     {LOCALES.filter((l) => l.code !== lang).map((locale) => (
       <meta property="og:locale:alternate" content={ogLocales[locale.code]} />
