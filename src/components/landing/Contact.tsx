@@ -4,6 +4,8 @@ import { useDict } from '../../i18n/context';
 import { LEGAL_ROUTES } from '../../i18n/legal-routes';
 import type { LocaleCode } from '../../i18n';
 import { BUSINESS } from '../../business';
+import { SOURCES } from '../../contact-form';
+import PhotoField, { type Photo } from './PhotoField';
 import { EASE, Reveal, SectionTag } from './shared';
 
 const ICONS: Record<string, ReactNode> = {
@@ -25,20 +27,24 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-const PROVINCES = [
-  { value: 'Alicante', labelKey: 'provinceAlicante' as const },
-  { value: 'Valencia', labelKey: 'provinceValencia' as const },
-];
+const PROVINCES = ['Alicante', 'Valencia'] as const;
 
-function ProvinceSelect({
+function Select({
+  name,
   label,
+  note,
   placeholder,
-  labels,
+  options,
+  clearable = false,
   fieldClasses,
 }: {
+  name: string;
   label: string;
+  note?: string;
   placeholder: string;
-  labels: { Alicante: string; Valencia: string };
+  options: { value: string; label: string }[];
+  /** Añade el texto de ayuda como primera opción, para poder dejarlo otra vez sin elegir */
+  clearable?: boolean;
   fieldClasses: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -62,14 +68,16 @@ function ProvinceSelect({
     };
   }, [open]);
 
-  const selectedLabel = value ? labels[value as keyof typeof labels] : null;
+  const selectedLabel = options.find((option) => option.value === value)?.label;
+  const items = clearable ? [{ value: '', label: placeholder }, ...options] : options;
 
   return (
     <div ref={rootRef} className="relative block">
       <span className="mb-1 block text-[11px] font-medium tracking-[0.25em] text-sky/80 uppercase">
         {label}
+        {note && <span className="tracking-normal text-white/60 normal-case"> ({note})</span>}
       </span>
-      <input type="hidden" name="provincia" value={value} />
+      <input type="hidden" name={name} value={value} />
       <button
         type="button"
         aria-haspopup="listbox"
@@ -107,9 +115,9 @@ function ProvinceSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.22, ease: EASE }}
-            className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-20 overflow-hidden rounded-2xl border border-sky/25 bg-abyss/95 p-1.5 shadow-[0_20px_50px_-12px_rgba(4,29,56,0.85)] backdrop-blur-xl"
+            className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-20 space-y-1.5 overflow-hidden rounded-2xl border border-sky/25 bg-abyss/95 p-1.5 shadow-[0_20px_50px_-12px_rgba(4,29,56,0.85)] backdrop-blur-xl"
           >
-            {PROVINCES.map((option) => {
+            {items.map((option) => {
               const active = value === option.value;
               return (
                 <li key={option.value} role="option" aria-selected={active}>
@@ -125,7 +133,7 @@ function ProvinceSelect({
                         : 'text-white/85 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <span>{labels[option.value as keyof typeof labels]}</span>
+                    <span>{option.label}</span>
                     {active && (
                       <svg viewBox="0 0 24 24" className="h-4 w-4 text-sky" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
@@ -147,6 +155,8 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [preparing, setPreparing] = useState(false);
 
   const contactItems = [
     { icon: 'phone', label: dict.contact.info.phoneLabel, value: BUSINESS.phone, href: BUSINESS.phoneHref },
@@ -176,20 +186,23 @@ export default function Contact() {
     }
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const body = new FormData();
+      body.set(
+        'datos',
+        JSON.stringify({
           nombre: data.get('nombre'),
           telefono: data.get('telefono'),
           email: data.get('email'),
           provincia,
           municipio: data.get('municipio'),
           mensaje: data.get('mensaje'),
+          origen: data.get('origen'),
           idioma: dict.lang,
           privacidad: true,
         }),
-      });
+      );
+      photos.forEach((photo, i) => body.append('fotos', photo.blob, `terreno-${i + 1}.jpg`));
+      const response = await fetch('/api/contact', { method: 'POST', body });
 
       const result = (await response.json()) as { success?: boolean; error?: string };
 
@@ -342,13 +355,11 @@ export default function Contact() {
                   />
                 </label>
                 <div className="grid gap-7 sm:grid-cols-2">
-                  <ProvinceSelect
+                  <Select
+                    name="provincia"
                     label={dict.contact.form.province}
                     placeholder={dict.contact.form.provincePlaceholder}
-                    labels={{
-                      Alicante: dict.contact.form.provinceAlicante,
-                      Valencia: dict.contact.form.provinceValencia,
-                    }}
+                    options={PROVINCES.map((value) => ({ value, label: dict.contact.form[`province${value}`] }))}
                     fieldClasses={fieldClasses}
                   />
                   <label className="block">
@@ -377,6 +388,16 @@ export default function Contact() {
                     className={`${fieldClasses} resize-none`}
                   />
                 </label>
+                <Select
+                  name="origen"
+                  label={dict.contact.form.source}
+                  note={dict.contact.form.optional}
+                  placeholder={dict.contact.form.sourcePlaceholder}
+                  options={SOURCES.map((value) => ({ value, label: dict.contact.form.sources[value] }))}
+                  clearable
+                  fieldClasses={fieldClasses}
+                />
+                <PhotoField photos={photos} onChange={setPhotos} preparing={preparing} onPreparing={setPreparing} />
                 <div>
                   <label className="flex cursor-pointer items-start gap-3 text-sm font-light text-white/80">
                     <input
@@ -407,7 +428,7 @@ export default function Contact() {
                 )}
                 <button
                   type="submit"
-                  disabled={sending}
+                  disabled={sending || preparing}
                   className="group relative w-full overflow-hidden rounded-full bg-sky py-4 text-sm font-semibold tracking-[0.25em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02] disabled:cursor-wait disabled:opacity-70"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 group-hover:translate-x-0" />

@@ -22,7 +22,7 @@ const tel = `<a href="${B.phoneHref}">${B.phone}</a>`;
 
 export const LEGAL: Record<LocaleCode, LegalTexts> = {
   es: {
-    updated: `Última actualización: 25 de diciembre de 2026`,
+    updated: `Última actualización: 29 de diciembre de 2026`,
     back: `Volver a la web`,
     note: ``,
     docs: {
@@ -107,6 +107,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Qué datos tratamos y para qué`,
             body: [
               `Cuando envías el formulario recibimos tu nombre, teléfono, correo, provincia, municipio, idioma y mensaje. Los usamos solo para responderte, concertar la visita y preparar el presupuesto. Si nos llamas o escribes, tratamos los datos que nos facilites con el mismo fin.`,
+              `En el formulario también puedes, si quieres, añadir fotos del terreno y decirnos cómo nos has conocido. Las fotos nos ayudan a preparar el presupuesto: las reducimos en tu dispositivo, les quitamos los datos ocultos, como la ubicación, y nos llegan por correo electrónico sin guardarse en la web. Procura que no salgan personas en ellas. Cómo nos has conocido lo usamos solo para saber qué medios nos traen clientes.`,
               `Si aceptas las cookies de medición o publicidad, también se tratan datos de navegación. Lo explicamos en la <a href="/cookies/">política de cookies</a>.`,
               `No tomamos decisiones automatizadas ni elaboramos perfiles con los datos del formulario.`,
               `Si pides presupuesto desde el simulador de piscinas, recibimos tu nombre, teléfono, municipio, provincia, idioma, el correo, el tamaño y el mensaje si los pones, la piscina que has diseñado y la imagen de tu jardín. La foto se queda en tu dispositivo hasta que pulsas «Enviar», y le quitamos los datos ocultos, como la ubicación. La web no la guarda: nos llega por correo electrónico. Procura que no salgan personas en ella.`,
@@ -117,7 +118,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Base legal`,
             body: [
               `Para las solicitudes, aplicar medidas precontractuales a petición tuya (art. 6.1.b del RGPD). Para las cookies opcionales, tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras.`,
-              `Los campos del formulario son necesarios para atenderte; sin ellos no podemos preparar el presupuesto.`,
+              `Los campos del formulario son necesarios para atenderte, salvo los marcados como opcionales; sin ellos no podemos preparar el presupuesto. Para saber cómo nos has conocido, nuestro interés legítimo en valorar qué medios funcionan (art. 6.1.f), al que puedes oponerte escribiéndonos.`,
               `Para el chat, aplicar medidas precontractuales a petición tuya (art. 6.1.b) y nuestro interés legítimo en comprobar que el asistente funciona bien y evitar abusos (art. 6.1.f), al que puedes oponerte escribiéndonos. Si prefieres no usarlo, tienes el formulario y el teléfono.`,
             ],
           },
@@ -180,7 +181,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
     },
   },
   en: {
-    updated: `Last updated: 25 December 2026`,
+    updated: `Last updated: 29 December 2026`,
     back: `Back to the website`,
     note: `This is a translation. If there is any discrepancy, the Spanish version prevails.`,
     docs: {
@@ -265,6 +266,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `What data we process and why`,
             body: [
               `When you send the form we receive your name, phone, email, province, town, language and message. We use them only to reply, arrange the visit and prepare the quote. If you call or write to us, we process the details you give us for the same purpose.`,
+              `In the form you can also, if you wish, add photos of the plot and tell us how you heard about us. The photos help us prepare the quote: we shrink them on your device, strip their hidden data, such as the location, and receive them by email without storing them on the website. Please try not to include people in them. We use how you heard about us only to learn which channels bring us clients.`,
               `If you accept measurement or advertising cookies, browsing data is also processed. See the <a href="/en/cookies/">cookie policy</a>.`,
               `We make no automated decisions and build no profiles with the form data.`,
               `If you request a quote from the pool simulator, we receive your name, phone, town, province, language, your email, the size and your message if you give them, the pool you designed and the picture of your garden. The photo stays on your device until you press “Send”, and we strip its hidden data, such as the location. The website does not store it: it reaches us by email. Please try not to include people in it.`,
@@ -275,7 +277,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Legal basis`,
             body: [
               `For requests, taking steps at your request before a contract (Art. 6(1)(b) GDPR). For optional cookies, your consent (Art. 6(1)(a)), which you can withdraw at any time.`,
-              `The form fields are needed to help you; without them we cannot prepare the quote.`,
+              `The form fields are needed to help you, except those marked as optional; without them we cannot prepare the quote. For how you heard about us, our legitimate interest in assessing which channels work (Art. 6(1)(f)), to which you can object by writing to us.`,
               `For the chat, taking steps at your request before a contract (Art. 6(1)(b)) and our legitimate interest in checking that the assistant works properly and preventing misuse (Art. 6(1)(f)), to which you can object by writing to us. If you prefer not to use it, the form and the phone are available.`,
             ],
           },
@@ -338,7 +340,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
     },
   },
   de: {
-    updated: `Letzte Aktualisierung: 25. Dezember 2026`,
+    updated: `Letzte Aktualisierung: 29. Dezember 2026`,
     back: `Zurück zur Website`,
     note: `Dies ist eine Übersetzung. Bei Abweichungen gilt die spanische Fassung.`,
     docs: {
@@ -423,6 +425,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Welche Daten wir verarbeiten und wozu`,
             body: [
               `Wenn Sie das Formular senden, erhalten wir Name, Telefon, E-Mail, Provinz, Gemeinde, Sprache und Nachricht. Wir verwenden sie nur, um Ihnen zu antworten, den Besuch zu vereinbaren und das Angebot zu erstellen. Wenn Sie anrufen oder schreiben, verarbeiten wir Ihre Angaben zum selben Zweck.`,
+              `Im Formular können Sie außerdem freiwillig Fotos vom Grundstück hinzufügen und angeben, wie Sie von uns erfahren haben. Die Fotos helfen uns bei der Angebotserstellung: Wir verkleinern sie auf Ihrem Gerät, entfernen verborgene Daten wie den Standort und erhalten sie per E-Mail, ohne sie auf der Website zu speichern. Bitte achten Sie darauf, dass keine Personen zu sehen sind. Wie Sie von uns erfahren haben, nutzen wir nur, um zu wissen, über welche Wege Kunden zu uns kommen.`,
               `Wenn Sie Mess- oder Werbe-Cookies akzeptieren, werden auch Nutzungsdaten verarbeitet. Siehe <a href="/de/cookies/">Cookie-Richtlinie</a>.`,
               `Mit den Formulardaten treffen wir keine automatisierten Entscheidungen und erstellen keine Profile.`,
               `Wenn Sie über den Pool-Simulator ein Angebot anfordern, erhalten wir Name, Telefon, Gemeinde, Provinz, Sprache, gegebenenfalls Ihre E-Mail, die Größe und Ihre Nachricht, den gestalteten Pool und das Bild Ihres Gartens. Das Foto bleibt auf Ihrem Gerät, bis Sie auf „Senden“ tippen; verborgene Daten wie der Standort werden entfernt. Die Website speichert es nicht: Es erreicht uns per E-Mail. Bitte achten Sie darauf, dass keine Personen zu sehen sind.`,
@@ -433,7 +436,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Rechtsgrundlage`,
             body: [
               `Bei Anfragen vorvertragliche Maßnahmen auf Ihren Wunsch (Art. 6 Abs. 1 lit. b DSGVO). Bei optionalen Cookies Ihre Einwilligung (Art. 6 Abs. 1 lit. a), die Sie jederzeit widerrufen können.`,
-              `Die Formularfelder sind nötig, um Ihnen zu helfen; ohne sie können wir kein Angebot erstellen.`,
+              `Die Formularfelder sind nötig, um Ihnen zu helfen, außer den als optional gekennzeichneten; ohne sie können wir kein Angebot erstellen. Für die Angabe, wie Sie von uns erfahren haben: unser berechtigtes Interesse, die Wirkung unserer Werbewege einzuschätzen (Art. 6 Abs. 1 lit. f), dem Sie per Nachricht an uns widersprechen können.`,
               `Für den Chat: vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b) und unser berechtigtes Interesse, die Funktion des Assistenten zu prüfen und Missbrauch zu verhindern (Art. 6 Abs. 1 lit. f), dem Sie per Nachricht an uns widersprechen können. Wenn Sie ihn nicht nutzen möchten, stehen Formular und Telefon zur Verfügung.`,
             ],
           },
@@ -496,7 +499,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
     },
   },
   fr: {
-    updated: `Dernière mise à jour : 25 décembre 2026`,
+    updated: `Dernière mise à jour : 29 décembre 2026`,
     back: `Retour au site`,
     note: `Ceci est une traduction. En cas de divergence, la version espagnole prévaut.`,
     docs: {
@@ -581,6 +584,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Quelles données et pourquoi`,
             body: [
               `Lorsque vous envoyez le formulaire, nous recevons vos nom, téléphone, e-mail, province, commune, langue et message. Nous les utilisons uniquement pour vous répondre, organiser la visite et préparer le devis. Si vous nous appelez ou nous écrivez, nous traitons vos données dans le même but.`,
+              `Dans le formulaire, vous pouvez aussi, si vous le souhaitez, ajouter des photos du terrain et nous dire comment vous nous avez connus. Les photos nous aident à préparer le devis : nous les réduisons sur votre appareil, supprimons leurs données cachées, comme la localisation, et les recevons par e-mail sans les conserver sur le site. Évitez d’y faire figurer des personnes. La façon dont vous nous avez connus nous sert uniquement à savoir quels canaux nous amènent des clients.`,
               `Si vous acceptez les cookies de mesure ou de publicité, des données de navigation sont aussi traitées. Voir la <a href="/fr/cookies/">politique de cookies</a>.`,
               `Nous ne prenons aucune décision automatisée et n’établissons aucun profil avec les données du formulaire.`,
               `Si vous demandez un devis depuis le simulateur de piscine, nous recevons vos nom, téléphone, commune, province, langue, votre e-mail, la taille et votre message si vous les indiquez, la piscine dessinée et l’image de votre jardin. La photo reste sur votre appareil jusqu’à ce que vous appuyiez sur « Envoyer », et ses données cachées, comme la localisation, sont supprimées. Le site ne la conserve pas : elle nous parvient par e-mail. Évitez d’y faire figurer des personnes.`,
@@ -591,7 +595,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
             heading: `Base légale`,
             body: [
               `Pour les demandes, des mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD). Pour les cookies facultatifs, votre consentement (art. 6.1.a), que vous pouvez retirer à tout moment.`,
-              `Les champs du formulaire sont nécessaires ; sans eux, nous ne pouvons pas préparer le devis.`,
+              `Les champs du formulaire sont nécessaires, sauf ceux indiqués comme facultatifs ; sans eux, nous ne pouvons pas préparer le devis. Pour la façon dont vous nous avez connus, notre intérêt légitime à évaluer quels canaux fonctionnent (art. 6.1.f), auquel vous pouvez vous opposer en nous écrivant.`,
               `Pour le chat, l’exécution de mesures précontractuelles à votre demande (art. 6.1.b) et notre intérêt légitime à vérifier que l’assistant fonctionne bien et à éviter les abus (art. 6.1.f), auquel vous pouvez vous opposer en nous écrivant. Si vous préférez ne pas l’utiliser, le formulaire et le téléphone restent disponibles.`,
             ],
           },

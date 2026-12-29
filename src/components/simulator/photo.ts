@@ -32,6 +32,15 @@ export async function readPhoto(file: File) {
   }
 }
 
+/** Guarda el lienzo en JPEG, bajando la calidad hasta que quepa en `maxBytes`. */
+export async function toJpeg(canvas: HTMLCanvasElement, maxBytes: number) {
+  for (const quality of [0.88, 0.75, 0.6, 0.4]) {
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    if (blob && blob.size <= maxBytes) return blob;
+  }
+  throw new Error('No se pudo crear la imagen');
+}
+
 /** Imagen final en JPEG: el jardín con la piscina y, debajo, una franja con el logo y el aviso. */
 export async function finalImage(scene: PoolScene, aspect: number, logo: HTMLImageElement, notice: string) {
   const width = Math.round(aspect >= 1 ? MAX_SIDE : MAX_SIDE * aspect);
@@ -54,9 +63,5 @@ export async function finalImage(scene: PoolScene, aspect: number, logo: HTMLIma
   ctx.font = `400 ${band * 0.32}px 'Jost Variable', sans-serif`;
   ctx.fillText(notice, width - band * 0.4, height + band * 0.53);
 
-  for (const quality of [0.88, 0.75, 0.6]) {
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
-    if (blob && blob.size <= MAX_BYTES) return blob;
-  }
-  throw new Error('No se pudo crear la imagen');
+  return toJpeg(canvas, MAX_BYTES);
 }

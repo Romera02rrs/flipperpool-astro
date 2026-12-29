@@ -1,18 +1,32 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { MAX_PHOTO_BYTES, MAX_PHOTOS, SOURCES, type Source } from '../../contact-form';
+import { es } from '../../i18n';
 import { escapeHtml, getEnv, sendMail } from '../../lib/mail';
+
+const fail = (status: number, error: string) =>
+  new Response(JSON.stringify({ success: false, error }), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json();
-    const { nombre, email, telefono, provincia, municipio, mensaje, idioma, privacidad } = body as {
+    if (Number(request.headers.get('content-length')) > MAX_PHOTOS * MAX_PHOTO_BYTES + 50_000) {
+      return fail(413, 'Las fotos pesan demasiado');
+    }
+
+    const form = await request.formData();
+    const body = JSON.parse(String(form.get('datos')));
+    const { nombre, email, telefono, provincia, municipio, mensaje, origen, idioma, privacidad } = body as {
       nombre?: string;
       email?: string;
       telefono?: string;
       provincia?: string;
       municipio?: string;
       mensaje?: string;
+      origen?: string;
       idioma?: string;
       privacidad?: boolean;
     };
@@ -35,6 +49,22 @@ export const POST: APIRoute = async ({ request }) => {
         { status: 400, headers: { 'Content-Type': 'application/json' } },
       );
     }
+
+    // Fotos del terreno, opcionales. La web ya las reduce y las pasa a JPEG; aquí se comprueba.
+    const photos = form.getAll('fotos');
+    if (photos.length > MAX_PHOTOS) return fail(400, `Puedes enviar ${MAX_PHOTOS} fotos como máximo`);
+    const attachments = [];
+    for (const [i, photo] of photos.entries()) {
+      if (!(photo instanceof File)) return fail(400, 'Foto no válida');
+      if (photo.size > MAX_PHOTO_BYTES) return fail(413, 'Las fotos pesan demasiado');
+      const jpeg = Buffer.from(await photo.arrayBuffer());
+      if (jpeg[0] !== 0xff || jpeg[1] !== 0xd8 || jpeg[2] !== 0xff) return fail(415, 'La foto no es JPEG');
+      attachments.push({ filename: `terreno-${i + 1}.jpg`, content: jpeg, contentType: 'image/jpeg' });
+    }
+    const origenNombre = SOURCES.includes(origen as Source)
+      ? es.contact.form.sources[origen as Source]
+      : 'No indicado';
+    const fotosTexto = attachments.length ? `${attachments.length} (adjuntas)` : 'Sin fotos';
 
     const gmailUser = getEnv('GMAIL_USER');
     const gmailAppPassword = getEnv('GMAIL_APP_PASSWORD');
@@ -74,6 +104,8 @@ Teléfono: ${(telefono || 'No especificado').trim()}
 Provincia: ${provincia.trim()}
 Municipio: ${municipio.trim()}
 Idioma del cliente: ${idiomaNombre}
+Cómo nos ha conocido: ${origenNombre}
+Fotos del terreno: ${fotosTexto}
 Mensaje:
 ${mensaje.trim()}
       `.trim(),
@@ -86,10 +118,13 @@ ${mensaje.trim()}
           <p><strong>Provincia:</strong> ${safeProvincia}</p>
           <p><strong>Municipio:</strong> ${safeMunicipio}</p>
           <p><strong>Idioma del cliente:</strong> ${escapeHtml(idiomaNombre)}</p>
+          <p><strong>Cómo nos ha conocido:</strong> ${escapeHtml(origenNombre)}</p>
+          <p><strong>Fotos del terreno:</strong> ${fotosTexto}</p>
           <p><strong>Mensaje:</strong></p>
           <p style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${safeMensaje}</p>
         </div>
       `,
+      attachments,
     });
 
     return new Response(
