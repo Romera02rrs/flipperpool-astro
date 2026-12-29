@@ -127,7 +127,7 @@ function Select({
                       setValue(option.value);
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-light transition-colors duration-200 ${
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-light transition-colors duration-200 ${
                       active
                         ? 'bg-sky/15 text-sky'
                         : 'text-white/85 hover:bg-white/10 hover:text-white'
@@ -429,7 +429,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={sending || preparing}
-                  className="group relative w-full overflow-hidden rounded-full bg-sky py-4 text-sm font-semibold tracking-[0.25em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02] disabled:cursor-wait disabled:opacity-70"
+                  className="group relative w-full cursor-pointer overflow-hidden rounded-full bg-sky py-4 text-sm font-semibold tracking-[0.25em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02] disabled:cursor-wait disabled:opacity-70"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 group-hover:translate-x-0" />
                   <span className="relative">
