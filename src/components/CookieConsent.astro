@@ -4,14 +4,15 @@ import { LEGAL_ROUTES } from '../i18n/legal-routes';
 
 const { lang } = Astro.props as { lang: LocaleCode };
 const TEXTS = {
-  es: { title: 'Tu privacidad', body: 'Usamos cookies opcionales de Google para medir las visitas y la publicidad. Tú decides.', more: 'Más información y ajustes', reject: 'Solo necesarias', accept: 'Aceptar todas', save: 'Guardar elección', analytics: 'Medición (Google Analytics)', ads: 'Publicidad (Google Ads)', necessary: 'Necesarias (siempre activas)' },
-  en: { title: 'Your privacy', body: 'We use optional Google cookies to measure visits and advertising. It’s up to you.', more: 'More information and settings', reject: 'Necessary only', accept: 'Accept all', save: 'Save choice', analytics: 'Measurement (Google Analytics)', ads: 'Advertising (Google Ads)', necessary: 'Necessary (always on)' },
-  de: { title: 'Ihre Privatsphäre', body: 'Wir verwenden optionale Google-Cookies, um Besuche und Werbung zu messen. Sie entscheiden.', more: 'Mehr Informationen und Einstellungen', reject: 'Nur notwendige', accept: 'Alle akzeptieren', save: 'Auswahl speichern', analytics: 'Messung (Google Analytics)', ads: 'Werbung (Google Ads)', necessary: 'Notwendig (immer aktiv)' },
-  fr: { title: 'Votre vie privée', body: 'Nous utilisons des cookies Google facultatifs pour mesurer les visites et la publicité. À vous de choisir.', more: 'En savoir plus et paramétrer', reject: 'Nécessaires uniquement', accept: 'Tout accepter', save: 'Enregistrer', analytics: 'Mesure (Google Analytics)', ads: 'Publicité (Google Ads)', necessary: 'Nécessaires (toujours actifs)' },
+  es: { title: 'Tu privacidad', body: 'Usamos cookies opcionales de Google para medir visitas y publicidad.', more: 'Más información y ajustes', reject: 'Solo necesarias', accept: 'Aceptar todas', save: 'Guardar elección', analytics: 'Medición (Google Analytics)', ads: 'Publicidad (Google Ads)', necessary: 'Necesarias (siempre activas)' },
+  en: { title: 'Your privacy', body: 'We use optional Google cookies to measure visits and advertising.', more: 'More information and settings', reject: 'Necessary only', accept: 'Accept all', save: 'Save choice', analytics: 'Measurement (Google Analytics)', ads: 'Advertising (Google Ads)', necessary: 'Necessary (always on)' },
+  de: { title: 'Ihre Privatsphäre', body: 'Wir verwenden optionale Google-Cookies, um Besuche und Werbung zu messen.', more: 'Mehr Informationen und Einstellungen', reject: 'Nur notwendige', accept: 'Alle akzeptieren', save: 'Auswahl speichern', analytics: 'Messung (Google Analytics)', ads: 'Werbung (Google Ads)', necessary: 'Notwendig (immer aktiv)' },
+  fr: { title: 'Votre vie privée', body: 'Nous utilisons des cookies Google facultatifs pour mesurer les visites et la publicité.', more: 'En savoir plus et paramétrer', reject: 'Nécessaires uniquement', accept: 'Tout accepter', save: 'Enregistrer', analytics: 'Mesure (Google Analytics)', ads: 'Publicité (Google Ads)', necessary: 'Nécessaires (toujours actifs)' },
 };
 const t = TEXTS[lang];
+// En móvil, compacto y en una fila para no tapar los botones de la portada.
 // Mismo tamaño y a un solo clic: "Aceptar todas" destaca por el relleno, sin esconder la otra opción
-const button = 'min-h-12 flex-1 basis-40 cursor-pointer rounded-full border-2 border-deep px-4 text-sm font-semibold transition-colors';
+const button = 'min-h-11 flex-1 cursor-pointer rounded-full border-2 border-deep px-1.5 text-[13px] leading-tight font-semibold transition-colors sm:min-h-12 sm:px-4 sm:text-sm';
 const outline = `${button} text-deep hover:bg-mist`;
 const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
 ---
@@ -22,10 +23,10 @@ const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
   aria-labelledby="cookie-title"
   tabindex="-1"
   hidden
-  class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl bg-white p-5 text-ink shadow-2xl outline-none md:right-auto md:bottom-6 md:left-6"
+  class="fixed inset-x-2 bottom-2 z-[70] mx-auto max-w-xl rounded-2xl bg-white p-3 sm:inset-x-3 sm:bottom-3 sm:p-5 text-ink shadow-2xl outline-none md:right-auto md:bottom-6 md:left-6"
 >
-  <h2 id="cookie-title" class="font-display text-2xl font-semibold">{t.title}</h2>
-  <p class="mt-1 text-sm text-ink/80">
+  <h2 id="cookie-title" class="font-display text-2xl font-semibold max-sm:sr-only">{t.title}</h2>
+  <p class="px-1 text-[13px] leading-snug text-ink/80 sm:mt-1 sm:px-0 sm:text-sm">
     {t.body} <a href={LEGAL_ROUTES[lang].cookies.path} class="text-deep underline underline-offset-4">{t.more}</a>
   </p>
   <div data-options hidden class="mt-3 text-sm">
@@ -33,10 +34,10 @@ const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
     <label class="flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" name="analytics" class="h-5 w-5 accent-deep" />{t.analytics}</label>
     <label class="flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" name="ads" class="h-5 w-5 accent-deep" />{t.ads}</label>
   </div>
-  <div class="mt-4 flex flex-wrap gap-2">
-    <button type="button" data-action="accept" class={solid}>{t.accept}</button>
+  <div class="mt-2.5 flex flex-wrap gap-2 sm:mt-4">
     <button type="button" data-action="reject" class={outline}>{t.reject}</button>
-    <button type="button" data-action="save" hidden class={outline}>{t.save}</button>
+    <button type="button" data-action="accept" class={solid}>{t.accept}</button>
+    <button type="button" data-action="save" hidden class={`${outline} basis-full`}>{t.save}</button>
   </div>
 </section>
 
