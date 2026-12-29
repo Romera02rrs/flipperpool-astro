@@ -94,9 +94,9 @@ export const POST: APIRoute = async ({ request }) => {
       to: recipient,
       ...(recipientCc ? { cc: recipientCc } : {}),
       replyTo: email.trim(),
-      subject: `Nuevo contacto desde Flipperpool — ${nombre.trim()} (${municipio.trim()}, ${provincia.trim()})`,
+      subject: `Nuevo contacto desde Flipper Pool — ${nombre.trim()} (${municipio.trim()}, ${provincia.trim()})`,
       text: `
-Nuevo contacto recibido desde Flipperpool
+Nuevo contacto recibido desde Flipper Pool
 
 Nombre: ${nombre.trim()}
 Email: ${email.trim()}
@@ -110,7 +110,7 @@ Mensaje:
 ${mensaje.trim()}
       `.trim(),
       html: `
-        <h2>Nuevo contacto recibido desde Flipperpool</h2>
+        <h2>Nuevo contacto recibido desde Flipper Pool</h2>
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
           <p><strong>Nombre:</strong> ${safeNombre}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>

@@ -4,7 +4,7 @@ export const de: Dictionary = {
   lang: 'de',
   ogLocale: 'de_DE',
   meta: {
-    title: 'Poolbau in Dénia & an der Costa Blanca | Flipperpool',
+    title: 'Poolbau in Dénia & an der Costa Blanca | Flipper Pool',
     description:
       'Pools aus Spritzbeton nach Maß in Alicante und Valencia. Familienbetrieb in Dénia seit 1991: Neubau, Sanierung, Wartung. Kostenloses Angebot auf Deutsch.',
   },
@@ -45,7 +45,7 @@ export const de: Dictionary = {
     ctaPrimary: 'Mein Pool beginnt hier',
     ctaSecondary: 'Galerie ansehen',
     scrollAria: 'Zum Inhalt scrollen',
-    sealText: 'Flipperpool · Schwimmbadbau aus Beton · seit 1991 ·',
+    sealText: 'Flipper Pool · Schwimmbadbau aus Beton · seit 1991 ·',
   },
   marquee: [
     'Pools aus Beton',
@@ -60,7 +60,7 @@ export const de: Dictionary = {
     tag: 'Unsere Geschichte',
     headingBefore: 'Drei Jahrzehnte formen wir Wasser, ',
     headingEm: 'Stein auf Stein',
-    p1: 'Flipperpool entstand 1991 in Dénia als kleiner Familienbetrieb. Heute bauen wir noch genauso — in den Provinzen Alicante und Valencia: Pool für Pool, ohne Eile, mit einem Becken aus Spritzbeton und Oberflächen, die in Würde altern.',
+    p1: 'Flipper Pool entstand 1991 in Dénia als kleiner Familienbetrieb. Heute bauen wir noch genauso — in den Provinzen Alicante und Valencia: Pool für Pool, ohne Eile, mit einem Becken aus Spritzbeton und Oberflächen, die in Würde altern.',
     p2: 'Wir fertigen nicht in Serie und montieren keine Fertigbecken. Jedes Becken entwerfen wir passend zum Grundstück, zum Licht und zum Leben, das es umgeben wird. Deshalb kommen unsere Pools nie aus der Mode: Sie gehören zum Ort.',
     stats: [
       { value: 35, suffix: '', label: 'Jahre Handwerk' },
@@ -87,7 +87,7 @@ export const de: Dictionary = {
     stampLine1: 'Original-',
     stampLine2: 'dokument',
     watermark: 'Archiv',
-    imgAlt: 'Originalanzeige von Flipperpool, Schwimmbadbauer in Dénia, aus der Lokalpresse von 1991',
+    imgAlt: 'Originalanzeige von Flipper Pool, Schwimmbadbauer in Dénia, aus der Lokalpresse von 1991',
   },
   services: {
     tag: 'Was wir tun',
@@ -218,9 +218,9 @@ export const de: Dictionary = {
     headingEm: 'bevor es losgeht',
     items: [
       {
-        question: 'Was macht Flipperpool und wo?',
+        question: 'Was macht Flipper Pool und wo?',
         answer:
-          'Flipperpool baut, saniert und wartet Pools aus Spritzbeton in den Provinzen Alicante und Valencia in Spanien. Das Familienunternehmen aus Dénia wurde 1991 gegründet und hat mehr als tausend Pools gebaut.',
+          'Flipper Pool baut, saniert und wartet Pools aus Spritzbeton in den Provinzen Alicante und Valencia in Spanien. Das Familienunternehmen aus Dénia wurde 1991 gegründet und hat mehr als tausend Pools gebaut.',
       },
       {
         question: 'Wie lange dauert der Bau eines Pools?',
@@ -240,7 +240,7 @@ export const de: Dictionary = {
       {
         question: 'Welche Garantie haben die Pools?',
         answer:
-          'Auf von Flipperpool gebaute Pools gibt es 10 Jahre Garantie auf die Bauausführung.',
+          'Auf von Flipper Pool gebaute Pools gibt es 10 Jahre Garantie auf die Bauausführung.',
       },
       {
         question: 'Was umfasst eine Poolsanierung?',
@@ -315,16 +315,16 @@ export const de: Dictionary = {
       genericError: 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
       successTitle: 'Nachricht erhalten',
       successBody:
-        'Vielen Dank für Ihr Vertrauen in Flipperpool. Wir rufen Sie innerhalb von 48 Stunden an, um den Besuch zu vereinbaren.',
+        'Vielen Dank für Ihr Vertrauen in Flipper Pool. Wir rufen Sie innerhalb von 48 Stunden an, um den Besuch zu vereinbaren.',
     },
   },
   chat: {
     open: 'Chat öffnen',
     launcher: 'Haben Sie Fragen?',
-    title: 'Flipperpool-Assistent',
+    title: 'Assistent von Flipper Pool',
     subtitle: 'KI · antwortet sofort',
     close: 'Chat schließen',
-    greeting: 'Hallo! Ich bin der virtuelle Assistent von Flipperpool. Fragen Sie mich alles über unsere Pools oder erzählen Sie mir von Ihrer Idee, und wir erstellen Ihr Angebot.',
+    greeting: 'Hallo! Ich bin der virtuelle Assistent von Flipper Pool. Fragen Sie mich alles über unsere Pools oder erzählen Sie mir von Ihrer Idee, und wir erstellen Ihr Angebot.',
     suggestions: ['Ich möchte ein Angebot', 'Wie lange dauert der Bau?', 'Welche Garantie gibt es?'],
     placeholder: 'Nachricht schreiben…',
     send: 'Senden',
@@ -342,7 +342,7 @@ export const de: Dictionary = {
   footer: {
     tagline:
       'Schwimmbadbau aus Beton in der Region Valencia, Spanien. Dasselbe Handwerk, dieselbe Familie, seit 1991.',
-    copyright: 'Flipperpool · Schwimmbadbau in der Region Valencia seit 1991',
+    copyright: 'Flipper Pool · Schwimmbadbau in der Region Valencia seit 1991',
     cookieSettings: 'Cookie-Einstellungen',
     madeWith: 'Gemacht mit Handwerk, Beton und klarem Wasser',
   },

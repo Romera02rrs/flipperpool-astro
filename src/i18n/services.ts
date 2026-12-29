@@ -43,7 +43,7 @@ const es: ServiceTexts = {
   pages: {
     construction: {
       meta: {
-        title: 'Construcción de piscinas en Dénia | Flipperpool',
+        title: 'Construcción de piscinas en Dénia | Flipper Pool',
         description:
           'Construimos piscinas de obra a medida en Dénia y la Marina Alta desde 1991. Hormigón gunitado, 10 años de garantía y presupuesto cerrado. Visita gratis.',
       },
@@ -95,7 +95,7 @@ const es: ServiceTexts = {
     },
     renovation: {
       meta: {
-        title: 'Reforma de piscinas en Dénia y Alicante | Flipperpool',
+        title: 'Reforma de piscinas en Dénia y Alicante | Flipper Pool',
         description:
           'Reformamos piscinas de obra en Alicante y Valencia: impermeabilización, cambio de gresite, coronación y escaleras. Visita gratis y presupuesto cerrado.',
       },
@@ -146,7 +146,7 @@ const es: ServiceTexts = {
     },
     cost: {
       meta: {
-        title: '¿Cuánto cuesta una piscina de obra? | Flipperpool',
+        title: '¿Cuánto cuesta una piscina de obra? | Flipper Pool',
         description:
           'Qué hace subir o bajar el precio de una piscina de obra: medidas, terreno, tipo de vaso y acabados. Y cómo comparar presupuestos sin llevarte sorpresas.',
       },
@@ -218,7 +218,7 @@ const en: ServiceTexts = {
   pages: {
     construction: {
       meta: {
-        title: 'Pool Construction in Dénia, Spain | Flipperpool',
+        title: 'Pool Construction in Dénia, Spain | Flipper Pool',
         description:
           'Custom concrete swimming pools in Dénia, Jávea and Moraira, built by a local family firm since 1991. 10-year warranty, fixed quote and free visit.',
       },
@@ -277,7 +277,7 @@ const en: ServiceTexts = {
     },
     renovation: {
       meta: {
-        title: 'Swimming Pool Renovation, Costa Blanca | Flipperpool',
+        title: 'Swimming Pool Renovation, Costa Blanca | Flipper Pool',
         description:
           'Concrete pool renovation in Dénia, Jávea and across Alicante and Valencia: waterproofing, retiling, coping and steps. Free visit and fixed quote.',
       },
@@ -328,7 +328,7 @@ const en: ServiceTexts = {
     },
     cost: {
       meta: {
-        title: 'How Much Does a Pool Cost in Spain? | Flipperpool',
+        title: 'How Much Does a Pool Cost in Spain? | Flipper Pool',
         description:
           'What makes a concrete pool in Spain cost more or less: size, ground, type of pool and finishes. And how to compare quotes without nasty surprises.',
       },
@@ -398,7 +398,7 @@ const de: ServiceTexts = {
   pages: {
     construction: {
       meta: {
-        title: 'Poolbau in Dénia, Jávea und Moraira | Flipperpool',
+        title: 'Poolbau in Dénia, Jávea und Moraira | Flipper Pool',
         description:
           'Betonpools nach Maß in Dénia und Umgebung, gebaut vom Familienbetrieb seit 1991. 10 Jahre Garantie, Festpreisangebot und kostenlose Besichtigung.',
       },
@@ -457,7 +457,7 @@ const de: ServiceTexts = {
     },
     renovation: {
       meta: {
-        title: 'Poolsanierung an der Costa Blanca | Flipperpool',
+        title: 'Poolsanierung an der Costa Blanca | Flipper Pool',
         description:
           'Sanierung von Betonpools in Dénia, Alicante und Valencia: Abdichtung, neues Glasmosaik, Beckenrand und Treppen. Kostenlose Besichtigung, Festpreis.',
       },
@@ -508,7 +508,7 @@ const de: ServiceTexts = {
     },
     cost: {
       meta: {
-        title: 'Was kostet ein Pool in Spanien? | Flipperpool',
+        title: 'Was kostet ein Pool in Spanien? | Flipper Pool',
         description:
           'Was einen Betonpool in Spanien teurer oder günstiger macht: Größe, Boden, Bauart und Verkleidung. Und wie Sie Angebote richtig vergleichen.',
       },
@@ -578,7 +578,7 @@ const fr: ServiceTexts = {
   pages: {
     construction: {
       meta: {
-        title: 'Construction de piscine à Dénia, Espagne | Flipperpool',
+        title: 'Construction de piscine à Dénia, Espagne | Flipper Pool',
         description:
           'Piscines en béton sur mesure à Dénia, Jávea et Moraira par une entreprise familiale depuis 1991. Garantie 10 ans, devis ferme et visite gratuite.',
       },
@@ -637,7 +637,7 @@ const fr: ServiceTexts = {
     },
     renovation: {
       meta: {
-        title: 'Rénovation de piscine, Costa Blanca | Flipperpool',
+        title: 'Rénovation de piscine, Costa Blanca | Flipper Pool',
         description:
           'Rénovation de piscines en béton à Dénia, Alicante et Valence : étanchéité, émaux, margelles et escaliers. Visite gratuite et devis ferme.',
       },
@@ -688,7 +688,7 @@ const fr: ServiceTexts = {
     },
     cost: {
       meta: {
-        title: 'Combien coûte une piscine en Espagne ? | Flipperpool',
+        title: 'Combien coûte une piscine en Espagne ? | Flipper Pool',
         description:
           'Ce qui fait varier le prix d’une piscine en béton en Espagne : dimensions, terrain, type de bassin et finitions. Et comment comparer les devis.',
       },

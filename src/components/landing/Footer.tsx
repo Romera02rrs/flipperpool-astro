@@ -31,7 +31,7 @@ export default function Footer() {
           <div className="flex flex-col items-center gap-4 md:items-start">
             <div className="flex items-center gap-3">
               <img src={logo.src} alt="" width="48" height="43" loading="lazy" className="w-12 brightness-0 invert" />
-              <span className="font-display text-3xl font-semibold text-white">Flipperpool</span>
+              <span className="font-display text-3xl font-semibold text-white">Flipper Pool</span>
             </div>
             <p className="max-w-xs text-center text-sm font-light text-white/50 md:text-left">
               {dict.footer.tagline}

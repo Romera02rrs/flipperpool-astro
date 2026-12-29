@@ -33,7 +33,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Titular de la web`,
             body: [
-              `Flipperpool es el nombre comercial con el que opera el titular de este sitio web:`,
+              `Flipper Pool es el nombre comercial con el que opera el titular de este sitio web:`,
             ],
             list: [
               `<strong>Razón social:</strong> ${B.legalName}`,
@@ -88,7 +88,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
       },
       privacy: {
         title: `Política de privacidad`,
-        description: `Qué datos personales trata Flipperpool, para qué y cómo ejercer tus derechos.`,
+        description: `Qué datos personales trata Flipper Pool, para qué y cómo ejercer tus derechos.`,
         sections: [
           {
             heading: `Responsable`,
@@ -192,7 +192,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Website owner`,
             body: [
-              `Flipperpool is the trade name used by the owner of this website:`,
+              `Flipper Pool is the trade name used by the owner of this website:`,
             ],
             list: [
               `<strong>Company name:</strong> ${B.legalName}`,
@@ -247,7 +247,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
       },
       privacy: {
         title: `Privacy policy`,
-        description: `What personal data Flipperpool processes, why, and how to exercise your rights.`,
+        description: `What personal data Flipper Pool processes, why, and how to exercise your rights.`,
         sections: [
           {
             heading: `Controller`,
@@ -351,7 +351,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Inhaber der Website`,
             body: [
-              `Flipperpool ist der Handelsname des Inhabers dieser Website:`,
+              `Flipper Pool ist der Handelsname des Inhabers dieser Website:`,
             ],
             list: [
               `<strong>Firma:</strong> ${B.legalName}`,
@@ -406,7 +406,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
       },
       privacy: {
         title: `Datenschutzerklärung`,
-        description: `Welche personenbezogenen Daten Flipperpool verarbeitet, wozu, und welche Rechte Sie haben.`,
+        description: `Welche personenbezogenen Daten Flipper Pool verarbeitet, wozu, und welche Rechte Sie haben.`,
         sections: [
           {
             heading: `Verantwortlicher`,
@@ -510,7 +510,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
           {
             heading: `Titulaire du site`,
             body: [
-              `Flipperpool est le nom commercial du titulaire de ce site :`,
+              `Flipper Pool est le nom commercial du titulaire de ce site :`,
             ],
             list: [
               `<strong>Raison sociale:</strong> ${B.legalName}`,
@@ -565,7 +565,7 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
       },
       privacy: {
         title: `Politique de confidentialité`,
-        description: `Quelles données personnelles Flipperpool traite, pourquoi, et comment exercer vos droits.`,
+        description: `Quelles données personnelles Flipper Pool traite, pourquoi, et comment exercer vos droits.`,
         sections: [
           {
             heading: `Responsable`,

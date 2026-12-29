@@ -224,7 +224,7 @@ export default function Simulator({ lang, t }: { lang: LocaleCode; t: SimulatorT
       const url = URL.createObjectURL(await image());
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'mi-piscina-flipperpool.jpg';
+      link.download = 'mi-piscina-flipper-pool.jpg';
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch {
@@ -235,7 +235,7 @@ export default function Simulator({ lang, t }: { lang: LocaleCode; t: SimulatorT
   const share = async () => {
     setFailed(false);
     try {
-      const file = new File([await image()], 'mi-piscina-flipperpool.jpg', { type: 'image/jpeg' });
+      const file = new File([await image()], 'mi-piscina-flipper-pool.jpg', { type: 'image/jpeg' });
       await navigator.share({ files: [file], text: t.result.shareText });
     } catch (error) {
       if ((error as Error).name !== 'AbortError') setFailed(true); // cerrar el menú no es un error

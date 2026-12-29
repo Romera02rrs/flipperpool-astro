@@ -2,7 +2,7 @@ import type { LocaleCode } from './index';
 
 const es = {
   meta: {
-    title: 'Simulador de piscinas: mira cómo quedaría en tu jardín | Flipperpool',
+    title: 'Simulador de piscinas: mira cómo quedaría en tu jardín | Flipper Pool',
     description:
       'Diseña tu piscina y colócala sobre una foto de tu jardín. Elige forma, tamaño, gresite, playa y focos de colores. Gratis, sin registrarte y muy fácil.',
   },
@@ -123,7 +123,7 @@ const es = {
     missingPrivacy: 'Marca la casilla de la política de privacidad para poder enviarlo.',
     error: 'No se ha podido enviar. Inténtalo otra vez o llámanos.',
     sentTitle: '¡Recibido!',
-    sentBody: 'Gracias por confiar en Flipperpool. Te llamaremos en menos de 48 horas para concertar la visita.',
+    sentBody: 'Gracias por confiar en Flipper Pool. Te llamaremos en menos de 48 horas para concertar la visita.',
   },
 };
 
@@ -131,7 +131,7 @@ export type SimulatorTexts = typeof es;
 
 const en: SimulatorTexts = {
   meta: {
-    title: 'Pool simulator: see how it would look in your garden | Flipperpool',
+    title: 'Pool simulator: see how it would look in your garden | Flipper Pool',
     description:
       'Design your pool and place it on a photo of your garden. Choose shape, size, mosaic tiles, beach entry and coloured lights. Free, no sign-up and very easy.',
   },
@@ -252,13 +252,13 @@ const en: SimulatorTexts = {
     missingPrivacy: 'Tick the privacy policy box so that you can send it.',
     error: 'It could not be sent. Please try again or call us.',
     sentTitle: 'Received!',
-    sentBody: 'Thank you for trusting Flipperpool. We will call you within 48 hours to arrange the visit.',
+    sentBody: 'Thank you for trusting Flipper Pool. We will call you within 48 hours to arrange the visit.',
   },
 };
 
 const de: SimulatorTexts = {
   meta: {
-    title: 'Pool-Simulator: So sähe er in Ihrem Garten aus | Flipperpool',
+    title: 'Pool-Simulator: So sähe er in Ihrem Garten aus | Flipper Pool',
     description:
       'Gestalten Sie Ihren Pool und setzen Sie ihn in ein Foto Ihres Gartens. Form, Größe, Mosaik, Flachbereich und farbige Lichter wählen. Kostenlos und ganz einfach.',
   },
@@ -380,13 +380,13 @@ const de: SimulatorTexts = {
     error: 'Senden nicht möglich. Bitte versuchen Sie es erneut oder rufen Sie uns an.',
     sentTitle: 'Angekommen!',
     sentBody:
-      'Vielen Dank für Ihr Vertrauen in Flipperpool. Wir rufen Sie innerhalb von 48 Stunden an, um den Besuch zu vereinbaren.',
+      'Vielen Dank für Ihr Vertrauen in Flipper Pool. Wir rufen Sie innerhalb von 48 Stunden an, um den Besuch zu vereinbaren.',
   },
 };
 
 const fr: SimulatorTexts = {
   meta: {
-    title: 'Simulateur de piscine : voyez-la dans votre jardin | Flipperpool',
+    title: 'Simulateur de piscine : voyez-la dans votre jardin | Flipper Pool',
     description:
       'Dessinez votre piscine et placez-la sur une photo de votre jardin. Forme, taille, mosaïque, plage et éclairage coloré. Gratuit, sans inscription et très simple.',
   },
@@ -507,7 +507,7 @@ const fr: SimulatorTexts = {
     missingPrivacy: 'Cochez la case de la politique de confidentialité pour pouvoir envoyer.',
     error: 'L’envoi a échoué. Réessayez ou appelez-nous.',
     sentTitle: 'Bien reçu !',
-    sentBody: 'Merci de faire confiance à Flipperpool. Nous vous appellerons sous 48 heures pour convenir de la visite.',
+    sentBody: 'Merci de faire confiance à Flipper Pool. Nous vous appellerons sous 48 heures pour convenir de la visite.',
   },
 };
 

@@ -36,8 +36,8 @@ const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   '@id': `${SITE_URL}/#business`,
-  name: 'Flipperpool',
-  alternateName: 'Flipper Pool', // así figura en Google, Facebook e Instagram
+  name: 'Flipper Pool',
+  alternateName: 'Flipperpool', // como se escribe en el dominio y en algunos directorios
   legalName: BUSINESS.legalName,
   taxID: BUSINESS.taxId,
   ...(paths ? {} : { description }),
@@ -77,7 +77,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
-  name: 'Flipperpool',
+  name: 'Flipper Pool',
   inLanguage: lang,
   publisher: { '@id': `${SITE_URL}/#business` },
 };
@@ -104,7 +104,7 @@ const websiteSchema = {
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Flipperpool" />
+    <meta property="og:site_name" content="Flipper Pool" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />

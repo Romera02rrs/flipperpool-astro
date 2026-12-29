@@ -10,7 +10,7 @@ const DICTS = { es, en, de, fr };
 
 /** Resumen para asistentes de IA (llmstxt.org). Sale de los mismos textos que la web: aquí no se escribe nada a mano. */
 export const GET: APIRoute = () => {
-  const text = `# Flipperpool
+  const text = `# Flipper Pool
 
 > ${es.meta.description}
 

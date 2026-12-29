@@ -47,11 +47,11 @@ export async function sendLead(conversation: Conversation, messages: Message[], 
     to: getEnv('RECIPIENT_EMAIL'),
     ...(cc ? { cc } : {}),
     ...(email ? { replyTo: email } : {}),
-    subject: `${leads_sent > 0 ? 'Datos actualizados' : 'Nueva solicitud'} desde el chat de Flipperpool — ${title}`,
+    subject: `${leads_sent > 0 ? 'Datos actualizados' : 'Nueva solicitud'} desde el chat de Flipper Pool — ${title}`,
     text: `${intro}\n\n${fields.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nConversación\n\n${transcript}`,
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-        <h2>Solicitud desde el chat de Flipperpool</h2>
+        <h2>Solicitud desde el chat de Flipper Pool</h2>
         <p>${intro}</p>
         ${fields.map(([k, v]) => `<p><strong>${k}:</strong> ${escapeHtml(v)}</p>`).join('')}
         <h3>Conversación</h3>
@@ -93,11 +93,11 @@ export async function sendDigest(conversations: (Conversation & { messages: Mess
 
   await sendMail({
     to: getEnv('CHAT_LOG_EMAIL'),
-    subject: `Chat de Flipperpool — ${conversations.length} conversaciones, ${requests} solicitudes (${day})`,
+    subject: `Chat de Flipper Pool — ${conversations.length} conversaciones, ${requests} solicitudes (${day})`,
     text: 'Conversaciones del chat terminadas desde el último envío. El detalle va en el JSON adjunto.',
     attachments: [
       {
-        filename: `chat-flipperpool-${day}.json`,
+        filename: `chat-flipper-pool-${day}.json`,
         content: JSON.stringify(report, null, 2),
         contentType: 'application/json',
       },

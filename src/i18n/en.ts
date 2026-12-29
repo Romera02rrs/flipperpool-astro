@@ -4,7 +4,7 @@ export const en: Dictionary = {
   lang: 'en',
   ogLocale: 'en_GB',
   meta: {
-    title: 'Pool Builders in Dénia & Costa Blanca | Flipperpool',
+    title: 'Pool Builders in Dénia & Costa Blanca | Flipper Pool',
     description:
       'Custom gunite concrete pools in Alicante and Valencia. Family-run in Dénia since 1991: new builds, renovation and maintenance. Free quote in English.',
   },
@@ -45,7 +45,7 @@ export const en: Dictionary = {
     ctaPrimary: 'Start my pool',
     ctaSecondary: 'View gallery',
     scrollAria: 'Scroll down to content',
-    sealText: 'Flipperpool · concrete pool builders · since 1991 ·',
+    sealText: 'Flipper Pool · concrete pool builders · since 1991 ·',
   },
   marquee: [
     'Concrete pools',
@@ -60,7 +60,7 @@ export const en: Dictionary = {
     tag: 'Our legacy',
     headingBefore: 'Three decades shaping water, ',
     headingEm: 'brick by brick',
-    p1: 'Flipperpool was born in Dénia in 1991 as a small family building company. Today we still build the same way across Alicante and Valencia: pool by pool, without haste, with a gunite concrete shell and finishes that age with dignity.',
+    p1: 'Flipper Pool was born in Dénia in 1991 as a small family building company. Today we still build the same way across Alicante and Valencia: pool by pool, without haste, with a gunite concrete shell and finishes that age with dignity.',
     p2: 'We don’t mass-produce or install prefabricated shells. We design every pool around the plot, the light and the life that will surround it. That’s why our pools never go out of fashion: they belong to the place.',
     stats: [
       { value: 35, suffix: '', label: 'Years of craft' },
@@ -87,7 +87,7 @@ export const en: Dictionary = {
     stampLine1: 'Original',
     stampLine2: 'document',
     watermark: 'Archives',
-    imgAlt: 'Original 1991 newspaper advertisement of Flipperpool, swimming pool builders in Dénia, Spain',
+    imgAlt: 'Original 1991 newspaper advertisement of Flipper Pool, swimming pool builders in Dénia, Spain',
   },
   services: {
     tag: 'What we do',
@@ -218,9 +218,9 @@ export const en: Dictionary = {
     headingEm: 'before we start',
     items: [
       {
-        question: 'What does Flipperpool do, and where?',
+        question: 'What does Flipper Pool do, and where?',
         answer:
-          'Flipperpool builds, renovates and maintains gunite concrete swimming pools in the provinces of Alicante and Valencia, Spain. It is a family business from Dénia, founded in 1991, with more than a thousand pools built.',
+          'Flipper Pool builds, renovates and maintains gunite concrete swimming pools in the provinces of Alicante and Valencia, Spain. It is a family business from Dénia, founded in 1991, with more than a thousand pools built.',
       },
       {
         question: 'How long does it take to build a pool?',
@@ -240,7 +240,7 @@ export const en: Dictionary = {
       {
         question: 'What warranty do the pools have?',
         answer:
-          'Pools built by Flipperpool come with a 10-year construction warranty.',
+          'Pools built by Flipper Pool come with a 10-year construction warranty.',
       },
       {
         question: 'What does a pool renovation include?',
@@ -315,16 +315,16 @@ export const en: Dictionary = {
       genericError: 'The message could not be sent. Please try again.',
       successTitle: 'Message received',
       successBody:
-        'Thank you for trusting Flipperpool. We will call you within 48 hours to arrange the visit.',
+        'Thank you for trusting Flipper Pool. We will call you within 48 hours to arrange the visit.',
     },
   },
   chat: {
     open: 'Open chat',
     launcher: 'Any questions?',
-    title: 'Flipperpool assistant',
+    title: 'Flipper Pool assistant',
     subtitle: 'AI · replies instantly',
     close: 'Close chat',
-    greeting: 'Hi! I’m Flipperpool’s virtual assistant. Ask me anything about our pools or, if you already have an idea, tell me about it and we’ll prepare your quote.',
+    greeting: 'Hi! I’m Flipper Pool’s virtual assistant. Ask me anything about our pools or, if you already have an idea, tell me about it and we’ll prepare your quote.',
     suggestions: ['I’d like a quote', 'How long does it take?', 'What guarantee do you offer?'],
     placeholder: 'Type your message…',
     send: 'Send',
@@ -342,7 +342,7 @@ export const en: Dictionary = {
   footer: {
     tagline:
       'Concrete pool builders in the Valencia Region, Spain. The same craft, the same family, since 1991.',
-    copyright: 'Flipperpool · Concrete pool builders in the Valencia Region since 1991',
+    copyright: 'Flipper Pool · Concrete pool builders in the Valencia Region since 1991',
     cookieSettings: 'Cookie settings',
     madeWith: 'Made with craft, concrete and clear water',
   },

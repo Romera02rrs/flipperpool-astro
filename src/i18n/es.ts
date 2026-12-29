@@ -2,7 +2,7 @@ export const es = {
   lang: 'es',
   ogLocale: 'es_ES',
   meta: {
-    title: 'Piscinas de obra en Dénia y Alicante | Flipperpool',
+    title: 'Piscinas de obra en Dénia y Alicante | Flipper Pool',
     description:
       'Piscinas de obra de hormigón gunitado a medida en Alicante y Valencia. Empresa familiar en Dénia desde 1991: obra nueva, reforma y mantenimiento.',
   },
@@ -46,7 +46,7 @@ export const es = {
     ctaPrimary: 'Empezar mi piscina',
     ctaSecondary: 'Ver galería',
     scrollAria: 'Bajar al contenido',
-    sealText: 'Flipperpool · piscinas de obra · desde 1991 ·',
+    sealText: 'Flipper Pool · piscinas de obra · desde 1991 ·',
   },
   marquee: [
     'Piscinas de obra',
@@ -61,7 +61,7 @@ export const es = {
     tag: 'Nuestro legado',
     headingBefore: 'Tres décadas dando forma al agua, ',
     headingEm: 'ladrillo a ladrillo',
-    p1: 'Flipperpool nació en Dénia en 1991 como una pequeña empresa familiar de obra. Hoy seguimos construyendo igual que entonces por Alicante y Valencia: piscina a piscina, sin prisas, con estructura de hormigón gunitado y acabados que envejecen con dignidad.',
+    p1: 'Flipper Pool nació en Dénia en 1991 como una pequeña empresa familiar de obra. Hoy seguimos construyendo igual que entonces por Alicante y Valencia: piscina a piscina, sin prisas, con estructura de hormigón gunitado y acabados que envejecen con dignidad.',
     p2: 'No fabricamos en serie ni instalamos prefabricados. Diseñamos cada vaso a medida del terreno, de la luz y de la vida que va a rodearlo. Por eso nuestras piscinas no pasan de moda: pertenecen al lugar.',
     stats: [
       { value: 35, suffix: '', label: 'Años de oficio' },
@@ -88,7 +88,7 @@ export const es = {
     stampLine1: 'Documento',
     stampLine2: 'original',
     watermark: 'Hemeroteca',
-    imgAlt: 'Anuncio original de Flipperpool, constructores de piscinas en Dénia, publicado en la prensa local en 1991',
+    imgAlt: 'Anuncio original de Flipper Pool, constructores de piscinas en Dénia, publicado en la prensa local en 1991',
   },
   services: {
     tag: 'Lo que hacemos',
@@ -219,9 +219,9 @@ export const es = {
     headingEm: 'antes de empezar',
     items: [
       {
-        question: '¿Qué hace Flipperpool y dónde trabaja?',
+        question: '¿Qué hace Flipper Pool y dónde trabaja?',
         answer:
-          'Flipperpool construye, reforma y mantiene piscinas de obra de hormigón gunitado en las provincias de Alicante y Valencia. Es una empresa familiar de Dénia, fundada en 1991, con más de mil piscinas construidas.',
+          'Flipper Pool construye, reforma y mantiene piscinas de obra de hormigón gunitado en las provincias de Alicante y Valencia. Es una empresa familiar de Dénia, fundada en 1991, con más de mil piscinas construidas.',
       },
       {
         question: '¿Cuánto se tarda en construir una piscina?',
@@ -241,7 +241,7 @@ export const es = {
       {
         question: '¿Qué garantía tienen las piscinas?',
         answer:
-          'Las piscinas que construye Flipperpool tienen 10 años de garantía de obra.',
+          'Las piscinas que construye Flipper Pool tienen 10 años de garantía de obra.',
       },
       {
         question: '¿Qué incluye la reforma de una piscina?',
@@ -316,16 +316,16 @@ export const es = {
       genericError: 'No se pudo enviar el mensaje. Inténtalo de nuevo.',
       successTitle: 'Mensaje recibido',
       successBody:
-        'Gracias por confiar en Flipperpool. Te llamaremos en menos de 48 horas para concertar la visita.',
+        'Gracias por confiar en Flipper Pool. Te llamaremos en menos de 48 horas para concertar la visita.',
     },
   },
   chat: {
     open: 'Abrir chat',
     launcher: '¿Tienes dudas?',
-    title: 'Asistente de Flipperpool',
+    title: 'Asistente de Flipper Pool',
     subtitle: 'IA · responde al momento',
     close: 'Cerrar chat',
-    greeting: '¡Hola! Soy el asistente virtual de Flipperpool. Pregúntame lo que quieras sobre nuestras piscinas o, si ya tienes una idea, cuéntamela y preparamos tu presupuesto.',
+    greeting: '¡Hola! Soy el asistente virtual de Flipper Pool. Pregúntame lo que quieras sobre nuestras piscinas o, si ya tienes una idea, cuéntamela y preparamos tu presupuesto.',
     suggestions: ['Quiero un presupuesto', '¿Cuánto se tarda?', '¿Qué garantía tienen?'],
     placeholder: 'Escribe tu mensaje…',
     send: 'Enviar',
@@ -343,7 +343,7 @@ export const es = {
   footer: {
     tagline:
       'Constructores de piscinas de obra en la Comunidad Valenciana. El mismo oficio, la misma familia, desde 1991.',
-    copyright: 'Flipperpool · Piscinas de obra en la Comunidad Valenciana desde 1991',
+    copyright: 'Flipper Pool · Piscinas de obra en la Comunidad Valenciana desde 1991',
     cookieSettings: 'Configurar cookies',
     madeWith: 'Hecho con oficio, hormigón y agua clara',
   },

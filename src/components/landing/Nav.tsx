@@ -81,7 +81,7 @@ export default function Nav() {
         <a href="#inicio" className="relative z-50 flex items-center gap-3">
           <img
             src={logo.src}
-            alt="Flipperpool"
+            alt="Flipper Pool"
             width="52"
             height="47"
             className={`w-11 transition-all duration-500 md:w-13 ${
@@ -93,7 +93,7 @@ export default function Nav() {
               dark ? 'text-ink' : 'text-white'
             }`}
           >
-            Flipperpool
+            Flipper Pool
             <span className={`ml-2 hidden text-xs font-sans font-light tracking-[0.3em] uppercase sm:inline ${dark ? 'text-deep' : 'text-sky'}`}>
               {dict.nav.badge}
             </span>

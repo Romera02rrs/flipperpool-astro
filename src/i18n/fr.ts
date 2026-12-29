@@ -4,7 +4,7 @@ export const fr: Dictionary = {
   lang: 'fr',
   ogLocale: 'fr_FR',
   meta: {
-    title: 'Construction de piscines à Dénia et Alicante | Flipperpool',
+    title: 'Construction de piscines à Dénia et Alicante | Flipper Pool',
     description:
       'Piscines en béton projeté sur mesure à Alicante et Valence. Entreprise familiale à Dénia depuis 1991 : neuf, rénovation, entretien. Devis en français.',
   },
@@ -45,7 +45,7 @@ export const fr: Dictionary = {
     ctaPrimary: 'Commencer ma piscine',
     ctaSecondary: 'Voir la galerie',
     scrollAria: 'Descendre vers le contenu',
-    sealText: 'Flipperpool · piscines en béton · depuis 1991 ·',
+    sealText: 'Flipper Pool · piscines en béton · depuis 1991 ·',
   },
   marquee: [
     'Piscines maçonnées',
@@ -60,7 +60,7 @@ export const fr: Dictionary = {
     tag: 'Notre héritage',
     headingBefore: 'Trois décennies à façonner l’eau, ',
     headingEm: 'brique après brique',
-    p1: 'Flipperpool est né à Dénia en 1991 comme une petite entreprise familiale de maçonnerie. Aujourd’hui, nous construisons toujours de la même manière dans les provinces d’Alicante et de Valence : piscine après piscine, sans hâte, avec une structure en béton projeté et des finitions qui vieillissent avec dignité.',
+    p1: 'Flipper Pool est né à Dénia en 1991 comme une petite entreprise familiale de maçonnerie. Aujourd’hui, nous construisons toujours de la même manière dans les provinces d’Alicante et de Valence : piscine après piscine, sans hâte, avec une structure en béton projeté et des finitions qui vieillissent avec dignité.',
     p2: 'Nous ne fabriquons pas en série et ne posons pas de coques préfabriquées. Nous dessinons chaque bassin à la mesure du terrain, de la lumière et de la vie qui l’entourera. C’est pourquoi nos piscines ne se démodent pas : elles appartiennent au lieu.',
     stats: [
       { value: 35, suffix: '', label: 'Ans de métier' },
@@ -87,7 +87,7 @@ export const fr: Dictionary = {
     stampLine1: 'Document',
     stampLine2: 'original',
     watermark: 'Archives',
-    imgAlt: 'Annonce originale de Flipperpool, constructeur de piscines à Dénia, parue dans la presse locale en 1991',
+    imgAlt: 'Annonce originale de Flipper Pool, constructeur de piscines à Dénia, parue dans la presse locale en 1991',
   },
   services: {
     tag: 'Ce que nous faisons',
@@ -218,9 +218,9 @@ export const fr: Dictionary = {
     headingEm: 'avant de commencer',
     items: [
       {
-        question: 'Que fait Flipperpool et où ?',
+        question: 'Que fait Flipper Pool et où ?',
         answer:
-          'Flipperpool construit, rénove et entretient des piscines en béton projeté dans les provinces d’Alicante et de Valence, en Espagne. C’est une entreprise familiale de Dénia, fondée en 1991, avec plus de mille piscines construites.',
+          'Flipper Pool construit, rénove et entretient des piscines en béton projeté dans les provinces d’Alicante et de Valence, en Espagne. C’est une entreprise familiale de Dénia, fondée en 1991, avec plus de mille piscines construites.',
       },
       {
         question: 'Combien de temps faut-il pour construire une piscine ?',
@@ -240,7 +240,7 @@ export const fr: Dictionary = {
       {
         question: 'Quelle est la garantie des piscines ?',
         answer:
-          'Les piscines construites par Flipperpool bénéficient d’une garantie de construction de 10 ans.',
+          'Les piscines construites par Flipper Pool bénéficient d’une garantie de construction de 10 ans.',
       },
       {
         question: 'Que comprend la rénovation d’une piscine ?',
@@ -315,16 +315,16 @@ export const fr: Dictionary = {
       genericError: 'Le message n’a pas pu être envoyé. Veuillez réessayer.',
       successTitle: 'Message reçu',
       successBody:
-        'Merci de faire confiance à Flipperpool. Nous vous appellerons sous 48 heures pour convenir de la visite.',
+        'Merci de faire confiance à Flipper Pool. Nous vous appellerons sous 48 heures pour convenir de la visite.',
     },
   },
   chat: {
     open: 'Ouvrir le chat',
     launcher: 'Des questions ?',
-    title: 'Assistant Flipperpool',
+    title: 'Assistant Flipper Pool',
     subtitle: 'IA · répond tout de suite',
     close: 'Fermer le chat',
-    greeting: 'Bonjour ! Je suis l’assistant virtuel de Flipperpool. Posez-moi vos questions sur nos piscines ou, si vous avez déjà une idée, parlez-m’en et nous préparerons votre devis.',
+    greeting: 'Bonjour ! Je suis l’assistant virtuel de Flipper Pool. Posez-moi vos questions sur nos piscines ou, si vous avez déjà une idée, parlez-m’en et nous préparerons votre devis.',
     suggestions: ['Je voudrais un devis', 'Combien de temps faut-il ?', 'Quelle est la garantie ?'],
     placeholder: 'Écrivez votre message…',
     send: 'Envoyer',
@@ -342,7 +342,7 @@ export const fr: Dictionary = {
   footer: {
     tagline:
       'Constructeurs de piscines en béton dans la Région de Valence, Espagne. Le même métier, la même famille, depuis 1991.',
-    copyright: 'Flipperpool · Piscines en béton dans la Région de Valence depuis 1991',
+    copyright: 'Flipper Pool · Piscines en béton dans la Région de Valence depuis 1991',
     cookieSettings: 'Paramétrer les cookies',
     madeWith: 'Fait avec du métier, du béton et de l’eau claire',
   },
