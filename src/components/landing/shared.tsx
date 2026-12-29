@@ -103,6 +103,7 @@ export const WAVE =
 
 /**
  * Onda en movimiento para separar secciones. Solo se desliza de lado, que no obliga a repintar.
+ * El ancho mínimo mantiene la misma forma en pantallas estrechas, donde si no se vería muy empinada.
  * Sobresale 1 px de la sección: si no, con el zoom o el escalado de pantalla se cuela el fondo por
  * el borde y se ve como una línea.
  */
@@ -115,7 +116,7 @@ export function WaveDivider({ fill, flip = false }: { fill: string; flip?: boole
       <svg
         viewBox="0 0 2880 90"
         preserveAspectRatio="none"
-        className="absolute top-0 left-0 h-full w-[200%] animate-[marquee_15s_linear_infinite]"
+        className="absolute top-0 left-0 h-full w-[200%] min-w-[1600px] animate-[marquee_30s_linear_infinite] md:min-w-[2880px] md:animate-[marquee_15s_linear_infinite]"
       >
         <path d={`${WAVE} L2880,90 L0,90 Z`} fill={fill} />
       </svg>

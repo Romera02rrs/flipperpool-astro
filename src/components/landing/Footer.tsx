@@ -16,7 +16,7 @@ export default function Footer() {
         <svg
           viewBox="0 0 2880 90"
           preserveAspectRatio="none"
-          className="absolute top-0 left-0 h-full w-[200%] animate-[marquee_9s_linear_infinite]"
+          className="absolute top-0 left-0 h-full w-[200%] min-w-[1600px] animate-[marquee_18s_linear_infinite] md:min-w-[2880px] md:animate-[marquee_9s_linear_infinite]"
         >
           <path
             d={`${WAVE} L2880,0 L0,0 Z`}

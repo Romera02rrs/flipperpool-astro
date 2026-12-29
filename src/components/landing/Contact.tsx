@@ -225,7 +225,7 @@ export default function Contact() {
     <section id="contacto" data-dark="0" className="relative overflow-hidden bg-ink py-24 md:py-32">
       {/* Ondas decorativas de fondo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.07]">
-        <svg viewBox="0 0 1440 800" className="h-full w-full" preserveAspectRatio="none">
+        <svg viewBox="0 0 1440 800" className="h-full w-full max-lg:w-[2200px]" preserveAspectRatio="none">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <path
               key={i}
