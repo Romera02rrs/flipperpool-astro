@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import periodico from '../../assets/periodico.jpeg';
+import periodico600 from '../../assets/periodico-600.webp';
+import periodico from '../../assets/periodico-840.webp';
 import { useDict } from '../../i18n/context';
 import { EASE, Reveal, SectionTag } from './shared';
 
@@ -46,6 +47,8 @@ export default function Archive() {
             <Tape className="-right-2 bottom-16 rotate-[80deg] sm:-right-6" />
             <img
               src={periodico.src}
+              srcSet={`${periodico600.src} 600w, ${periodico.src} 840w`}
+              sizes="(min-width: 480px) 416px, 50vw"
               alt={dict.archive.imgAlt}
               width={periodico.width}
               height={periodico.height}
@@ -103,7 +106,7 @@ export default function Archive() {
             {dict.archive.facts.map((fact, i) => (
               <Reveal key={fact.label} delay={0.35 + i * 0.1}>
                 <div className="border-t-2 border-deep/20 pt-4">
-                  <span className="block text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">
+                  <span className="block text-[11px] font-medium tracking-[0.25em] text-ink/70 uppercase">
                     {fact.label}
                   </span>
                   <span className="font-display mt-1 block text-xl font-semibold text-deep">

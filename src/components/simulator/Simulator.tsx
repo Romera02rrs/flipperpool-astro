@@ -254,7 +254,8 @@ export default function Simulator({ lang, t }: { lang: LocaleCode; t: SimulatorT
 
   if (status === 'unsupported') {
     return (
-      <p className="mx-auto max-w-2xl px-5 py-10 text-xl leading-relaxed">
+      // Alto de una pantalla: si no, el pie sube de golpe al cambiar el simulador por este aviso
+      <p className="mx-auto min-h-svh max-w-2xl px-5 py-10 text-xl leading-relaxed">
         {t.unsupported} {call}
       </p>
     );

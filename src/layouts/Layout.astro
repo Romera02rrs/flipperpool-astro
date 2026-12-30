@@ -52,7 +52,6 @@ const businessSchema = {
   foundingDate: '1991',
   image: WORK_PHOTOS.map((id) => new URL(photo(id).src, SITE_URL).href),
   logo: new URL('/favicon.svg', SITE_URL).href,
-  priceRange: '€€€',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dénia',
@@ -80,9 +79,10 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   name: 'Flipper Pool',
-  inLanguage: lang,
+  alternateName: 'Flipperpool',
+  inLanguage: LOCALES.map((l) => l.code), // es una sola web: el nodo tiene que ser igual en todos los idiomas
   publisher: { '@id': `${SITE_URL}/#business` },
 };
 ---
@@ -93,12 +93,13 @@ const websiteSchema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" sizes="any" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0461c1" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Versiones en otros idiomas (hreflang) -->
@@ -132,6 +133,6 @@ const websiteSchema = {
   <body>
     <slot />
     {showChat && <Chat client:idle lang={lang} t={chat} />}
-    <CookieConsent lang={lang} />
+    <CookieConsent lang={lang} overBar={!showChat} />
   </body>
 </html>

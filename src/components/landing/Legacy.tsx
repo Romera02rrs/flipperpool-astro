@@ -84,7 +84,7 @@ export default function Legacy() {
                   <span className="font-display block text-4xl font-semibold text-deep md:text-5xl">
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </span>
-                  <span className="mt-1 block text-xs font-medium tracking-[0.18em] text-ink/60 uppercase">
+                  <span className="mt-1 block text-xs font-medium tracking-[0.18em] text-ink/70 uppercase">
                     {stat.label}
                   </span>
                 </div>

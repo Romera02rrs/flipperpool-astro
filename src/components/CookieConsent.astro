@@ -2,7 +2,8 @@
 import type { LocaleCode } from '../i18n';
 import { LEGAL_ROUTES } from '../i18n/legal-routes';
 
-const { lang } = Astro.props as { lang: LocaleCode };
+/** `overBar`: la página tiene una barra fija abajo y el aviso va encima. */
+const { lang, overBar } = Astro.props as { lang: LocaleCode; overBar?: boolean };
 const TEXTS = {
   es: { title: 'Tu privacidad', body: 'Usamos cookies opcionales de Google para medir visitas y publicidad.', more: 'Más información y ajustes', reject: 'Solo necesarias', accept: 'Aceptar todas', save: 'Guardar elección', analytics: 'Medición (Google Analytics)', ads: 'Publicidad (Google Ads)', necessary: 'Necesarias (siempre activas)' },
   en: { title: 'Your privacy', body: 'We use optional Google cookies to measure visits and advertising.', more: 'More information and settings', reject: 'Necessary only', accept: 'Accept all', save: 'Save choice', analytics: 'Measurement (Google Analytics)', ads: 'Advertising (Google Ads)', necessary: 'Necessary (always on)' },
@@ -21,6 +22,7 @@ const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
   id="cookie-consent"
   role="dialog"
   aria-labelledby="cookie-title"
+  data-over-bar={overBar || undefined}
   tabindex="-1"
   hidden
   class="fixed inset-x-2 bottom-2 z-[70] mx-auto max-w-xl rounded-2xl bg-white p-3 sm:inset-x-3 sm:bottom-3 sm:p-5 text-ink shadow-2xl outline-none md:right-auto md:bottom-6 md:left-6"
@@ -40,6 +42,43 @@ const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
     <button type="button" data-action="save" hidden class={`${outline} basis-full`}>{t.save}</button>
   </div>
 </section>
+
+<style>
+  /* Escritorio: una barra baja, para no tapar los botones de la portada ni el chat.
+     Con los ajustes abiertos sigue siendo la caja de siempre. */
+  @media (min-width: 1024px) {
+    #cookie-consent:not([hidden]):has([data-options][hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 47.5rem;
+      padding: 0.75rem 1rem;
+    }
+    #cookie-consent:has([data-options][hidden]) h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    #cookie-consent:has([data-options][hidden]) p {
+      flex: 1;
+      margin: 0;
+      padding: 0;
+    }
+    #cookie-consent:has([data-options][hidden]) > div:last-child {
+      flex: none;
+      width: 21rem;
+      margin: 0;
+    }
+  }
+  /* Simulador en el móvil: por encima de la barra "Siguiente" */
+  @media (max-width: 1023.98px) {
+    #cookie-consent[data-over-bar] {
+      bottom: 5.75rem;
+    }
+  }
+</style>
 
 <script>
   // Google Tag Manager no se carga hasta que se acepta al menos una categoría

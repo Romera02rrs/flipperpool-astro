@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/cormorant-garamond/index.css';
+import '@fontsource-variable/jost/index.css';
+import '../styles/global.css';
+import logo from '../assets/logo.svg';
+import { BUSINESS } from '../business';
+import { LOCALES, type LocaleCode } from '../i18n';
+
+// Una sola página para los cuatro idiomas: una dirección que no existe no dice en cuál se buscaba
+const HOME: Record<LocaleCode, string> = {
+  es: 'Ir a la portada',
+  en: 'Go to the home page',
+  de: 'Zur Startseite',
+  fr: 'Aller à l’accueil',
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" sizes="any" />
+    <title>Página no encontrada | Flipper Pool</title>
+  </head>
+  <body>
+    <main class="mx-auto max-w-3xl px-5 py-12 md:py-20">
+      <a href="/" class="inline-flex items-center gap-3">
+        <img src={logo.src} alt="" width="44" height="40" />
+        <span class="font-display text-2xl font-semibold">Flipper Pool</span>
+      </a>
+      <h1 class="font-display mt-12 text-4xl leading-tight font-medium md:text-6xl">No encontramos esta página</h1>
+      <ul class="mt-8 border-t border-ink/15 text-lg">
+        {LOCALES.map(({ code, name, path }) => (
+          <li lang={code} class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink/15 py-4">
+            <span class="text-ink/80">{name}</span>
+            <a href={path} class="font-medium text-deep underline underline-offset-4">{HOME[code]}</a>
+          </li>
+        ))}
+      </ul>
+      <a href={BUSINESS.phoneHref} class="mt-8 inline-flex min-h-12 items-center text-lg font-medium text-deep hover:underline">{BUSINESS.phone}</a>
+    </main>
+  </body>
+</html>

@@ -3,6 +3,7 @@ import type { LocaleCode } from '../../i18n';
 import { LEGAL_ROUTES } from '../../i18n/legal-routes';
 import type { SimulatorTexts } from '../../i18n/simulator';
 import { BUSINESS } from '../../business';
+import { trackLead } from '../../track';
 import { buttonClass, Choices } from './controls';
 import type { Design } from './design';
 
@@ -62,6 +63,7 @@ export default function QuoteForm({
       const response = await fetch('/api/simulator', { method: 'POST', body });
       if (!response.ok) throw new Error(String(response.status));
       setState('sent');
+      trackLead('simulador');
     } catch {
       setError(t.form.error);
       setState('idle');

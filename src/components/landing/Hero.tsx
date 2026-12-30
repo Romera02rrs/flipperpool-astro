@@ -35,7 +35,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Veladuras para legibilidad */}
-      <div className="absolute inset-0 bg-gradient-to-b from-abyss/70 via-abyss/30 to-abyss/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-abyss/70 via-abyss/55 to-abyss/80" />
       <div className="absolute inset-0 bg-gradient-to-r from-abyss/50 via-transparent to-transparent" />
 
       {/* Contenido */}
@@ -45,7 +45,7 @@ export default function Hero() {
       >
         {/* Visible desde el HTML del servidor: las entradas solo mueven, nunca ocultan */}
         <h1 className="text-white">
-          <span className="animate-rise mb-6 flex items-center gap-4 text-xs font-medium tracking-[0.45em] text-sky uppercase md:text-sm">
+          <span className="animate-rise mb-6 flex items-center gap-4 text-xs font-medium tracking-[0.45em] text-sky uppercase [text-shadow:0_1px_10px_rgb(4_29_56/0.7)] md:text-sm [@media(max-height:700px)]:mb-4">
             <span className="h-px w-12 bg-sky md:w-20" />
             {dict.hero.kicker}
           </span>{' '}
@@ -55,12 +55,12 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="animate-rise mt-8 max-w-xl text-base leading-relaxed font-light text-white/85 md:text-lg">
+        <p className="animate-rise mt-8 max-w-xl text-base leading-relaxed font-light text-white/85 md:text-lg [@media(max-height:700px)]:mt-5">
           {dict.hero.subtitle}
         </p>
 
         <div
-          className="animate-rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+          className="animate-rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center [@media(max-height:700px)]:mt-6 [@media(max-height:700px)]:gap-3"
         >
           <a
             href="#contacto"

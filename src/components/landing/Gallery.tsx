@@ -245,7 +245,7 @@ export default function Gallery() {
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="max-w-sm text-base font-light text-ink/60">{dict.gallery.subtitle}</p>
+            <p className="max-w-sm text-base font-light text-ink/70">{dict.gallery.subtitle}</p>
           </Reveal>
         </div>
 
@@ -267,7 +267,7 @@ export default function Gallery() {
             <span className="font-display text-2xl leading-tight font-medium text-deep transition-colors duration-500 group-hover:text-white">
               {dict.gallery.ctaTitle}
             </span>
-            <span className="flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-ink/60 uppercase transition-colors duration-500 group-hover:text-sky">
+            <span className="flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-ink/70 uppercase transition-colors duration-500 group-hover:text-sky">
               {dict.gallery.ctaLabel}
               <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />

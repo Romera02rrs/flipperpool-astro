@@ -29,7 +29,7 @@ export default function Process() {
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-xl text-base font-light text-ink/60 md:text-lg">
+            <p className="mx-auto mt-6 max-w-xl text-base font-light text-ink/70 md:text-lg">
               {dict.process.subtitle}
             </p>
           </Reveal>
@@ -80,7 +80,7 @@ export default function Process() {
                     <h3 className="font-display text-2xl font-medium text-ink md:text-3xl">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed font-light text-ink/65 md:text-base">
+                    <p className="mt-3 text-[15px] leading-relaxed font-light text-ink/70 md:text-base">
                       {step.description}
                     </p>
                   </Reveal>

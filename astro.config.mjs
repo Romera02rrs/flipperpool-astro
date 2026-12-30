@@ -17,12 +17,8 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap({
-      i18n: {
-        defaultLocale: 'es',
-        locales: { es: 'es', en: 'en', de: 'de', fr: 'fr' },
-      },
-    }),
+    // Los idiomas van en el hreflang del HTML. Con `i18n`, el sitemap solo empareja las páginas que se llaman igual
+    sitemap(),
   ],
   adapter: cloudflare(),
   vite: {

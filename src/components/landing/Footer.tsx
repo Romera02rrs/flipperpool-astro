@@ -33,7 +33,7 @@ export default function Footer() {
               <img src={logo.src} alt="" width="48" height="43" loading="lazy" className="w-12 brightness-0 invert" />
               <span className="font-display text-3xl font-semibold text-white">Flipper Pool</span>
             </div>
-            <p className="max-w-xs text-center text-sm font-light text-white/50 md:text-left">
+            <p className="max-w-xs text-center text-sm font-light text-white/60 md:text-left">
               {dict.footer.tagline}
             </p>
             <a
@@ -86,10 +86,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 md:flex-row">
-          <p className="text-xs font-light text-white/40">
+          <p className="text-xs font-light text-white/60">
             © {year} {dict.footer.copyright}
           </p>
-          <p className="text-xs font-light text-white/40">{dict.footer.madeWith}</p>
+          <p className="text-xs font-light text-white/60">{dict.footer.madeWith}</p>
         </div>
       </div>
     </footer>

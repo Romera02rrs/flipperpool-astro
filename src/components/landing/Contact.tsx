@@ -5,6 +5,7 @@ import { LEGAL_ROUTES } from '../../i18n/legal-routes';
 import type { LocaleCode } from '../../i18n';
 import { BUSINESS } from '../../business';
 import { SOURCES } from '../../contact-form';
+import { trackLead } from '../../track';
 import PhotoField, { type Photo } from './PhotoField';
 import { EASE, Reveal, SectionTag } from './shared';
 
@@ -85,7 +86,7 @@ function Select({
         aria-controls={listId}
         onClick={() => setOpen((v) => !v)}
         className={`${fieldClasses} flex w-full cursor-pointer items-center justify-between gap-3 text-left ${
-          selectedLabel ? 'text-white' : 'text-white/40'
+          selectedLabel ? 'text-white' : 'text-white/60'
         } ${open ? 'border-sky' : ''}`}
       >
         <span className="truncate">{selectedLabel ?? placeholder}</span>
@@ -211,6 +212,7 @@ export default function Contact() {
       }
 
       setSent(true);
+      trackLead('contacto');
     } catch (err) {
       setError(err instanceof Error ? err.message : dict.contact.form.genericError);
     } finally {
@@ -219,7 +221,7 @@ export default function Contact() {
   };
 
   const fieldClasses =
-    'w-full border-b border-white/25 bg-transparent py-3 text-white placeholder-white/40 outline-none transition-colors duration-300 focus:border-sky';
+    'w-full border-b border-white/25 bg-transparent py-3 text-white placeholder-white/60 outline-none transition-colors duration-300 focus:border-sky';
 
   return (
     <section id="contacto" data-dark="0" className="relative overflow-hidden bg-ink py-24 md:py-32">

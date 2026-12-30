@@ -3,6 +3,7 @@ import { BUSINESS } from '../business';
 import { LIMITS } from '../chat/limits';
 import type { Dictionary, LocaleCode } from '../i18n';
 import { CHAT_LEGAL_ID, LEGAL_ROUTES } from '../i18n/legal-routes';
+import { trackLead } from '../track';
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'lead';
@@ -165,6 +166,7 @@ export default function Chat({ lang, t }: { lang: LocaleCode; t: Dictionary['cha
       });
       const data = (await response.json()) as ApiResponse;
       if (response.ok) {
+        if (data.leadSent) trackLead('chat');
         setSession((s) => ({
           id: data.conversationId,
           remaining: data.remaining ?? s.remaining,
