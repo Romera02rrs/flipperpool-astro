@@ -2,7 +2,7 @@ import type { LocaleCode } from './index';
 
 const es = {
   meta: {
-    title: 'Simulador de piscinas: mira cómo quedaría en tu jardín | Flipper Pool',
+    title: 'Simulador de piscinas gratis en tu jardín | Flipper Pool',
     description:
       'Diseña tu piscina y colócala sobre una foto de tu jardín. Elige forma, tamaño, gresite, playa y focos de colores. Gratis, sin registrarte y muy fácil.',
   },
@@ -131,7 +131,7 @@ export type SimulatorTexts = typeof es;
 
 const en: SimulatorTexts = {
   meta: {
-    title: 'Pool simulator: see how it would look in your garden | Flipper Pool',
+    title: 'Pool Simulator: See a Pool in Your Garden | Flipper Pool',
     description:
       'Design your pool and place it on a photo of your garden. Choose shape, size, mosaic tiles, beach entry and coloured lights. Free, no sign-up and very easy.',
   },
@@ -258,7 +258,7 @@ const en: SimulatorTexts = {
 
 const de: SimulatorTexts = {
   meta: {
-    title: 'Pool-Simulator: So sähe er in Ihrem Garten aus | Flipper Pool',
+    title: 'Pool-Simulator für Ihren Garten, kostenlos | Flipper Pool',
     description:
       'Gestalten Sie Ihren Pool und setzen Sie ihn in ein Foto Ihres Gartens. Form, Größe, Mosaik, Flachbereich und farbige Lichter wählen. Kostenlos und ganz einfach.',
   },
@@ -386,7 +386,7 @@ const de: SimulatorTexts = {
 
 const fr: SimulatorTexts = {
   meta: {
-    title: 'Simulateur de piscine : voyez-la dans votre jardin | Flipper Pool',
+    title: 'Simulateur de piscine dans votre jardin | Flipper Pool',
     description:
       'Dessinez votre piscine et placez-la sur une photo de votre jardin. Forme, taille, mosaïque, plage et éclairage coloré. Gratuit, sans inscription et très simple.',
   },
@@ -512,3 +512,84 @@ const fr: SimulatorTexts = {
 };
 
 export const SIMULATOR: Record<LocaleCode, SimulatorTexts> = { es, en, de, fr };
+
+interface Guide {
+  heading: string;
+  steps: { title: string; text: string }[];
+  faqHeading: string;
+  faq: { question: string; answer: string }[];
+  /** Enlace a la página de precios */
+  cost: string;
+}
+
+/** Explicación de debajo del simulador. Va aparte porque la herramienta no la usa y así no se la carga. */
+export const SIMULATOR_GUIDE: Record<LocaleCode, Guide> = {
+  es: {
+    heading: 'Cómo funciona',
+    steps: [
+      { title: 'Pon tu jardín', text: 'Haz una foto o elige una que ya tengas. Si no tienes ninguna a mano, hay cinco jardines de ejemplo.' },
+      { title: 'Coloca la piscina', text: 'Arrástrala hasta su sitio. También puedes girarla y cambiarle el tamaño.' },
+      { title: 'Elige cómo la quieres', text: 'La forma, el color del gresite, el dibujo del fondo, la playa, la escalera y los focos.' },
+      { title: 'Guarda el resultado', text: 'Descarga la imagen, compártela o mándanosla para pedir presupuesto.' },
+    ],
+    faqHeading: 'Preguntas sobre el simulador',
+    faq: [
+      { question: '¿Es gratis?', answer: 'Sí. No hay que registrarse ni instalar nada.' },
+      { question: '¿Qué pasa con mi foto?', answer: 'No sale de tu teléfono u ordenador, a no ser que nos la envíes al final para pedir presupuesto.' },
+      { question: '¿La piscina quedará igual que en la imagen?', answer: 'La imagen es orientativa. Sirve para hacerte una idea de la forma, el sitio y los colores; las medidas y los detalles se deciden al ver el terreno.' },
+      { question: '¿Cuánto costaría la piscina que he diseñado?', answer: 'Depende del terreno, las medidas y los acabados. Te lo decimos con un presupuesto cerrado, después de una visita gratis.' },
+    ],
+    cost: 'Qué influye en el precio de una piscina',
+  },
+  en: {
+    heading: 'How it works',
+    steps: [
+      { title: 'Add your garden', text: 'Take a photo or choose one you already have. If you have none to hand, there are five sample gardens.' },
+      { title: 'Place the pool', text: 'Drag it to the right spot. You can also turn it and change its size.' },
+      { title: 'Choose how you want it', text: 'The shape, the mosaic colour, the design on the floor, the shallow beach area, the steps and the lights.' },
+      { title: 'Keep the result', text: 'Download the picture, share it or send it to us to ask for a quote.' },
+    ],
+    faqHeading: 'Questions about the simulator',
+    faq: [
+      { question: 'Is it free?', answer: 'Yes. There is nothing to sign up for or install.' },
+      { question: 'What happens to my photo?', answer: 'It stays on your phone or computer, unless you send it to us at the end to ask for a quote.' },
+      { question: 'Will the pool look exactly like the picture?', answer: 'The picture is a guide. It gives you an idea of the shape, the position and the colours; the size and the details are settled once we have seen the plot.' },
+      { question: 'How much would the pool I designed cost?', answer: 'It depends on the ground, the size and the finishes. We tell you with a fixed quote, after a free visit.' },
+    ],
+    cost: 'What affects the price of a pool',
+  },
+  de: {
+    heading: 'So funktioniert es',
+    steps: [
+      { title: 'Ihr Garten', text: 'Machen Sie ein Foto oder nehmen Sie eines, das Sie schon haben. Wenn keines zur Hand ist, gibt es fünf Beispielgärten.' },
+      { title: 'Den Pool platzieren', text: 'Ziehen Sie ihn an die richtige Stelle. Sie können ihn auch drehen und seine Größe ändern.' },
+      { title: 'Aussuchen, was Ihnen gefällt', text: 'Form, Mosaikfarbe, Motiv am Boden, Flachwasserbereich, Treppe und Beleuchtung.' },
+      { title: 'Das Ergebnis behalten', text: 'Laden Sie das Bild herunter, teilen Sie es oder schicken Sie es uns, um ein Angebot zu bekommen.' },
+    ],
+    faqHeading: 'Fragen zum Simulator',
+    faq: [
+      { question: 'Ist er kostenlos?', answer: 'Ja. Sie müssen sich nicht anmelden und nichts installieren.' },
+      { question: 'Was passiert mit meinem Foto?', answer: 'Es bleibt auf Ihrem Handy oder Computer, es sei denn, Sie schicken es uns am Ende für ein Angebot.' },
+      { question: 'Sieht der Pool später genauso aus wie auf dem Bild?', answer: 'Das Bild dient zur Orientierung. Es zeigt ungefähr Form, Lage und Farben. Maße und Einzelheiten legen wir fest, wenn wir das Grundstück gesehen haben.' },
+      { question: 'Was würde mein Pool kosten?', answer: 'Das hängt von Boden, Größe und Verkleidung ab. Sie erfahren es mit einem Festpreisangebot nach einer kostenlosen Besichtigung.' },
+    ],
+    cost: 'Was den Preis eines Pools beeinflusst',
+  },
+  fr: {
+    heading: 'Comment ça marche',
+    steps: [
+      { title: 'Mettez votre jardin', text: 'Prenez une photo ou choisissez-en une que vous avez déjà. Si vous n’en avez pas sous la main, il y a cinq jardins d’exemple.' },
+      { title: 'Placez la piscine', text: 'Faites-la glisser au bon endroit. Vous pouvez aussi la tourner et changer sa taille.' },
+      { title: 'Choisissez-la à votre goût', text: 'La forme, la couleur des émaux, le motif du fond, la plage immergée, l’escalier et l’éclairage.' },
+      { title: 'Gardez le résultat', text: 'Téléchargez l’image, partagez-la ou envoyez-la-nous pour demander un devis.' },
+    ],
+    faqHeading: 'Questions sur le simulateur',
+    faq: [
+      { question: 'Est-ce gratuit ?', answer: 'Oui. Il n’y a rien à installer et pas d’inscription.' },
+      { question: 'Que devient ma photo ?', answer: 'Elle reste sur votre téléphone ou votre ordinateur, sauf si vous nous l’envoyez à la fin pour demander un devis.' },
+      { question: 'La piscine sera-t-elle comme sur l’image ?', answer: 'L’image est indicative. Elle donne une idée de la forme, de l’emplacement et des couleurs ; les dimensions et les détails se décident une fois le terrain vu.' },
+      { question: 'Combien coûterait la piscine que j’ai dessinée ?', answer: 'Cela dépend du terrain, des dimensions et des finitions. Nous vous le disons avec un devis ferme, après une visite gratuite.' },
+    ],
+    cost: 'Ce qui fait varier le prix d’une piscine',
+  },
+};

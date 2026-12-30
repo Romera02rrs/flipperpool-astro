@@ -6,7 +6,7 @@ export const fr: Dictionary = {
   meta: {
     title: 'Construction de piscines à Dénia et Alicante | Flipper Pool',
     description:
-      'Piscines en béton projeté sur mesure à Alicante et Valence. Entreprise familiale à Dénia depuis 1991 : neuf, rénovation, entretien. Devis en français.',
+      'Piscines en béton projeté à Alicante et Valence. Entreprise familiale à Dénia depuis 1991 : neuf, rénovation, entretien. Visite gratuite, en français.',
   },
   nav: {
     badge: 'depuis 1991',
@@ -17,6 +17,7 @@ export const fr: Dictionary = {
     ],
     cta: 'Devis',
     ctaMobile: 'Demander un devis',
+    menuAria: 'Menu',
     menuOpen: 'Ouvrir le menu',
     menuClose: 'Fermer le menu',
     langAria: 'Choisir la langue',
@@ -60,13 +61,13 @@ export const fr: Dictionary = {
     tag: 'Notre héritage',
     headingBefore: 'Trois décennies à façonner l’eau, ',
     headingEm: 'brique après brique',
-    p1: 'Flipper Pool est né à Dénia en 1991 comme une petite entreprise familiale de maçonnerie. Aujourd’hui, nous construisons toujours de la même manière dans les provinces d’Alicante et de Valence : piscine après piscine, sans hâte, avec une structure en béton projeté et des finitions qui vieillissent avec dignité.',
+    p1: 'Flipper Pool est né à Dénia en 1991 comme une petite entreprise familiale de maçonnerie. Aujourd’hui, nous construisons dans les provinces d’Alicante et de Valence avec le même soin, piscine après piscine, avec une structure en béton projeté et des finitions qui vieillissent avec dignité.',
     p2: 'Nous ne fabriquons pas en série et ne posons pas de coques préfabriquées. Nous dessinons chaque bassin à la mesure du terrain, de la lumière et de la vie qui l’entourera. C’est pourquoi nos piscines ne se démodent pas : elles appartiennent au lieu.',
     stats: [
       { value: 35, suffix: '', label: 'Ans de métier' },
       { value: 1000, suffix: '+', label: 'Piscines construites' },
       { value: 3, suffix: '', label: 'Générations de constructeurs' },
-      { value: 10, suffix: '', label: 'Ans de garantie structurelle' },
+      { value: 10, suffix: '', label: 'Ans de garantie de construction' },
     ],
   },
   archive: {
@@ -119,7 +120,7 @@ export const fr: Dictionary = {
     headingBefore: 'De la première visite au ',
     headingEm: 'premier bain',
     subtitle:
-      'Une méthode affinée pendant 35 ans. Une fois le contrat signé, nous réalisons le chantier en environ une semaine, avec une communication constante et un interlocuteur unique — en français.',
+      'Une méthode affinée depuis 1991. Une fois le contrat signé, nous réalisons le chantier en environ une semaine, avec une communication constante et un interlocuteur unique — en français.',
     steps: [
       {
         title: 'Écoute & conception',
@@ -139,12 +140,12 @@ export const fr: Dictionary = {
       {
         title: 'Revêtement & margelles',
         description:
-          'Émaux posés à la main, pierre naturelle en couronnement et finitions de maçonnerie fine. Le moment où le chantier devient piscine.',
+          'Émaux posés à la main, margelles en pierre naturelle ou reconstituée, et finitions de maçonnerie fine. Le moment où le chantier devient piscine.',
       },
       {
         title: 'Eau & mise en service',
         description:
-          'Filtration, éclairage et domotique si vous le souhaitez. Nous remplissons, équilibrons l’eau et vous remettons les clés de votre été.',
+          'Filtration, éclairage et domotique si vous le souhaitez. Une fois la piscine remplie, nous équilibrons l’eau et vous remettons les clés de votre été.',
       },
     ],
   },
@@ -243,7 +244,7 @@ export const fr: Dictionary = {
       'Ils nous ont construit la piscine en à peine une semaine. Ponctualité, prix, qualité et savoir-faire. Je les rappellerais sans hésiter.',
       'La meilleure entreprise du secteur : rapides, professionnels, un service excellent à un prix raisonnable.',
       'Très sérieux : ils ont tenu leurs promesses. Prix, délais… Nous sommes ravis.',
-      'J’ai fait construire une piscine de 8 × 4. Excellents professionnels, qualité, rapidité et bon prix.',
+      'J’ai fait construire une piscine de 8\u00a0×\u00a04. Excellents professionnels, qualité, rapidité et bon prix.',
       'Ils ont dépassé toutes nos attentes. Rapport qualité-prix imbattable et très bon service client.',
     ],
   },
@@ -254,7 +255,7 @@ export const fr: Dictionary = {
     body: 'Une piscine se savoure chaque été et, en plus, elle augmente la valeur de votre logement. Selon Fotocasa (2026), les logements avec piscine atteignent des prix jusqu’à 30\u00a0% plus élevés dans certaines villes d’Espagne.',
     figures: [
       { label: 'Votre maison sans piscine', value: '200 000 €' },
-      { label: 'Construire la piscine', value: '20 000 €' },
+      { label: 'Construire la piscine (exemple)', value: '20 000 €' },
       { label: 'Avec piscine, jusqu’à', value: '260 000 €' },
       { label: 'Valeur ajoutée, jusqu’à', value: '+60 000 €' },
     ],
@@ -278,17 +279,27 @@ export const fr: Dictionary = {
       {
         question: 'Combien coûte une piscine en béton ?',
         answer:
-          'Cela dépend des dimensions, du terrain et des finitions. C’est pourquoi nous visitons votre terrain sans engagement et remettons un devis ferme, sans surprises.',
+          'Cela dépend des dimensions, du terrain et des finitions. C’est pourquoi nous visitons votre terrain gratuitement et sans engagement, et remettons un devis ferme, sans surprises.',
+      },
+      {
+        question: 'Que comprend le devis ?',
+        answer:
+          'Le bassin en béton projeté avec son armature, le circuit d’eau, le revêtement, l’escalier maçonné, la filtration et le tableau électrique. Le terrassement, l’autorisation, les raccordements et le remplissage sont à part, sauf si nous les incluons par écrit.',
+      },
+      {
+        question: 'Faut-il une autorisation pour construire une piscine ?',
+        answer:
+          'Oui, celle de la mairie. C’est le propriétaire qui la demande, sauf accord contraire. Les distances aux limites du terrain et les autres règles changent selon la commune : nous en parlons lors de la visite, avant d’arrêter le projet.',
       },
       {
         question: 'Une piscine valorise-t-elle un logement ?',
         answer:
-          'Oui. Un logement avec piscine vaut jusqu’à 30 % de plus qu’un bien similaire sans piscine, selon le portail immobilier espagnol Fotocasa (2026). Pour une maison à 200 000 €, c’est jusqu’à 60 000 € de plus.',
+          'Oui. Selon le portail immobilier espagnol Fotocasa (2026), les logements avec piscine atteignent des prix jusqu’à 30\u00a0% plus élevés dans certaines villes d’Espagne.',
       },
       {
         question: 'Quelle est la garantie des piscines ?',
         answer:
-          'Les piscines construites par Flipper Pool bénéficient d’une garantie de construction de 10 ans.',
+          'Les piscines construites par Flipper Pool bénéficient d’une garantie de construction de 10 ans. La plomberie et l’électricité ont leur propre garantie, précisée dans le devis.',
       },
       {
         question: 'Que comprend la rénovation d’une piscine ?',
@@ -312,7 +323,7 @@ export const fr: Dictionary = {
     headingBefore: 'Votre été commence par ',
     headingEm: 'un appel',
     subtitle:
-      'Racontez-nous la piscine que vous imaginez et nous vous rendons visite sans engagement dans les provinces d’Alicante et de Valence. Étude du terrain, proposition de conception et devis ferme en moins de deux semaines — en français.',
+      'Racontez-nous la piscine que vous imaginez et nous vous rendons visite gratuitement et sans engagement dans les provinces d’Alicante et de Valence. Étude du terrain, proposition de conception et devis ferme en moins de deux semaines — en français.',
     info: {
       phoneLabel: 'Téléphone',
       emailLabel: 'E-mail',
@@ -389,8 +400,8 @@ export const fr: Dictionary = {
   },
   footer: {
     tagline:
-      'Constructeurs de piscines en béton dans la Région de Valence, Espagne. Le même métier, la même famille, depuis 1991.',
-    copyright: 'Flipper Pool · Piscines en béton dans la Région de Valence depuis 1991',
+      'Constructeurs de piscines en béton à Alicante et Valence, Espagne. Le même métier, la même famille, depuis 1991.',
+    copyright: 'Flipper Pool · Piscines en béton à Alicante et Valence depuis 1991',
     cookieSettings: 'Paramétrer les cookies',
     madeWith: 'Fait avec du métier, du béton et de l’eau claire',
   },

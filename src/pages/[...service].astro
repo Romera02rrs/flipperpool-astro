@@ -1,9 +1,10 @@
 ---
 import { BUSINESS } from '../business';
+import ContactSection from '../components/landing/ContactSection';
+import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { LOCALES, SITE_URL, de, en, es, fr, type LocaleCode } from '../i18n';
-import { LEGAL_DOCS, LEGAL_ROUTES } from '../i18n/legal-routes';
-import { SERVICES } from '../i18n/services';
+import { SERVICES, type Link } from '../i18n/services';
 import { SERVICE_PAGES, SERVICE_ROUTES, type ServicePage } from '../i18n/service-routes';
 import { SIMULATOR_ROUTES } from '../i18n/simulator-routes';
 import Layout from '../layouts/Layout.astro';
@@ -28,133 +29,196 @@ const paths = Object.fromEntries(
   LOCALES.map(({ code }) => [code, SERVICE_ROUTES[code][id].path]),
 ) as Record<LocaleCode, string>;
 
-const PHOTOS: Record<ServicePage, PhotoId> = {
-  construction: 'piscina-vistas-denia',
-  renovation: 'piscina-cascada-muro-piedra',
-  cost: 'piscina-casa-de-campo',
+const work = (photoId: PhotoId) => ({ ...photo(photoId), ...dict.gallery.works.find((w) => w.photo === photoId)! });
+const PHOTOS: Record<ServicePage, [PhotoId, ...PhotoId[]]> = {
+  construction: ['piscina-vistas-denia', 'piscina-borde-infinito-mar', 'piscina-moderna-playa', 'piscina-con-spa'],
+  renovation: ['piscina-cascada-muro-piedra', 'piscina-gresite-tortuga', 'piscina-palmeras-mosaico', 'piscina-jardin-cesped'],
+  cost: ['piscina-casa-de-campo', 'piscina-jardin-cesped', 'piscina-desbordante-olivo', 'piscina-con-spa'],
 };
-const image = photo(PHOTOS[id]);
-const work = dict.gallery.works.find((w) => w.photo === PHOTOS[id])!;
-const ogImage = `/og-${id}.jpg`;
+const [cover, ...gallery] = PHOTOS[id].map(work);
+// Las dos reseñas que más tienen que ver con cada página
+const REVIEWS: Record<ServicePage, number[]> = { construction: [0, 3], renovation: [2, 4], cost: [2, 1] };
+const { testimonials } = dict;
+
+const linkTo = (to: Link['to']) =>
+  to === 'simulator' ? SIMULATOR_ROUTES[lang] : (routes[to as ServicePage]?.path ?? to);
 
 const url = new URL(routes[id].path, SITE_URL).href;
-const breadcrumbSchema = {
+const image = new URL(cover.src, SITE_URL).href;
+const node = (name: string) => ({ '@id': `${url}#${name}` });
+const schema = {
   '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: t.home, item: new URL(home, SITE_URL).href },
-    { '@type': 'ListItem', position: 2, name: routes[id].label, item: url },
-  ],
-};
-// La página de precios informa, no es un servicio
-const serviceSchema = id !== 'cost' && {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: page.heading,
-  description: page.meta.description,
-  url,
-  image: new URL(image.src, SITE_URL).href,
-  provider: { '@id': `${SITE_URL}/#business` },
-  areaServed: [
-    { '@type': 'City', name: 'Dénia' },
-    { '@type': 'AdministrativeArea', name: 'Alicante' },
-    { '@type': 'AdministrativeArea', name: 'Valencia' },
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      ...node('webpage'),
+      url,
+      name: page.meta.title,
+      description: page.meta.description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      breadcrumb: node('breadcrumb'),
+      primaryImageOfPage: { '@type': 'ImageObject', url: image },
+      ...(id !== 'cost' && { mainEntity: node('service') }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      ...node('breadcrumb'),
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.home, item: new URL(home, SITE_URL).href },
+        { '@type': 'ListItem', position: 2, name: routes[id].label, item: url },
+      ],
+    },
+    // La página de precios informa, no es un servicio
+    ...(id === 'cost'
+      ? []
+      : [
+          {
+            '@type': 'Service',
+            ...node('service'),
+            name: page.heading,
+            description: page.meta.description,
+            url,
+            image,
+            provider: { '@id': `${SITE_URL}/#business` },
+            areaServed: [
+              ...['Dénia', 'Jávea', 'Moraira', 'Calpe', 'Benissa', 'Ondara', 'Oliva', 'Gandía'].map((name) => ({ '@type': 'Place', name })),
+              { '@type': 'AdministrativeArea', name: 'Alicante' },
+              { '@type': 'AdministrativeArea', name: 'Valencia' },
+            ],
+          },
+        ]),
   ],
 };
 
+const h2 = 'font-display max-w-3xl text-3xl leading-tight font-medium text-balance md:text-4xl';
+const textLink = 'font-medium text-deep underline underline-offset-4 hover:text-ink';
 const primary =
   'inline-flex min-h-12 items-center justify-center rounded-full bg-deep px-7 py-3 font-medium text-white transition-colors hover:bg-ink';
 ---
 
-<Layout lang={lang} title={page.meta.title} description={page.meta.description} paths={paths} image={ogImage}>
-  <PageHeader lang={lang} paths={paths} width="max-w-5xl" />
+<Layout lang={lang} title={page.meta.title} description={page.meta.description} paths={paths} image={`/og-${id}.jpg`}>
+  <PageHeader lang={lang} paths={paths} width="max-w-5xl" contact="#contacto" />
 
-  <main class="mx-auto max-w-5xl px-5 pt-6 pb-16 md:pb-24">
-    <nav aria-label={t.breadcrumbAria} class="text-sm text-ink/70">
-      <a href={home} class="text-deep hover:underline">{t.home}</a>
-      <span aria-hidden="true" class="mx-2">/</span>
-      <span aria-current="page">{routes[id].label}</span>
-    </nav>
+  <main>
+    <div class="mx-auto max-w-5xl px-5 pt-6 pb-16 md:pb-24">
+      <nav aria-label={t.breadcrumbAria} class="text-sm text-ink/70">
+        <a href={home} class="text-deep underline underline-offset-4 hover:text-ink">{t.home}</a>
+        <span aria-hidden="true" class="mx-2">/</span>
+        <span aria-current="page">{routes[id].label}</span>
+      </nav>
 
-    <h1 class="font-display mt-6 max-w-4xl text-4xl leading-[1.05] font-medium text-balance md:text-6xl">{page.heading}</h1>
-    <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80 md:text-xl">{page.intro}</p>
-    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a href={`${home}#contacto`} class={primary}>{t.quote}</a>
-      <a href={BUSINESS.phoneHref} class="inline-flex min-h-12 items-center font-medium text-deep hover:underline">{t.call}: {BUSINESS.phone}</a>
+      <h1 class="font-display mt-6 max-w-4xl text-4xl leading-[1.05] font-medium text-balance md:text-6xl">{page.heading}</h1>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80 md:text-xl">{page.intro}</p>
+      {/* En columna o en fila según la pantalla, no según la letra: si no, salta al cargar la fuente */}
+      <div class="mt-7 flex flex-col items-start gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+        <a href="#contacto" class={primary}>{t.quote}</a>
+        <a href={BUSINESS.phoneHref} class="inline-flex min-h-12 items-center font-medium text-deep hover:underline">{t.call}: {BUSINESS.phone}</a>
+      </div>
+
+      <figure class="mt-10">
+        <img
+          src={cover.src}
+          srcset={cover.srcSet}
+          sizes="(min-width: 1024px) 984px, (min-width: 640px) 100vw, 60vw"
+          width={cover.width}
+          height={cover.height}
+          alt={cover.alt}
+          fetchpriority="high"
+          class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[2/1]"
+        />
+        <figcaption class="mt-2 text-sm text-ink/70">{cover.title}. {cover.detail}.</figcaption>
+      </figure>
+
+      {page.sections.map(({ heading, body, list, link }) => (
+        <section class="mt-14 md:mt-20">
+          <h2 class={h2}>{heading}</h2>
+          {body?.map((text) => <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink/80">{text}</p>)}
+          {list && (
+            <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+              {list.map(({ title, text }) => (
+                <li class="border-t border-ink/15 py-5">
+                  <h3 class="text-lg font-medium">{title}</h3>
+                  <p class="mt-1 leading-relaxed text-ink/80">{text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {link && <p class="mt-4 text-lg"><a href={linkTo(link.to)} class={textLink}>{link.text}</a></p>}
+        </section>
+      ))}
+
+      <section class="mt-14 md:mt-20">
+        <h2 class={h2}>{dict.gallery.headingBefore}{dict.gallery.headingEm}</h2>
+        <ul class="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-3">
+          {gallery.map(({ src, srcSet, width, height, alt, title, detail }) => (
+            <li>
+              <figure>
+                <img
+                  src={src}
+                  srcset={srcSet}
+                  sizes="(min-width: 1024px) 315px, (min-width: 640px) 33vw, 60vw"
+                  width={width}
+                  height={height}
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/3] w-full rounded-xl object-cover"
+                />
+                <figcaption class="mt-2 text-sm text-ink/70">{title}. {detail}.</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mt-14 md:mt-20">
+        <h2 class={h2}>{t.faqHeading}</h2>
+        <div class="mt-6 border-t border-ink/15">
+          {page.faq.map(({ question, answer, link }, i) => (
+            <details open={i === 0} class="group border-b border-ink/15">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-medium group-hover:text-deep md:text-xl">{question}</h3>
+                <span aria-hidden="true" class="text-3xl leading-none font-light text-deep transition-transform duration-300 group-open:rotate-45">+</span>
+              </summary>
+              <div class="max-w-3xl pb-6 text-lg leading-relaxed">
+                <p class="text-ink/80">{answer}</p>
+                {link && <p class="mt-2"><a href={linkTo(link.to)} class={textLink}>{link.text}</a></p>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14 md:mt-20">
+        <h2 class={h2}>{testimonials.tag}</h2>
+        <div class="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-2">
+          {REVIEWS[id].map((i) => (
+            <blockquote class="border-l-2 border-sky pl-5">
+              <p class="font-display text-2xl leading-snug font-medium">{testimonials.items[i]}</p>
+            </blockquote>
+          ))}
+        </div>
+        <p class="mt-6 text-ink/80">
+          {testimonials.note} <a href={BUSINESS.googleProfile} target="_blank" rel="noopener" class={textLink}>{testimonials.linkLabel}</a>
+        </p>
+      </section>
+
+      <nav aria-labelledby="related" class="mt-14 md:mt-20">
+        <h2 id="related" class="text-lg font-medium">{t.related}</h2>
+        <ul class="mt-2 text-lg">
+          {SERVICE_PAGES.filter((p) => p !== id).map((p) => (
+            <li><a href={routes[p].path} class="inline-block py-2 text-deep hover:underline">{routes[p].label}</a></li>
+          ))}
+          <li><a href={SIMULATOR_ROUTES[lang]} class="inline-block py-2 text-deep hover:underline">{t.simulator}</a></li>
+        </ul>
+      </nav>
     </div>
 
-    <figure class="mt-10">
-      <img
-        src={image.src}
-        srcset={image.srcSet}
-        sizes="(min-width: 1024px) 984px, (min-width: 640px) 100vw, 60vw"
-        width={image.width}
-        height={image.height}
-        alt={work.alt}
-        fetchpriority="high"
-        class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[2/1]"
-      />
-      <figcaption class="mt-2 text-sm text-ink/70">{work.title}. {work.detail}.</figcaption>
-    </figure>
-
-    {page.sections.map(({ heading, body, list }) => (
-      <section class="mt-14 md:mt-20">
-        <h2 class="font-display max-w-3xl text-3xl leading-tight font-medium text-balance md:text-4xl">{heading}</h2>
-        {body?.map((text) => <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink/80">{text}</p>)}
-        {list && (
-          <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
-            {list.map(({ title, text }) => (
-              <li class="border-t border-ink/15 py-5">
-                <h3 class="text-lg font-medium">{title}</h3>
-                <p class="mt-1 leading-relaxed text-ink/80">{text}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    ))}
-
-    <section class="mt-14 md:mt-20">
-      <h2 class="font-display text-3xl leading-tight font-medium md:text-4xl">{t.faqHeading}</h2>
-      <div class="mt-6 border-t border-ink/15">
-        {page.faq.map(({ question, answer }, i) => (
-          <details open={i === 0} class="group border-b border-ink/15">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-              <h3 class="text-lg font-medium group-hover:text-deep md:text-xl">{question}</h3>
-              <span aria-hidden="true" class="text-3xl leading-none font-light text-deep transition-transform duration-300 group-open:rotate-45">+</span>
-            </summary>
-            <p class="max-w-3xl pb-6 text-lg leading-relaxed text-ink/80">{answer}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-
-    <section class="mt-14 rounded-2xl bg-mist px-6 py-10 md:mt-20 md:px-12 md:py-14">
-      <h2 class="font-display text-3xl leading-tight font-medium md:text-4xl">{t.closing.heading}</h2>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">{t.closing.text}</p>
-      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href={`${home}#contacto`} class={primary}>{t.quote}</a>
-        <a href={SIMULATOR_ROUTES[lang]} class="inline-flex min-h-12 items-center font-medium text-deep hover:underline">{t.closing.simulator}</a>
-      </div>
-    </section>
-
-    <nav aria-labelledby="related" class="mt-14">
-      <h2 id="related" class="text-lg font-medium">{t.related}</h2>
-      <ul class="mt-2">
-        {SERVICE_PAGES.filter((p) => p !== id).map((p) => (
-          <li><a href={routes[p].path} class="inline-block py-2 text-lg text-deep hover:underline">{routes[p].label}</a></li>
-        ))}
-      </ul>
-    </nav>
+    <ContactSection client:visible={{ rootMargin: '600px' }} dict={{ lang: dict.lang, contact: dict.contact }} />
   </main>
 
-  <footer class="border-t border-ink/10 pb-20 lg:pb-0">
-    <nav class="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-5 py-6 text-sm">
-      <a href={home} class="text-deep">← {t.home}</a>
-      {LEGAL_DOCS.map((d) => <a href={LEGAL_ROUTES[lang][d].path} class="hover:text-deep">{LEGAL_ROUTES[lang][d].label}</a>)}
-    </nav>
-  </footer>
+  <PageFooter lang={lang} width="max-w-5xl" class="pb-20 lg:pb-0" />
 
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  {serviceSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </Layout>

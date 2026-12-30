@@ -12,7 +12,6 @@ interface LegalSection {
 }
 interface LegalTexts {
   updated: string;
-  back: string;
   note: string;
   docs: Record<LegalDoc, { title: string; description: string; sections: LegalSection[] }>;
 }
@@ -23,7 +22,6 @@ const tel = `<a href="${B.phoneHref}">${B.phone}</a>`;
 export const LEGAL: Record<LocaleCode, LegalTexts> = {
   es: {
     updated: `Última actualización: 29 de diciembre de 2026`,
-    back: `Volver a la web`,
     note: ``,
     docs: {
       notice: {
@@ -182,7 +180,6 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
   },
   en: {
     updated: `Last updated: 29 December 2026`,
-    back: `Back to the website`,
     note: `This is a translation. If there is any discrepancy, the Spanish version prevails.`,
     docs: {
       notice: {
@@ -341,7 +338,6 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
   },
   de: {
     updated: `Letzte Aktualisierung: 29. Dezember 2026`,
-    back: `Zurück zur Website`,
     note: `Dies ist eine Übersetzung. Bei Abweichungen gilt die spanische Fassung.`,
     docs: {
       notice: {
@@ -500,7 +496,6 @@ export const LEGAL: Record<LocaleCode, LegalTexts> = {
   },
   fr: {
     updated: `Dernière mise à jour : 29 décembre 2026`,
-    back: `Retour au site`,
     note: `Ceci est une traduction. En cas de divergence, la version espagnole prévaut.`,
     docs: {
       notice: {

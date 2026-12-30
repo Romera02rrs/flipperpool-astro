@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { LOCALES, type LocaleCode } from '../i18n';
 import { LEGAL } from '../i18n/legal';
@@ -17,7 +18,6 @@ export function getStaticPaths() {
 const { lang, doc } = Astro.props as { lang: LocaleCode; doc: LegalDoc };
 const texts = LEGAL[lang];
 const page = texts.docs[doc];
-const home = LOCALES.find((l) => l.code === lang)!.path;
 const paths = Object.fromEntries(
   LOCALES.map(({ code }) => [code, LEGAL_ROUTES[code][doc].path]),
 ) as Record<LocaleCode, string>;
@@ -40,12 +40,7 @@ const paths = Object.fromEntries(
     ))}
   </main>
 
-  <footer class="border-t border-ink/10">
-    <nav class="mx-auto flex max-w-3xl flex-wrap gap-x-6 gap-y-2 px-5 py-6 text-sm">
-      <a href={home} class="text-deep">← {texts.back}</a>
-      {LEGAL_DOCS.map((d) => <a href={LEGAL_ROUTES[lang][d].path} class="hover:text-deep">{LEGAL_ROUTES[lang][d].label}</a>)}
-    </nav>
-  </footer>
+  <PageFooter lang={lang} />
 </Layout>
 
 <style is:global>

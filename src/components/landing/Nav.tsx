@@ -13,7 +13,7 @@ function LangSwitcher({ scrolled, ariaLabel }: { scrolled: boolean; ariaLabel: s
       role="navigation"
       aria-label={ariaLabel}
       className={`flex items-center gap-2 text-[12px] font-medium tracking-[0.12em] ${
-        scrolled ? 'text-ink/50' : 'text-white/60'
+        scrolled ? 'text-ink/70' : 'text-white/70'
       }`}
     >
       {LOCALES.map((locale, i) => (
@@ -77,11 +77,11 @@ export default function Nav() {
           : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-10 md:py-4">
+      <nav aria-label={dict.nav.menuAria} className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-10 md:py-4">
         <a href="#inicio" className="relative z-50 flex items-center gap-3">
           <img
             src={logo.src}
-            alt="Flipper Pool"
+            alt=""
             width="52"
             height="47"
             className={`w-11 transition-all duration-500 md:w-13 ${

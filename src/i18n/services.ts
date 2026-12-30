@@ -1,10 +1,17 @@
 import type { LocaleCode } from './index';
 import type { ServicePage } from './service-routes';
 
+export interface Link {
+  text: string;
+  /** Otra página de la web o, si es de fuera, la dirección completa */
+  to: ServicePage | 'simulator' | `https://${string}`;
+}
+
 interface Section {
   heading: string;
   body?: string[];
   list?: { title: string; text: string }[];
+  link?: Link;
 }
 
 interface Page {
@@ -12,7 +19,7 @@ interface Page {
   heading: string;
   intro: string;
   sections: Section[];
-  faq: { question: string; answer: string }[];
+  faq: { question: string; answer: string; link?: Link }[];
 }
 
 interface ServiceTexts {
@@ -21,7 +28,7 @@ interface ServiceTexts {
   quote: string;
   call: string;
   faqHeading: string;
-  closing: { heading: string; text: string; simulator: string };
+  simulator: string;
   related: string;
   pages: Record<ServicePage, Page>;
 }
@@ -32,11 +39,7 @@ const es: ServiceTexts = {
   quote: 'Pedir presupuesto',
   call: 'Llamar',
   faqHeading: 'Preguntas frecuentes',
-  closing: {
-    heading: '¿Hablamos de tu piscina?',
-    text: 'Visitamos tu terreno gratis y sin compromiso en las provincias de Alicante y Valencia. En menos de dos semanas tienes la propuesta y el presupuesto cerrado.',
-    simulator: 'Ver una piscina en una foto de tu jardín',
-  },
+  simulator: 'Ver una piscina en una foto de tu jardín',
   related: 'También te puede interesar',
   pages: {
     construction: {
@@ -68,13 +71,26 @@ const es: ServiceTexts = {
           ],
         },
         {
+          heading: 'Qué lleva por dentro una piscina nuestra',
+          body: ['Esto es lo que ponemos en un presupuesto normal, el de una piscina con skimmer. La tuya puede cambiar según el terreno y lo que elijas. Todo queda por escrito.'],
+          list: [
+            { title: 'Armadura', text: 'Dos capas de malla de acero en las paredes y en el suelo, y dos refuerzos de acero que dan la vuelta al vaso.' },
+            { title: 'Hormigón', text: 'Gunitado con 400 kg de cemento por metro cúbico. Las paredes tienen entre 16 y 18 cm de grosor, y el suelo, 25.' },
+            { title: 'Tuberías', text: 'De PVC de 10 atmósferas, metidas dentro del hormigón. Con skimmer, sumidero en el fondo, tres impulsiones y una toma para el limpiafondos.' },
+            { title: 'Gresite', text: 'Fabricado en España, en piezas de 25 × 25 mm y en el color que elijas del catálogo. La escalera de obra va revestida igual.' },
+            { title: 'Borde', text: 'De piedra natural o de imitación, como prefieras.' },
+            { title: 'Depuración y luz', text: 'Filtro de arena y bomba en una caseta, cuadro eléctrico con programador y focos bajo el agua.' },
+          ],
+          link: { text: 'Qué incluye el presupuesto y qué va aparte', to: 'cost' },
+        },
+        {
           heading: 'Cómo trabajamos',
           list: [
             { title: '1. Visita y diseño', text: 'Vemos el terreno, escuchamos lo que quieres y preparamos planos, render y presupuesto cerrado.' },
             { title: '2. Excavación y estructura', text: 'Replanteo, movimiento de tierras y ferrallado del vaso.' },
             { title: '3. Gunitado', text: 'Proyectamos el hormigón sobre la armadura.' },
-            { title: '4. Revestimiento y coronación', text: 'Gresite colocado a mano y piedra natural en el borde.' },
-            { title: '5. Puesta en marcha', text: 'Instalamos la depuración y la iluminación, llenamos la piscina y equilibramos el agua.' },
+            { title: '4. Revestimiento y coronación', text: 'Gresite colocado a mano y borde de piedra natural o de imitación.' },
+            { title: '5. Puesta en marcha', text: 'Instalamos la depuración y la iluminación y, con la piscina llena, equilibramos el agua.' },
           ],
         },
         {
@@ -82,13 +98,15 @@ const es: ServiceTexts = {
           body: [
             'Estamos en Dénia, pero trabajamos en toda la provincia de Alicante y en la de Valencia: Jávea, Moraira, Calpe, Benissa, Ondara, Oliva, Gandía y donde esté tu casa. La visita es gratis en cualquier punto de las dos provincias.',
           ],
+          link: { text: '¿Ya tienes piscina? Mira cómo la reformamos', to: 'renovation' },
         },
       ],
       faq: [
         { question: '¿Cuánto se tarda en construir la piscina?', answer: 'Una vez contratada, hacemos la obra en alrededor de una semana. Antes hay que visitar el terreno y preparar el diseño y el presupuesto, que tardan menos de dos semanas. El permiso municipal va aparte y su plazo depende de cada ayuntamiento.' },
-        { question: '¿Necesito permiso para hacer una piscina en Dénia?', answer: 'Sí, hace falta la autorización del ayuntamiento. Los requisitos, como la distancia a los lindes, dependen del municipio y de la parcela, así que conviene consultarlos antes de cerrar el diseño. Lo hablamos en la visita.' },
-        { question: '¿Qué garantía tiene?', answer: 'Las piscinas que construimos tienen 10 años de garantía de obra.' },
-        { question: '¿Puedo elegir la forma y el tamaño?', answer: 'Sí. El vaso se hace a medida: rectangular, curvo, con escalera de obra, con playa o desbordante, según lo que permita el terreno.' },
+        { question: '¿Necesito permiso para hacer una piscina en Dénia?', answer: 'Sí, hace falta la autorización del ayuntamiento, y la pide el propietario, salvo que acordemos otra cosa. En Dénia, la ordenanza municipal exige 1,6 metros entre el agua y el linde si la piscina está a ras de suelo, y 3 metros en las partes que sobresalen. Algunas urbanizaciones tienen normas propias, así que conviene confirmarlo con el ayuntamiento antes de cerrar el diseño.', link: { text: 'Ordenanza municipal de la construcción de Dénia (PDF)', to: 'https://www.denia.es/docs/control_urb/00%20ordenanza%20construccion%20y%20urbanizacion.pdf' } },
+        { question: '¿Qué garantía tiene?', answer: 'Las piscinas que construimos tienen 10 años de garantía de obra. La fontanería y la electricidad tienen su propia garantía, que va escrita en el presupuesto.' },
+        { question: '¿Puedo elegir la forma y el tamaño?', answer: 'Sí. El vaso se hace a medida: rectangular, curvo, con escalera de obra, con playa o desbordante, según lo que permita el terreno. Para que te hagas una idea, las piscinas que presupuestamos suelen ir de 6 × 3 a 10 × 5 metros, con una profundidad de 1,10 a 1,80.', link: { text: 'Probar formas y tamaños en una foto de tu jardín', to: 'simulator' } },
+        { question: '¿En qué se diferencia de una piscina de poliéster?', answer: 'La de poliéster llega hecha de fábrica: se coloca antes, pero solo en las formas y medidas del catálogo, y hay que poder llevarla entera hasta el jardín. La de obra se construye en tu terreno, así que eliges la forma y la profundidad, y el revestimiento se puede cambiar con los años.' },
       ],
     },
     renovation: {
@@ -123,8 +141,9 @@ const es: ServiceTexts = {
           list: [
             { title: 'Impermeabilización', text: 'Tratamos el interior del vaso para que deje de perder agua.' },
             { title: 'Cambio de gresite', text: 'Quitamos el revestimiento viejo y colocamos el nuevo a mano.' },
-            { title: 'Coronación de piedra', text: 'Cambiamos el borde por piedra natural.' },
+            { title: 'Coronación de piedra', text: 'Cambiamos el borde por piedra natural o de imitación.' },
             { title: 'Escaleras de obra', text: 'Construimos una escalera dentro del vaso, revestida igual que el resto.' },
+            { title: 'Vaso nuevo dentro del viejo', text: 'Si está muy dañado, a veces se puede hacer otro de hormigón armado por dentro, sin quitar el que hay.' },
           ],
           body: ['No todas las piscinas necesitan todo. En la visita te decimos qué hace falta y qué puede esperar.'],
         },
@@ -133,6 +152,7 @@ const es: ServiceTexts = {
           body: [
             'Es un caso muy habitual en la Costa Blanca: la casa gusta, pero la piscina lleva años sin tocarse. Lo mejor es revisarla antes de llenarla y de la temporada de baño. En otoño e invierno se trabaja sin quitarte días de piscina.',
           ],
+          link: { text: 'Qué hace subir o bajar el precio', to: 'cost' },
         },
       ],
       faq: [
@@ -150,7 +170,7 @@ const es: ServiceTexts = {
       },
       heading: '¿Cuánto cuesta una piscina de obra?',
       intro:
-        'Depende de cuatro cosas: las medidas, el terreno, el tipo de piscina y los acabados. Dos piscinas del mismo tamaño pueden costar muy distinto, por eso no damos un precio sin ver antes el sitio. Aquí te explicamos qué pesa en la cuenta.',
+        'Depende de cuatro cosas: las medidas, el terreno, el tipo de piscina y los acabados. Dos piscinas del mismo tamaño pueden costar muy distinto, por eso no damos un precio sin ver antes el sitio. Aquí te explicamos qué pesa en la cuenta y qué entra en nuestro presupuesto.',
       sections: [
         {
           heading: 'Lo que más influye en el precio',
@@ -171,6 +191,27 @@ const es: ServiceTexts = {
           ],
         },
         {
+          heading: 'Qué incluye nuestro presupuesto',
+          body: ['Un presupuesto normal, el de una piscina con skimmer, lleva esto:'],
+          list: [
+            { title: 'El vaso', text: 'La estructura de hormigón gunitado con su armadura de acero, y la escalera de obra.' },
+            { title: 'El circuito de agua', text: 'Las tuberías, el skimmer, el sumidero y las impulsiones.' },
+            { title: 'Los acabados', text: 'El gresite y el borde que hayas elegido.' },
+            { title: 'La instalación', text: 'La depuradora en su caseta y el cuadro eléctrico.' },
+          ],
+          link: { text: 'Qué lleva por dentro una piscina nuestra', to: 'construction' },
+        },
+        {
+          heading: 'Qué va aparte',
+          body: ['Si quieres que nos encarguemos de algo de esto, lo hablamos en la visita y lo ponemos por escrito.'],
+          list: [
+            { title: 'Tierras', text: 'La excavación, la retirada de lo que se saca y el relleno alrededor del vaso.' },
+            { title: 'Agua y luz', text: 'Llevar el agua y la electricidad hasta la depuradora, y llenar la piscina.' },
+            { title: 'Permiso', text: 'La autorización del ayuntamiento, que pide el propietario.' },
+            { title: 'Muros a la vista', text: 'El acabado por fuera, si el vaso sobresale del terreno.' },
+          ],
+        },
+        {
           heading: 'Qué mirar al comparar presupuestos',
           body: [
             'El más barato puede salir caro si deja cosas fuera. Pide que quede por escrito si incluye todo esto:',
@@ -181,6 +222,7 @@ const es: ServiceTexts = {
             { title: 'Acabados', text: 'Qué gresite y qué piedra, no solo «revestimiento».' },
             { title: 'Instalación', text: 'Depuración, iluminación y puesta en marcha.' },
             { title: 'Permisos y garantía', text: 'Quién se ocupa de los permisos y cuántos años cubre la garantía.' },
+            { title: 'IVA', text: 'Si el total ya lo lleva o se suma después.' },
           ],
         },
         {
@@ -193,7 +235,8 @@ const es: ServiceTexts = {
       faq: [
         { question: '¿Cobráis la visita o el presupuesto?', answer: 'No. La visita es gratis y sin compromiso en las provincias de Alicante y Valencia.' },
         { question: '¿Cuánto tarda el presupuesto?', answer: 'Preparamos la propuesta de diseño y el presupuesto cerrado en menos de dos semanas.' },
-        { question: '¿Es más barato reformar que hacer una nueva?', answer: 'Si el vaso está sano, lo normal es que sí, porque te ahorras la excavación y la estructura. Si está muy dañado, hay que valorarlo.' },
+        { question: '¿Por qué no ponéis precios en la web?', answer: 'Porque una cifra suelta confunde más de lo que ayuda: dos piscinas iguales pueden costar distinto según el terreno. Preferimos verlo y darte un presupuesto cerrado, gratis y sin compromiso.' },
+        { question: '¿Es más barato reformar que hacer una nueva?', answer: 'Si el vaso está sano, lo normal es que sí, porque te ahorras la excavación y la estructura. Si está muy dañado, hay que valorarlo.', link: { text: 'Cómo reformamos una piscina', to: 'renovation' } },
         { question: '¿Qué gastos tiene después una piscina?', answer: 'Agua, electricidad de la depuradora, productos para el agua y mantenimiento. Dependen sobre todo del tamaño y del uso.' },
       ],
     },
@@ -206,11 +249,7 @@ const en: ServiceTexts = {
   quote: 'Get a quote',
   call: 'Call',
   faqHeading: 'Frequently asked questions',
-  closing: {
-    heading: 'Shall we talk about your pool?',
-    text: 'We visit your plot free of charge and with no obligation anywhere in Alicante or Valencia province. You will have the design proposal and a fixed quote within two weeks.',
-    simulator: 'See a pool in a photo of your garden',
-  },
+  simulator: 'See a pool in a photo of your garden',
   related: 'You may also like',
   pages: {
     construction: {
@@ -249,13 +288,26 @@ const en: ServiceTexts = {
           ],
         },
         {
+          heading: 'What goes into one of our pools',
+          body: ['This is what a standard quote for a skimmer pool covers. Yours may change with the ground and your choices. Everything is put in writing.'],
+          list: [
+            { title: 'Steel reinforcement', text: 'Two layers of steel mesh in the walls and floor, plus two bands of steel that run right round the shell.' },
+            { title: 'Concrete', text: 'Gunite with 400 kg of cement per cubic metre. The walls are 16 to 18 cm thick and the floor 25 cm.' },
+            { title: 'Pipework', text: 'PVC rated for 10 atmospheres, set inside the concrete. It has a skimmer, a main drain, three inlets and a suction point for the pool cleaner.' },
+            { title: 'Mosaic', text: 'Made in Spain, in 25 × 25 mm pieces and in the colour you choose from the catalogue. The built-in steps get the same finish.' },
+            { title: 'Coping', text: 'Natural or reconstituted stone, whichever you prefer.' },
+            { title: 'Filtration and lights', text: 'Sand filter and pump in a housing, electrical panel with timer, and underwater lights.' },
+          ],
+          link: { text: 'What the quote includes and what is separate', to: 'cost' },
+        },
+        {
           heading: 'How we work',
           list: [
             { title: '1. Visit and design', text: 'We see the plot, listen to what you want and prepare plans, a render and a fixed quote.' },
             { title: '2. Excavation and structure', text: 'Setting out, earthworks and steel reinforcement.' },
             { title: '3. Gunite', text: 'We spray the concrete onto the steel frame.' },
-            { title: '4. Tiling and coping', text: 'Hand-laid glass mosaic and natural stone around the edge.' },
-            { title: '5. Handover', text: 'We install filtration and lighting, fill the pool and balance the water.' },
+            { title: '4. Tiling and coping', text: 'Hand-laid glass mosaic, and coping in natural or reconstituted stone.' },
+            { title: '5. Handover', text: 'We install filtration and lighting and, once the pool is full, balance the water.' },
           ],
         },
         {
@@ -263,13 +315,15 @@ const en: ServiceTexts = {
           body: [
             'We are based in Dénia and work throughout the provinces of Alicante and Valencia: Jávea, Moraira, Calpe, Benissa, Ondara, Oliva, Gandía and wherever your home is. The visit is free anywhere in both provinces.',
           ],
+          link: { text: 'Already have a pool? See how we renovate it', to: 'renovation' },
         },
       ],
       faq: [
         { question: 'How long does it take to build the pool?', answer: 'Once you hire us, we complete the works in around one week. Before that, the visit, design and quote take less than two weeks. The town hall permit is separate and its timing depends on each municipality.' },
-        { question: 'Do I need a permit to build a pool in Dénia?', answer: 'Yes, you need authorisation from the town hall. The requirements, such as the distance to the plot boundaries, depend on the municipality and the plot, so check them before settling the design. We go over this during the visit.' },
-        { question: 'What warranty do I get?', answer: 'The pools we build come with a 10-year construction warranty.' },
-        { question: 'Can I choose the shape and size?', answer: 'Yes. The shell is made to measure: rectangular, curved, with built-in steps, a shallow beach area or an infinity edge, depending on what the plot allows.' },
+        { question: 'Do I need a permit to build a pool in Dénia?', answer: 'Yes, you need authorisation from the town hall. The owner applies for it, unless we agree otherwise. In Dénia, the local building ordinance asks for 1.6 metres between the water and the plot boundary if the pool is level with the ground, and 3 metres for any part that stands above it. Some estates have their own rules, so confirm it with the town hall before settling the design.', link: { text: 'Dénia building ordinance (PDF, in Spanish)', to: 'https://www.denia.es/docs/control_urb/00%20ordenanza%20construccion%20y%20urbanizacion.pdf' } },
+        { question: 'What warranty do I get?', answer: 'The pools we build come with a 10-year construction warranty. Plumbing and electrics have their own warranty, set out in the quote.' },
+        { question: 'Can I choose the shape and size?', answer: 'Yes. The shell is made to measure: rectangular, curved, with built-in steps, a shallow beach area or an infinity edge, depending on what the plot allows. To give you an idea, the pools we quote for usually range from 6 × 3 to 10 × 5 metres, and from 1.10 to 1.80 metres deep.', link: { text: 'Try shapes and sizes on a photo of your garden', to: 'simulator' } },
+        { question: 'How is it different from a fibreglass pool?', answer: 'A fibreglass pool arrives ready-made: it goes in sooner, but only in the shapes and sizes of the catalogue, and it has to reach the garden in one piece. A concrete pool is built on your plot, so you choose the shape and the depth, and the finish can be changed years later.' },
       ],
     },
     renovation: {
@@ -280,13 +334,14 @@ const en: ServiceTexts = {
       },
       heading: 'Swimming pool renovation on the Costa Blanca',
       intro:
-        'An old concrete pool rarely needs to be demolished. If the shell is sound, it can be waterproofed, retiled and given a new edge, and it will look new again.',
+        'An old concrete pool rarely needs to be demolished. If the shell is sound, it can be waterproofed, retiled and given a new edge, and it will look new again. We look after you in your own language.',
       sections: [
         {
           heading: 'Bought a house with a tired pool?',
           body: [
             'It happens a lot on the Costa Blanca: you love the house, but nobody has touched the pool for years. Have it looked at before you fill it and before the swimming season starts. Work done in autumn or winter does not cost you any pool days.',
           ],
+          link: { text: 'What makes the price go up or down', to: 'cost' },
         },
         {
           heading: 'Signs that your pool needs renovating',
@@ -311,8 +366,9 @@ const en: ServiceTexts = {
           list: [
             { title: 'Waterproofing', text: 'We treat the inside of the shell so that it stops losing water.' },
             { title: 'Retiling', text: 'We remove the old finish and lay new glass mosaic by hand.' },
-            { title: 'Stone coping', text: 'We replace the edge with natural stone.' },
+            { title: 'Stone coping', text: 'We replace the edge with natural or reconstituted stone.' },
             { title: 'Built-in steps', text: 'We build steps inside the pool, finished like the rest.' },
+            { title: 'A new shell inside the old one', text: 'If the shell is badly damaged, a new one in reinforced concrete can sometimes be built inside it.' },
           ],
         },
       ],
@@ -331,7 +387,7 @@ const en: ServiceTexts = {
       },
       heading: 'How much does a swimming pool cost in Spain?',
       intro:
-        'It comes down to four things: size, ground, type of pool and finishes. Two pools of the same size can cost very different amounts, so we do not give a price without seeing the plot. Here is what makes the difference.',
+        'It comes down to four things: size, ground, type of pool and finishes. Two pools of the same size can cost very different amounts, so we do not give a price without seeing the plot. Here is what makes the difference and what our quote includes. We look after you in your own language.',
       sections: [
         {
           heading: 'What affects the price most',
@@ -352,6 +408,27 @@ const en: ServiceTexts = {
           ],
         },
         {
+          heading: 'What our quote includes',
+          body: ['A standard quote for a skimmer pool covers:'],
+          list: [
+            { title: 'The shell', text: 'The gunite concrete structure with its steel reinforcement, and the built-in steps.' },
+            { title: 'The water circuit', text: 'Pipework, skimmer, main drain and inlets.' },
+            { title: 'The finishes', text: 'The mosaic and the coping you have chosen.' },
+            { title: 'The equipment', text: 'The filter and pump in their housing, and the electrical panel.' },
+          ],
+          link: { text: 'What goes into one of our pools', to: 'construction' },
+        },
+        {
+          heading: 'What is separate',
+          body: ['If you would like us to take care of any of this, we discuss it during the visit and put it in writing.'],
+          list: [
+            { title: 'Earthworks', text: 'Excavation, taking the soil away and backfilling around the shell.' },
+            { title: 'Water and power', text: 'Bringing water and electricity to the filter housing, and filling the pool.' },
+            { title: 'Permit', text: 'The town hall authorisation, which the owner applies for.' },
+            { title: 'Exposed walls', text: 'The outside finish, if the shell stands above the ground.' },
+          ],
+        },
+        {
           heading: 'What to check when comparing quotes',
           body: ['The cheapest quote can turn out expensive if it leaves things out. Ask for all of this in writing:'],
           list: [
@@ -360,6 +437,7 @@ const en: ServiceTexts = {
             { title: 'Finishes', text: 'Which mosaic and which stone, not just “tiling”.' },
             { title: 'Equipment', text: 'Filtration, lighting and start-up.' },
             { title: 'Permits and warranty', text: 'Who deals with the permits and how many years the warranty covers.' },
+            { title: 'VAT (IVA)', text: 'Whether the total includes it or it is added afterwards.' },
           ],
         },
         {
@@ -372,7 +450,8 @@ const en: ServiceTexts = {
       faq: [
         { question: 'Do you charge for the visit or the quote?', answer: 'No. The visit is free and without obligation in the provinces of Alicante and Valencia.' },
         { question: 'How long does the quote take?', answer: 'We prepare the design proposal and the fixed quote in less than two weeks.' },
-        { question: 'Is renovating cheaper than building a new pool?', answer: 'If the shell is sound, it usually is, because you save the excavation and the structure. If it is badly damaged, it needs to be assessed.' },
+        { question: 'Why are there no prices on the website?', answer: 'Because a single figure confuses more than it helps: two identical pools can cost different amounts depending on the ground. We prefer to see the plot and give you a fixed quote, free of charge and with no obligation.' },
+        { question: 'Is renovating cheaper than building a new pool?', answer: 'If the shell is sound, it usually is, because you save the excavation and the structure. If it is badly damaged, it needs to be assessed.', link: { text: 'How we renovate a pool', to: 'renovation' } },
         { question: 'What are the running costs of a pool?', answer: 'Water, electricity for the pump, water treatment products and maintenance. They depend mainly on size and use.' },
       ],
     },
@@ -385,11 +464,7 @@ const de: ServiceTexts = {
   quote: 'Angebot anfordern',
   call: 'Anrufen',
   faqHeading: 'Häufige Fragen',
-  closing: {
-    heading: 'Sprechen wir über Ihren Pool?',
-    text: 'Wir besichtigen Ihr Grundstück kostenlos und unverbindlich in den Provinzen Alicante und Valencia. In weniger als zwei Wochen haben Sie den Entwurf und ein Festpreisangebot.',
-    simulator: 'Einen Pool auf einem Foto Ihres Gartens ansehen',
-  },
+  simulator: 'Einen Pool auf einem Foto Ihres Gartens ansehen',
   related: 'Das könnte Sie auch interessieren',
   pages: {
     construction: {
@@ -428,13 +503,26 @@ const de: ServiceTexts = {
           ],
         },
         {
+          heading: 'Was in unseren Pools steckt',
+          body: ['Das gehört zu einem üblichen Angebot für einen Skimmerpool. Je nach Boden und Ihren Wünschen kann Ihrer davon abweichen. Alles wird schriftlich festgehalten.'],
+          list: [
+            { title: 'Bewehrung', text: 'Zwei Lagen Stahlmatten in Wänden und Boden, dazu zwei Stahlverstärkungen rund um das Becken.' },
+            { title: 'Beton', text: 'Spritzbeton mit 400 kg Zement pro Kubikmeter. Die Wände sind 16 bis 18 cm dick, der Boden 25 cm.' },
+            { title: 'Rohrleitungen', text: 'PVC-Rohre für 10 Atmosphären Druck, im Beton eingebettet. Mit Skimmer, Bodenablauf, drei Einlaufdüsen und einem Anschluss für den Bodensauger.' },
+            { title: 'Mosaik', text: 'In Spanien hergestellt, in Steinchen von 25 × 25 mm und in der Farbe, die Sie aus dem Katalog wählen. Die gemauerte Treppe wird genauso verkleidet.' },
+            { title: 'Beckenrand', text: 'Natur- oder Kunststein, ganz wie Sie möchten.' },
+            { title: 'Filteranlage und Licht', text: 'Sandfilter und Pumpe in einem Gehäuse, Schaltkasten mit Zeitschaltuhr und Unterwasserbeleuchtung.' },
+          ],
+          link: { text: 'Was im Angebot enthalten ist und was hinzukommt', to: 'cost' },
+        },
+        {
           heading: 'So arbeiten wir',
           list: [
             { title: '1. Besuch und Entwurf', text: 'Wir sehen uns das Grundstück an, hören zu und erstellen Pläne, Rendering und Festpreisangebot.' },
             { title: '2. Aushub und Rohbau', text: 'Absteckung, Erdarbeiten und Bewehrung des Beckens.' },
             { title: '3. Spritzbeton', text: 'Wir spritzen den Beton auf die Bewehrung.' },
-            { title: '4. Verkleidung und Beckenrand', text: 'Handverlegtes Glasmosaik und Naturstein am Rand.' },
-            { title: '5. Übergabe', text: 'Wir installieren Filtertechnik und Beleuchtung, füllen das Becken und stellen das Wasser ein.' },
+            { title: '4. Verkleidung und Beckenrand', text: 'Handverlegtes Glasmosaik und ein Rand aus Natur- oder Kunststein.' },
+            { title: '5. Übergabe', text: 'Wir installieren Filtertechnik und Beleuchtung. Ist das Becken gefüllt, stellen wir das Wasser ein.' },
           ],
         },
         {
@@ -442,13 +530,15 @@ const de: ServiceTexts = {
           body: [
             'Wir sind in Dénia zu Hause und arbeiten in den gesamten Provinzen Alicante und Valencia: Jávea, Moraira, Calpe, Benissa, Ondara, Oliva, Gandía und überall dort, wo Ihr Haus steht. Die Besichtigung ist in beiden Provinzen kostenlos.',
           ],
+          link: { text: 'Sie haben schon einen Pool? So sanieren wir ihn', to: 'renovation' },
         },
       ],
       faq: [
         { question: 'Wie lange dauert der Bau?', answer: 'Nach der Beauftragung führen wir die Bauarbeiten in rund einer Woche aus. Besichtigung, Entwurf und Angebot dauern vorher weniger als zwei Wochen. Die Genehmigung der Gemeinde kommt hinzu, ihre Dauer ist von Ort zu Ort verschieden.' },
-        { question: 'Brauche ich in Dénia eine Genehmigung für einen Pool?', answer: 'Ja, Sie brauchen die Genehmigung der Gemeinde. Vorgaben wie der Abstand zur Grundstücksgrenze hängen von Gemeinde und Grundstück ab und sollten vor dem endgültigen Entwurf geklärt sein. Wir sprechen das bei der Besichtigung an.' },
-        { question: 'Welche Garantie gibt es?', answer: 'Auf die von uns gebauten Pools gibt es 10 Jahre Garantie auf die Bauausführung.' },
-        { question: 'Kann ich Form und Größe wählen?', answer: 'Ja. Das Becken wird nach Maß gebaut: rechteckig, geschwungen, mit gemauerter Treppe, mit Flachwasserbereich oder als Überlaufpool, je nachdem, was das Grundstück zulässt.' },
+        { question: 'Brauche ich in Dénia eine Genehmigung für einen Pool?', answer: 'Ja, Sie brauchen die Genehmigung der Gemeinde. Der Eigentümer beantragt sie, sofern wir nichts anderes vereinbaren. In Dénia verlangt die Bauordnung der Gemeinde 1,6 Meter zwischen Wasser und Grundstücksgrenze, wenn der Pool ebenerdig liegt, und 3 Meter für alles, was über den Boden hinausragt. Manche Wohngebiete haben eigene Regeln. Klären Sie das deshalb mit der Gemeinde, bevor der Entwurf feststeht.', link: { text: 'Bauordnung der Gemeinde Dénia (PDF, auf Spanisch)', to: 'https://www.denia.es/docs/control_urb/00%20ordenanza%20construccion%20y%20urbanizacion.pdf' } },
+        { question: 'Welche Garantie gibt es?', answer: 'Auf die von uns gebauten Pools gibt es 10 Jahre Garantie auf die Bauausführung. Für Rohrleitungen und Elektrik gilt eine eigene Garantie, die im Angebot steht.' },
+        { question: 'Kann ich Form und Größe wählen?', answer: 'Ja. Das Becken wird nach Maß gebaut: rechteckig, geschwungen, mit gemauerter Treppe, mit Flachwasserbereich oder als Überlaufpool, je nachdem, was das Grundstück zulässt. Zur Orientierung: Die Pools, für die wir Angebote machen, messen meist zwischen 6 × 3 und 10 × 5 Metern und sind 1,10 bis 1,80 Meter tief.', link: { text: 'Formen und Größen auf einem Foto Ihres Gartens ausprobieren', to: 'simulator' } },
+        { question: 'Was ist der Unterschied zu einem GFK-Pool?', answer: 'Ein GFK-Pool kommt fertig aus der Fabrik. Er ist schneller eingebaut, aber nur in den Formen und Größen des Katalogs, und er muss in einem Stück in den Garten gelangen. Ein Betonpool entsteht auf Ihrem Grundstück: Form und Tiefe bestimmen Sie, und die Verkleidung lässt sich Jahre später erneuern.' },
       ],
     },
     renovation: {
@@ -459,13 +549,14 @@ const de: ServiceTexts = {
       },
       heading: 'Poolsanierung an der Costa Blanca',
       intro:
-        'Ein alter Betonpool muss selten abgerissen werden. Ist das Becken intakt, lässt es sich abdichten, neu verkleiden und mit einem neuen Rand versehen. Danach sieht es wieder aus wie neu.',
+        'Ein alter Betonpool muss selten abgerissen werden. Ist das Becken intakt, lässt es sich abdichten, neu verkleiden und mit einem neuen Rand versehen. Danach sieht es wieder aus wie neu. Wir betreuen Sie in Ihrer Sprache.',
       sections: [
         {
           heading: 'Haus mit altem Pool gekauft?',
           body: [
             'An der Costa Blanca kommt das oft vor: Das Haus gefällt, aber am Pool wurde seit Jahren nichts gemacht. Lassen Sie ihn prüfen, bevor Sie ihn füllen und bevor die Badesaison beginnt. Bei Arbeiten im Herbst oder Winter verlieren Sie keine Badetage.',
           ],
+          link: { text: 'Was den Preis beeinflusst', to: 'cost' },
         },
         {
           heading: 'Woran Sie erkennen, dass Ihr Pool saniert werden muss',
@@ -490,8 +581,9 @@ const de: ServiceTexts = {
           list: [
             { title: 'Abdichtung', text: 'Wir behandeln das Becken von innen, damit es kein Wasser mehr verliert.' },
             { title: 'Neues Glasmosaik', text: 'Wir entfernen die alte Verkleidung und verlegen die neue von Hand.' },
-            { title: 'Beckenrand aus Stein', text: 'Wir ersetzen den Rand durch Naturstein.' },
+            { title: 'Beckenrand aus Stein', text: 'Wir ersetzen den Rand durch Natur- oder Kunststein.' },
             { title: 'Gemauerte Treppen', text: 'Wir bauen eine Treppe in das Becken, verkleidet wie der Rest.' },
+            { title: 'Neues Becken im alten', text: 'Ist das Becken stark beschädigt, lässt sich manchmal ein neues aus Stahlbeton hineinbauen.' },
           ],
         },
       ],
@@ -510,7 +602,7 @@ const de: ServiceTexts = {
       },
       heading: 'Was kostet ein Pool in Spanien?',
       intro:
-        'Vier Dinge entscheiden: Größe, Boden, Bauart und Verkleidung. Zwei gleich große Pools können sehr unterschiedlich viel kosten. Deshalb nennen wir keinen Preis, ohne das Grundstück gesehen zu haben. Hier lesen Sie, worauf es ankommt.',
+        'Vier Dinge entscheiden: Größe, Boden, Bauart und Verkleidung. Zwei gleich große Pools können sehr unterschiedlich viel kosten. Deshalb nennen wir keinen Preis, ohne das Grundstück gesehen zu haben. Hier lesen Sie, worauf es ankommt und was unser Angebot enthält. Wir betreuen Sie in Ihrer Sprache.',
       sections: [
         {
           heading: 'Was den Preis am stärksten beeinflusst',
@@ -531,6 +623,27 @@ const de: ServiceTexts = {
           ],
         },
         {
+          heading: 'Was unser Angebot enthält',
+          body: ['Zu einem üblichen Angebot für einen Skimmerpool gehören:'],
+          list: [
+            { title: 'Das Becken', text: 'Der Rohbau aus Spritzbeton mit Stahlbewehrung und die gemauerte Treppe.' },
+            { title: 'Der Wasserkreislauf', text: 'Rohrleitungen, Skimmer, Bodenablauf und Einlaufdüsen.' },
+            { title: 'Die Verkleidung', text: 'Das Mosaik und der Beckenrand, die Sie ausgesucht haben.' },
+            { title: 'Die Technik', text: 'Filter und Pumpe in ihrem Gehäuse sowie der Schaltkasten.' },
+          ],
+          link: { text: 'Was in unseren Pools steckt', to: 'construction' },
+        },
+        {
+          heading: 'Was hinzukommt',
+          body: ['Wenn wir etwas davon übernehmen sollen, besprechen wir es bei der Besichtigung und halten es schriftlich fest.'],
+          list: [
+            { title: 'Erdarbeiten', text: 'Aushub, Abtransport der Erde und Verfüllen rund um das Becken.' },
+            { title: 'Wasser und Strom', text: 'Die Leitungen bis zur Filteranlage und die Füllung des Pools.' },
+            { title: 'Genehmigung', text: 'Die Genehmigung der Gemeinde, die der Eigentümer beantragt.' },
+            { title: 'Sichtbare Wände', text: 'Der Außenputz, falls das Becken über den Boden hinausragt.' },
+          ],
+        },
+        {
           heading: 'Worauf Sie beim Vergleichen achten sollten',
           body: ['Das günstigste Angebot kann teuer werden, wenn etwas fehlt. Lassen Sie sich diese Punkte schriftlich geben:'],
           list: [
@@ -539,6 +652,7 @@ const de: ServiceTexts = {
             { title: 'Verkleidung', text: 'Welches Mosaik und welcher Stein, nicht nur „Verkleidung“.' },
             { title: 'Technik', text: 'Filteranlage, Beleuchtung und Inbetriebnahme.' },
             { title: 'Genehmigung und Garantie', text: 'Wer sich um die Genehmigung kümmert und wie viele Jahre die Garantie gilt.' },
+            { title: 'Mehrwertsteuer (IVA)', text: 'Ob sie im Gesamtpreis enthalten ist oder noch hinzukommt.' },
           ],
         },
         {
@@ -551,7 +665,8 @@ const de: ServiceTexts = {
       faq: [
         { question: 'Kosten Besichtigung oder Angebot etwas?', answer: 'Nein. Die Besichtigung ist in den Provinzen Alicante und Valencia kostenlos und unverbindlich.' },
         { question: 'Wie lange dauert das Angebot?', answer: 'Entwurf und Festpreisangebot erstellen wir in weniger als zwei Wochen.' },
-        { question: 'Ist eine Sanierung günstiger als ein Neubau?', answer: 'Bei intaktem Becken in der Regel ja, weil Aushub und Rohbau entfallen. Bei starken Schäden muss man es prüfen.' },
+        { question: 'Warum stehen auf der Website keine Preise?', answer: 'Weil eine einzelne Zahl mehr verwirrt als hilft: Zwei gleiche Pools können je nach Boden unterschiedlich viel kosten. Wir sehen uns das Grundstück lieber an und machen Ihnen ein Festpreisangebot, kostenlos und unverbindlich.' },
+        { question: 'Ist eine Sanierung günstiger als ein Neubau?', answer: 'Bei intaktem Becken in der Regel ja, weil Aushub und Rohbau entfallen. Bei starken Schäden muss man es prüfen.', link: { text: 'So sanieren wir einen Pool', to: 'renovation' } },
         { question: 'Welche laufenden Kosten hat ein Pool?', answer: 'Wasser, Strom für die Pumpe, Pflegemittel und Wartung. Sie hängen vor allem von Größe und Nutzung ab.' },
       ],
     },
@@ -562,13 +677,9 @@ const fr: ServiceTexts = {
   home: 'Accueil',
   breadcrumbAria: 'Fil d’Ariane',
   quote: 'Demander un devis',
-  call: 'Appeler',
+  call: 'Appeler\u00a0',
   faqHeading: 'Questions fréquentes',
-  closing: {
-    heading: 'Parlons de votre piscine',
-    text: 'Nous visitons votre terrain gratuitement et sans engagement dans les provinces d’Alicante et de Valence. En moins de deux semaines, vous avez le projet et un devis ferme.',
-    simulator: 'Voir une piscine sur une photo de votre jardin',
-  },
+  simulator: 'Voir une piscine sur une photo de votre jardin',
   related: 'À lire aussi',
   pages: {
     construction: {
@@ -607,13 +718,26 @@ const fr: ServiceTexts = {
           ],
         },
         {
+          heading: 'Ce que contient une de nos piscines',
+          body: ['Voici ce que prévoit un devis courant pour une piscine à skimmer. La vôtre peut être différente selon le terrain et vos choix. Tout est mis par écrit.'],
+          list: [
+            { title: 'Armature', text: 'Deux nappes de treillis soudé dans les parois et le fond, et deux renforts en acier sur tout le pourtour du bassin.' },
+            { title: 'Béton', text: 'Béton projeté dosé à 400 kg de ciment par mètre cube. Les parois font de 16 à 18 cm d’épaisseur et le fond, 25 cm.' },
+            { title: 'Tuyauterie', text: 'En PVC prévu pour 10 atmosphères, noyée dans le béton. Avec un skimmer, une bonde de fond, trois refoulements et une prise balai.' },
+            { title: 'Émaux', text: 'Fabriqués en Espagne, en carreaux de 25 × 25 mm et dans la couleur de votre choix. L’escalier maçonné reçoit le même revêtement.' },
+            { title: 'Margelles', text: 'En pierre naturelle ou reconstituée, selon votre préférence.' },
+            { title: 'Filtration et éclairage', text: 'Filtre à sable et pompe dans un coffret, tableau électrique avec programmateur et projecteurs immergés.' },
+          ],
+          link: { text: 'Ce que comprend le devis et ce qui est à part', to: 'cost' },
+        },
+        {
           heading: 'Notre façon de travailler',
           list: [
             { title: '1. Visite et conception', text: 'Nous voyons le terrain, écoutons vos envies et préparons les plans, un rendu 3D et un devis ferme.' },
             { title: '2. Terrassement et structure', text: 'Implantation, terrassement et ferraillage du bassin.' },
             { title: '3. Béton projeté', text: 'Nous projetons le béton sur l’armature.' },
-            { title: '4. Revêtement et margelles', text: 'Émaux posés à la main et pierre naturelle sur le bord.' },
-            { title: '5. Mise en service', text: 'Nous installons la filtration et l’éclairage, remplissons le bassin et équilibrons l’eau.' },
+            { title: '4. Revêtement et margelles', text: 'Émaux posés à la main et margelles en pierre naturelle ou reconstituée.' },
+            { title: '5. Mise en service', text: 'Nous installons la filtration et l’éclairage puis, une fois le bassin rempli, équilibrons l’eau.' },
           ],
         },
         {
@@ -621,13 +745,15 @@ const fr: ServiceTexts = {
           body: [
             'Nous sommes à Dénia et travaillons dans toute la province d’Alicante et dans celle de Valence : Jávea, Moraira, Calpe, Benissa, Ondara, Oliva, Gandía et là où se trouve votre maison. La visite est gratuite partout dans les deux provinces.',
           ],
+          link: { text: 'Vous avez déjà une piscine ? Voyez comment nous la rénovons', to: 'renovation' },
         },
       ],
       faq: [
         { question: 'Combien de temps dure la construction ?', answer: 'Une fois le contrat signé, nous réalisons le chantier en environ une semaine. Avant cela, la visite, le projet et le devis prennent moins de deux semaines. L’autorisation de la mairie est à part et son délai dépend de chaque commune.' },
-        { question: 'Faut-il une autorisation pour construire une piscine à Dénia ?', answer: 'Oui, il faut l’autorisation de la mairie. Les règles, comme la distance aux limites du terrain, dépendent de la commune et de la parcelle : mieux vaut les vérifier avant d’arrêter le projet. Nous en parlons lors de la visite.' },
-        { question: 'Quelle est la garantie ?', answer: 'Les piscines que nous construisons bénéficient d’une garantie de construction de 10 ans.' },
-        { question: 'Puis-je choisir la forme et la taille ?', answer: 'Oui. Le bassin est fait sur mesure : rectangulaire, courbe, avec escalier maçonné, avec plage immergée ou à débordement, selon ce que permet le terrain.' },
+        { question: 'Faut-il une autorisation pour construire une piscine à Dénia ?', answer: 'Oui, il faut l’autorisation de la mairie. C’est le propriétaire qui la demande, sauf accord contraire. À Dénia, le règlement municipal exige 1,6 mètre entre l’eau et la limite du terrain si la piscine est au niveau du sol, et 3 mètres pour les parties qui dépassent. Certains lotissements ont leurs propres règles : mieux vaut les vérifier auprès de la mairie avant d’arrêter le projet.', link: { text: 'Règlement municipal de la construction de Dénia (PDF, en espagnol)', to: 'https://www.denia.es/docs/control_urb/00%20ordenanza%20construccion%20y%20urbanizacion.pdf' } },
+        { question: 'Quelle est la garantie ?', answer: 'Les piscines que nous construisons bénéficient d’une garantie de construction de 10 ans. La plomberie et l’électricité ont leur propre garantie, précisée dans le devis.' },
+        { question: 'Puis-je choisir la forme et la taille ?', answer: 'Oui. Le bassin est fait sur mesure : rectangulaire, courbe, avec escalier maçonné, avec plage immergée ou à débordement, selon ce que permet le terrain. Pour vous donner une idée, nos devis vont en général de 6 × 3 à 10 × 5 mètres, avec une profondeur de 1,10 à 1,80 mètre.', link: { text: 'Essayer des formes et des tailles sur une photo de votre jardin', to: 'simulator' } },
+        { question: 'Quelle différence avec une piscine coque ?', answer: 'Une coque en polyester arrive toute faite : elle se pose plus vite, mais seulement dans les formes et les tailles du catalogue, et il faut pouvoir l’amener entière jusqu’au jardin. Une piscine en béton se construit sur votre terrain : vous choisissez la forme et la profondeur, et le revêtement peut être changé des années plus tard.' },
       ],
     },
     renovation: {
@@ -638,13 +764,14 @@ const fr: ServiceTexts = {
       },
       heading: 'Rénovation de piscine sur la Costa Blanca',
       intro:
-        'Il est rare de devoir démolir une vieille piscine en béton. Si le bassin est sain, on peut refaire l’étanchéité, changer les émaux et rénover le bord : elle paraîtra de nouveau neuve.',
+        'Il est rare de devoir démolir une vieille piscine en béton. Si le bassin est sain, on peut refaire l’étanchéité, changer les émaux et rénover le bord : elle paraîtra de nouveau neuve. Nous vous accompagnons dans votre langue.',
       sections: [
         {
           heading: 'Vous avez acheté une maison avec une vieille piscine ?',
           body: [
             'C’est fréquent sur la Costa Blanca : la maison plaît, mais personne n’a touché à la piscine depuis des années. Faites-la examiner avant de la remplir et avant la saison des bains. En automne ou en hiver, les travaux ne vous privent d’aucune baignade.',
           ],
+          link: { text: 'Ce qui fait varier le prix', to: 'cost' },
         },
         {
           heading: 'Les signes qui ne trompent pas',
@@ -669,8 +796,9 @@ const fr: ServiceTexts = {
           list: [
             { title: 'Étanchéité', text: 'Nous traitons l’intérieur du bassin pour qu’il ne perde plus d’eau.' },
             { title: 'Nouveaux émaux', text: 'Nous retirons l’ancien revêtement et posons le nouveau à la main.' },
-            { title: 'Margelles en pierre', text: 'Nous remplaçons le bord par de la pierre naturelle.' },
+            { title: 'Margelles en pierre', text: 'Nous remplaçons le bord par de la pierre naturelle ou reconstituée.' },
             { title: 'Escaliers maçonnés', text: 'Nous construisons un escalier dans le bassin, revêtu comme le reste.' },
+            { title: 'Un bassin neuf dans l’ancien', text: 'Si le bassin est très abîmé, on peut parfois en construire un autre à l’intérieur, en béton armé.' },
           ],
         },
       ],
@@ -689,7 +817,7 @@ const fr: ServiceTexts = {
       },
       heading: 'Combien coûte une piscine en Espagne ?',
       intro:
-        'Tout dépend de quatre choses : les dimensions, le terrain, le type de piscine et les finitions. Deux piscines de même taille peuvent avoir des prix très différents, c’est pourquoi nous ne donnons pas de prix sans avoir vu le terrain. Voici ce qui compte.',
+        'Tout dépend de quatre choses : les dimensions, le terrain, le type de piscine et les finitions. Deux piscines de même taille peuvent avoir des prix très différents, c’est pourquoi nous ne donnons pas de prix sans avoir vu le terrain. Voici ce qui compte et ce que comprend notre devis. Nous vous accompagnons dans votre langue.',
       sections: [
         {
           heading: 'Ce qui influe le plus sur le prix',
@@ -710,6 +838,27 @@ const fr: ServiceTexts = {
           ],
         },
         {
+          heading: 'Ce que comprend notre devis',
+          body: ['Un devis courant pour une piscine à skimmer comprend :'],
+          list: [
+            { title: 'Le bassin', text: 'La structure en béton projeté avec son armature en acier, et l’escalier maçonné.' },
+            { title: 'Le circuit d’eau', text: 'La tuyauterie, le skimmer, la bonde de fond et les refoulements.' },
+            { title: 'Les finitions', text: 'Les émaux et les margelles que vous avez choisis.' },
+            { title: 'L’équipement', text: 'Le filtre et la pompe dans leur coffret, et le tableau électrique.' },
+          ],
+          link: { text: 'Ce que contient une de nos piscines', to: 'construction' },
+        },
+        {
+          heading: 'Ce qui est à part',
+          body: ['Si vous souhaitez que nous nous chargions d’un de ces points, nous en parlons lors de la visite et le mettons par écrit.'],
+          list: [
+            { title: 'Terre', text: 'Le terrassement, l’évacuation des déblais et le remblai autour du bassin.' },
+            { title: 'Eau et électricité', text: 'L’arrivée d’eau et de courant jusqu’à la filtration, et le remplissage du bassin.' },
+            { title: 'Autorisation', text: 'Celle de la mairie, que demande le propriétaire.' },
+            { title: 'Murs apparents', text: 'L’enduit extérieur, si le bassin dépasse du sol.' },
+          ],
+        },
+        {
           heading: 'Que vérifier en comparant les devis',
           body: ['Le moins cher peut coûter cher s’il oublie des postes. Demandez que tout ceci soit écrit :'],
           list: [
@@ -718,6 +867,7 @@ const fr: ServiceTexts = {
             { title: 'Finitions', text: 'Quels émaux et quelle pierre, pas seulement « revêtement ».' },
             { title: 'Équipement', text: 'Filtration, éclairage et mise en service.' },
             { title: 'Autorisation et garantie', text: 'Qui s’occupe de l’autorisation et combien d’années couvre la garantie.' },
+            { title: 'TVA (IVA)', text: 'Si le total la comprend ou si elle s’ajoute ensuite.' },
           ],
         },
         {
@@ -730,7 +880,8 @@ const fr: ServiceTexts = {
       faq: [
         { question: 'La visite ou le devis sont-ils payants ?', answer: 'Non. La visite est gratuite et sans engagement dans les provinces d’Alicante et de Valence.' },
         { question: 'Combien de temps faut-il pour le devis ?', answer: 'Nous préparons le projet et le devis ferme en moins de deux semaines.' },
-        { question: 'Rénover coûte-t-il moins cher que construire ?', answer: 'Si le bassin est sain, en général oui, car vous économisez le terrassement et la structure. S’il est très abîmé, il faut l’évaluer.' },
+        { question: 'Pourquoi n’y a-t-il pas de prix sur le site ?', answer: 'Parce qu’un chiffre isolé embrouille plus qu’il n’aide : deux piscines identiques peuvent avoir un coût différent selon le terrain. Nous préférons le voir et vous remettre un devis ferme, gratuitement et sans engagement.' },
+        { question: 'Rénover coûte-t-il moins cher que construire ?', answer: 'Si le bassin est sain, en général oui, car vous économisez le terrassement et la structure. S’il est très abîmé, il faut l’évaluer.', link: { text: 'Comment nous rénovons une piscine', to: 'renovation' } },
         { question: 'Quels sont les frais d’une piscine par la suite ?', answer: 'L’eau, l’électricité de la pompe, les produits de traitement et l’entretien. Ils dépendent surtout de la taille et de l’usage.' },
       ],
     },

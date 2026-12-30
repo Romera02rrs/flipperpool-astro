@@ -6,7 +6,7 @@ export const es = {
   meta: {
     title: 'Piscinas de obra en Dénia y Alicante | Flipper Pool',
     description:
-      'Piscinas de obra de hormigón gunitado a medida en Alicante y Valencia. Empresa familiar en Dénia desde 1991: obra nueva, reforma y mantenimiento.',
+      'Piscinas de obra de hormigón gunitado en Alicante y Valencia. Empresa familiar de Dénia desde 1991: obra nueva, reforma y mantenimiento. Visita gratis.',
   },
   nav: {
     badge: 'desde 1991',
@@ -20,6 +20,7 @@ export const es = {
     ],
     cta: 'Presupuesto',
     ctaMobile: 'Pedir presupuesto',
+    menuAria: 'Menú',
     menuOpen: 'Abrir menú',
     menuClose: 'Cerrar menú',
     langAria: 'Seleccionar idioma',
@@ -63,7 +64,7 @@ export const es = {
     tag: 'Nuestro legado',
     headingBefore: 'Tres décadas dando forma al agua, ',
     headingEm: 'ladrillo a ladrillo',
-    p1: 'Flipper Pool nació en Dénia en 1991 como una pequeña empresa familiar de obra. Hoy seguimos construyendo igual que entonces por Alicante y Valencia: piscina a piscina, sin prisas, con estructura de hormigón gunitado y acabados que envejecen con dignidad.',
+    p1: 'Flipper Pool nació en Dénia en 1991 como una pequeña empresa familiar de obra. Hoy seguimos construyendo por Alicante y Valencia con el mismo cuidado, piscina a piscina, con estructura de hormigón gunitado y acabados que envejecen con dignidad.',
     p2: 'No fabricamos en serie ni instalamos prefabricados. Diseñamos cada vaso a medida del terreno, de la luz y de la vida que va a rodearlo. Por eso nuestras piscinas no pasan de moda: pertenecen al lugar.',
     stats: [
       { value: 35, suffix: '', label: 'Años de oficio' },
@@ -122,7 +123,7 @@ export const es = {
     headingBefore: 'De la primera visita al ',
     headingEm: 'primer baño',
     subtitle:
-      'Un método pulido durante 35 años. Una vez contratada, hacemos la obra en alrededor de una semana, con comunicación constante y un único interlocutor.',
+      'Un método pulido desde 1991. Una vez contratada, hacemos la obra en alrededor de una semana, con comunicación constante y un único interlocutor.',
     steps: [
       {
         title: 'Escucha y diseño',
@@ -142,12 +143,12 @@ export const es = {
       {
         title: 'Revestimiento y coronación',
         description:
-          'Gresite colocado a mano, piedra natural en la coronación y remates de albañilería fina. El momento en que la obra se convierte en piscina.',
+          'Gresite colocado a mano, coronación de piedra natural o de imitación, y remates de albañilería fina. El momento en que la obra se convierte en piscina.',
       },
       {
         title: 'Agua y puesta en marcha',
         description:
-          'Instalación de depuración, iluminación y domótica si la deseas. Llenamos, equilibramos el agua y te entregamos las llaves de tu verano.',
+          'Instalación de depuración, iluminación y domótica si la deseas. Con la piscina llena, equilibramos el agua y te entregamos las llaves de tu verano.',
       },
     ],
   },
@@ -246,7 +247,7 @@ export const es = {
       'Nos construyeron la piscina en apenas una semana. Puntualidad, precio, calidad y saber hacer. Sin dudarlo, los volvería a llamar.',
       'La mejor empresa del sector: rápidos, profesionales, un servicio excelente y a un precio razonable.',
       'Muy serios: lo que prometieron, lo han cumplido. Precio, plazos… Hemos quedado encantados.',
-      'Contraté la construcción de una piscina de 8 × 4. Excelentes profesionales, calidad, rapidez y buen precio.',
+      'Contraté la construcción de una piscina de 8\u00a0×\u00a04. Excelentes profesionales, calidad, rapidez y buen precio.',
       'Superaron todas nuestras expectativas. Calidad-precio imbatible y muy buena atención al cliente.',
     ],
   },
@@ -257,7 +258,7 @@ export const es = {
     body: 'Una piscina se disfruta cada verano y, además, aumenta el valor de tu vivienda. Según Fotocasa (2026), las viviendas con piscina alcanzan precios hasta un 30\u00a0% superiores en algunas ciudades de España.',
     figures: [
       { label: 'Tu casa sin piscina', value: '200.000 €' },
-      { label: 'Construir la piscina', value: '20.000 €' },
+      { label: 'Construir la piscina (ejemplo)', value: '20.000 €' },
       { label: 'Con piscina, hasta', value: '260.000 €' },
       { label: 'Valor añadido, hasta', value: '+60.000 €' },
     ],
@@ -281,17 +282,27 @@ export const es = {
       {
         question: '¿Cuánto cuesta una piscina de obra?',
         answer:
-          'Depende de las medidas, el terreno y los acabados. Por eso visitamos el terreno sin compromiso y entregamos un presupuesto cerrado, sin sorpresas.',
+          'Depende de las medidas, el terreno y los acabados. Por eso visitamos el terreno gratis y sin compromiso, y entregamos un presupuesto cerrado, sin sorpresas.',
+      },
+      {
+        question: '¿Qué incluye el presupuesto?',
+        answer:
+          'El vaso de hormigón gunitado con su armadura, el circuito de agua, el revestimiento, la escalera de obra, la depuración y el cuadro eléctrico. La excavación, el permiso, las acometidas y el llenado van aparte, salvo que los incluyamos por escrito.',
+      },
+      {
+        question: '¿Hace falta permiso para hacer una piscina?',
+        answer:
+          'Sí, el del ayuntamiento. Lo pide el propietario, salvo que acordemos otra cosa. Las distancias a los lindes y el resto de requisitos cambian según el municipio, así que lo vemos en la visita, antes de cerrar el diseño.',
       },
       {
         question: '¿Una piscina revaloriza la vivienda?',
         answer:
-          'Sí. Una vivienda con piscina vale hasta un 30 % más que otra similar sin ella, según Fotocasa (2026). En una casa de 200.000 €, son hasta 60.000 € más.',
+          'Sí. Según Fotocasa (2026), las viviendas con piscina alcanzan precios hasta un 30\u00a0% superiores en algunas ciudades de España.',
       },
       {
         question: '¿Qué garantía tienen las piscinas?',
         answer:
-          'Las piscinas que construye Flipper Pool tienen 10 años de garantía de obra.',
+          'Las piscinas que construye Flipper Pool tienen 10 años de garantía de obra. La fontanería y la electricidad tienen su propia garantía, que va escrita en el presupuesto.',
       },
       {
         question: '¿Qué incluye la reforma de una piscina?',
@@ -315,7 +326,7 @@ export const es = {
     headingBefore: 'Tu verano empieza con ',
     headingEm: 'una llamada',
     subtitle:
-      'Cuéntanos qué piscina imaginas y te visitamos sin compromiso en las provincias de Alicante y Valencia. Estudio del terreno, propuesta de diseño y presupuesto cerrado en menos de dos semanas.',
+      'Cuéntanos qué piscina imaginas y te visitamos gratis y sin compromiso en las provincias de Alicante y Valencia. Estudio del terreno, propuesta de diseño y presupuesto cerrado en menos de dos semanas.',
     info: {
       phoneLabel: 'Teléfono',
       emailLabel: 'Correo',
@@ -392,8 +403,8 @@ export const es = {
   },
   footer: {
     tagline:
-      'Constructores de piscinas de obra en la Comunidad Valenciana. El mismo oficio, la misma familia, desde 1991.',
-    copyright: 'Flipper Pool · Piscinas de obra en la Comunidad Valenciana desde 1991',
+      'Constructores de piscinas de obra en Alicante y Valencia. El mismo oficio, la misma familia, desde 1991.',
+    copyright: 'Flipper Pool · Piscinas de obra en Alicante y Valencia desde 1991',
     cookieSettings: 'Configurar cookies',
     madeWith: 'Hecho con oficio, hormigón y agua clara',
   },

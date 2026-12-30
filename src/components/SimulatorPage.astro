@@ -1,31 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { LOCALES, type LocaleCode } from '../i18n';
-import { LEGAL } from '../i18n/legal';
-import { LEGAL_DOCS, LEGAL_ROUTES } from '../i18n/legal-routes';
-import { SIMULATOR } from '../i18n/simulator';
+import type { LocaleCode } from '../i18n';
+import { SERVICE_ROUTES } from '../i18n/service-routes';
+import { SIMULATOR, SIMULATOR_GUIDE } from '../i18n/simulator';
 import { SIMULATOR_ROUTES } from '../i18n/simulator-routes';
+import PageFooter from './PageFooter.astro';
 import PageHeader from './PageHeader.astro';
 import Simulator from './simulator/Simulator';
 
 const { lang } = Astro.props as { lang: LocaleCode };
 const t = SIMULATOR[lang];
-const home = LOCALES.find((l) => l.code === lang)!.path;
+const guide = SIMULATOR_GUIDE[lang];
+const h2 = 'font-display text-3xl leading-tight font-medium md:text-4xl';
 ---
 
 <Layout lang={lang} title={t.meta.title} description={t.meta.description} paths={SIMULATOR_ROUTES} chat={false}>
-  <PageHeader lang={lang} paths={SIMULATOR_ROUTES} width="max-w-7xl md:px-8" />
+  <PageHeader lang={lang} paths={SIMULATOR_ROUTES} width="max-w-7xl md:px-8" compact />
   <main>
     <div class="mx-auto max-w-7xl px-4 pt-6 pb-3 md:px-8 md:pt-8">
       <h1 class="font-display text-3xl leading-tight font-medium md:text-5xl">{t.heading}</h1>
       <p class="mt-2 text-lg leading-snug md:text-xl">{t.intro}</p>
     </div>
     <Simulator client:load lang={lang} t={t} />
+
+    <div class="mx-auto max-w-7xl px-4 pt-10 pb-6 md:px-8 md:pt-16">
+      <section>
+        <h2 class={h2}>{guide.heading}</h2>
+        <ol class="mt-6 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
+          {guide.steps.map(({ title, text }, i) => (
+            <li class="border-t border-ink/15 py-5">
+              <h3 class="text-lg font-medium">{i + 1}. {title}</h3>
+              <p class="mt-1 leading-relaxed text-ink/80">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="mt-10 md:mt-14">
+        <h2 class={h2}>{guide.faqHeading}</h2>
+        <dl class="mt-6 grid gap-x-12 sm:grid-cols-2">
+          {guide.faq.map(({ question, answer }) => (
+            <div class="border-t border-ink/15 py-5">
+              <dt class="text-lg font-medium">{question}</dt>
+              <dd class="mt-1 leading-relaxed text-ink/80">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-2 text-lg">
+          <a href={SERVICE_ROUTES[lang].cost.path} class="font-medium text-deep underline underline-offset-4 hover:text-ink">{guide.cost}</a>
+        </p>
+      </section>
+    </div>
   </main>
-  <footer class="border-t border-ink/10 pb-24 lg:pb-0">
-    <nav class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-5 py-6 text-base md:px-8">
-      <a href={home} class="text-deep">← {LEGAL[lang].back}</a>
-      {LEGAL_DOCS.map((d) => <a href={LEGAL_ROUTES[lang][d].path} class="hover:text-deep">{LEGAL_ROUTES[lang][d].label}</a>)}
-    </nav>
-  </footer>
+  <PageFooter lang={lang} width="max-w-7xl md:px-8" class="pb-24 lg:pb-0" />
 </Layout>

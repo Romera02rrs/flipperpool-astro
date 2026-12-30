@@ -6,7 +6,7 @@ export const de: Dictionary = {
   meta: {
     title: 'Poolbau in Dénia & an der Costa Blanca | Flipper Pool',
     description:
-      'Pools aus Spritzbeton nach Maß in Alicante und Valencia. Familienbetrieb in Dénia seit 1991: Neubau, Sanierung, Wartung. Kostenloses Angebot auf Deutsch.',
+      'Pools aus Spritzbeton in Alicante und Valencia. Familienbetrieb in Dénia seit 1991: Neubau, Sanierung, Wartung. Kostenlose Besichtigung, auf Deutsch.',
   },
   nav: {
     badge: 'seit 1991',
@@ -17,6 +17,7 @@ export const de: Dictionary = {
     ],
     cta: 'Angebot',
     ctaMobile: 'Angebot anfordern',
+    menuAria: 'Menü',
     menuOpen: 'Menü öffnen',
     menuClose: 'Menü schließen',
     langAria: 'Sprache wählen',
@@ -60,7 +61,7 @@ export const de: Dictionary = {
     tag: 'Unsere Geschichte',
     headingBefore: 'Drei Jahrzehnte formen wir Wasser, ',
     headingEm: 'Stein auf Stein',
-    p1: 'Flipper Pool entstand 1991 in Dénia als kleiner Familienbetrieb. Heute bauen wir noch genauso — in den Provinzen Alicante und Valencia: Pool für Pool, ohne Eile, mit einem Becken aus Spritzbeton und Oberflächen, die in Würde altern.',
+    p1: 'Flipper Pool entstand 1991 in Dénia als kleiner Familienbetrieb. Heute bauen wir in den Provinzen Alicante und Valencia mit derselben Sorgfalt, Pool für Pool, mit einem Becken aus Spritzbeton und Oberflächen, die in Würde altern.',
     p2: 'Wir fertigen nicht in Serie und montieren keine Fertigbecken. Jedes Becken entwerfen wir passend zum Grundstück, zum Licht und zum Leben, das es umgeben wird. Deshalb kommen unsere Pools nie aus der Mode: Sie gehören zum Ort.',
     stats: [
       { value: 35, suffix: '', label: 'Jahre Handwerk' },
@@ -103,7 +104,7 @@ export const de: Dictionary = {
       {
         title: 'Sanierung & Modernisierung',
         description:
-          'Wir erwecken Pools mit Geschichte zu neuem Leben: Abdichtung, neues Glasmosaik, Natursteinabdeckungen und gemauerte Treppen.',
+          'Wir erwecken Pools mit Geschichte zu neuem Leben: Abdichtung, neues Glasmosaik, neue Randsteine und gemauerte Treppen.',
         tags: ['Glasmosaik', 'Abdichtung', 'Beckenrand'],
       },
       {
@@ -119,7 +120,7 @@ export const de: Dictionary = {
     headingBefore: 'Vom ersten Besuch zum ',
     headingEm: 'ersten Bad',
     subtitle:
-      'Eine in 35 Jahren verfeinerte Methode. Nach der Beauftragung führen wir die Bauarbeiten in rund einer Woche aus, mit ständiger Kommunikation und einem festen Ansprechpartner — auf Deutsch.',
+      'Eine seit 1991 verfeinerte Methode. Nach der Beauftragung führen wir die Bauarbeiten in rund einer Woche aus, mit ständiger Kommunikation und einem festen Ansprechpartner — auf Deutsch.',
     steps: [
       {
         title: 'Zuhören & Entwurf',
@@ -139,12 +140,12 @@ export const de: Dictionary = {
       {
         title: 'Verkleidung & Beckenrand',
         description:
-          'Handverlegtes Glasmosaik, Naturstein am Beckenrand und feine Maurerarbeit. Der Moment, in dem aus der Baustelle ein Schwimmbad wird.',
+          'Handverlegtes Glasmosaik, ein Beckenrand aus Natur- oder Kunststein und feine Maurerarbeit. Der Moment, in dem aus der Baustelle ein Schwimmbad wird.',
       },
       {
         title: 'Wasser & Übergabe',
         description:
-          'Filtertechnik, Beleuchtung und auf Wunsch Smart-Home-Steuerung. Wir befüllen das Becken, stellen das Wasser ein und übergeben Ihnen die Schlüssel zu Ihrem Sommer.',
+          'Filtertechnik, Beleuchtung und auf Wunsch Smart-Home-Steuerung. Ist das Becken gefüllt, stellen wir das Wasser ein und übergeben Ihnen die Schlüssel zu Ihrem Sommer.',
       },
     ],
   },
@@ -243,7 +244,7 @@ export const de: Dictionary = {
       'Sie haben unseren Pool in nur einer Woche gebaut. Pünktlichkeit, Preis, Qualität und Können. Ich würde sie ohne Zögern wieder beauftragen.',
       'Die beste Firma der Branche: schnell, professionell, ausgezeichneter Service zu einem vernünftigen Preis.',
       'Sehr zuverlässig: Sie haben gehalten, was sie versprochen haben. Preis, Termine… Wir sind begeistert.',
-      'Ich habe den Bau eines 8 × 4 Pools beauftragt. Hervorragende Fachleute, Qualität, Schnelligkeit und guter Preis.',
+      'Ich habe den Bau eines 8\u00a0×\u00a04 Pools beauftragt. Hervorragende Fachleute, Qualität, Schnelligkeit und guter Preis.',
       'Sie haben alle unsere Erwartungen übertroffen. Unschlagbares Preis-Leistungs-Verhältnis und sehr guter Kundenservice.',
     ],
   },
@@ -254,7 +255,7 @@ export const de: Dictionary = {
     body: 'Einen Pool genießt man jeden Sommer, und er steigert auch den Wert Ihrer Immobilie. Laut Fotocasa (2026) erzielen Immobilien mit Pool in einigen Städten Spaniens bis zu 30\u00a0% höhere Preise.',
     figures: [
       { label: 'Ihr Haus ohne Pool', value: '200.000 €' },
-      { label: 'Bau des Pools', value: '20.000 €' },
+      { label: 'Bau des Pools (Beispiel)', value: '20.000 €' },
       { label: 'Mit Pool, bis zu', value: '260.000 €' },
       { label: 'Mehrwert, bis zu', value: '+60.000 €' },
     ],
@@ -278,22 +279,32 @@ export const de: Dictionary = {
       {
         question: 'Was kostet ein Betonpool?',
         answer:
-          'Das hängt von Größe, Grundstück und Ausstattung ab. Deshalb besichtigen wir Ihr Grundstück unverbindlich und erstellen ein Festpreisangebot ohne Überraschungen.',
+          'Das hängt von Größe, Grundstück und Ausstattung ab. Deshalb besichtigen wir Ihr Grundstück kostenlos und unverbindlich und erstellen ein Festpreisangebot ohne Überraschungen.',
+      },
+      {
+        question: 'Was ist im Angebot enthalten?',
+        answer:
+          'Das bewehrte Becken aus Spritzbeton, der Wasserkreislauf, die Verkleidung, die gemauerte Treppe, die Filteranlage und der Schaltkasten. Aushub, Genehmigung, Wasser- und Stromanschluss sowie die Füllung kommen hinzu, sofern wir sie nicht schriftlich ins Angebot aufnehmen.',
+      },
+      {
+        question: 'Brauche ich für einen Pool eine Genehmigung?',
+        answer:
+          'Ja, von der Gemeinde. Der Eigentümer beantragt sie, sofern wir nichts anderes vereinbaren. Grenzabstände und weitere Vorgaben sind von Ort zu Ort verschieden. Deshalb sprechen wir sie bei der Besichtigung an, bevor der Entwurf feststeht.',
       },
       {
         question: 'Steigert ein Pool den Wert einer Immobilie?',
         answer:
-          'Ja. Eine Immobilie mit Pool ist laut dem spanischen Immobilienportal Fotocasa (2026) bis zu 30 % mehr wert als eine ähnliche ohne Pool. Bei einem Haus für 200.000 € sind das bis zu 60.000 € mehr.',
+          'Ja. Laut dem spanischen Immobilienportal Fotocasa (2026) erzielen Immobilien mit Pool in einigen Städten Spaniens bis zu 30\u00a0% höhere Preise.',
       },
       {
         question: 'Welche Garantie haben die Pools?',
         answer:
-          'Auf von Flipper Pool gebaute Pools gibt es 10 Jahre Garantie auf die Bauausführung.',
+          'Auf von Flipper Pool gebaute Pools gibt es 10 Jahre Garantie auf die Bauausführung. Für Rohrleitungen und Elektrik gilt eine eigene Garantie, die im Angebot steht.',
       },
       {
         question: 'Was umfasst eine Poolsanierung?',
         answer:
-          'Abdichtung, neues Glasmosaik, Natursteinabdeckungen und gemauerte Treppen, je nach Bedarf des Pools.',
+          'Abdichtung, neues Glasmosaik, neue Randsteine und gemauerte Treppen, je nach Bedarf des Pools.',
       },
       {
         question: 'Gibt es ein Büro oder eine Ausstellung?',
@@ -312,7 +323,7 @@ export const de: Dictionary = {
     headingBefore: 'Ihr Sommer beginnt mit ',
     headingEm: 'einem Anruf',
     subtitle:
-      'Erzählen Sie uns von Ihrem Wunschpool — wir besuchen Sie unverbindlich in den Provinzen Alicante und Valencia. Geländeanalyse, Designvorschlag und Festpreisangebot in weniger als zwei Wochen, auf Deutsch.',
+      'Erzählen Sie uns von Ihrem Wunschpool — wir besuchen Sie kostenlos und unverbindlich in den Provinzen Alicante und Valencia. Geländeanalyse, Designvorschlag und Festpreisangebot in weniger als zwei Wochen, auf Deutsch.',
     info: {
       phoneLabel: 'Telefon',
       emailLabel: 'E-Mail',
@@ -389,8 +400,8 @@ export const de: Dictionary = {
   },
   footer: {
     tagline:
-      'Schwimmbadbau aus Beton in der Region Valencia, Spanien. Dasselbe Handwerk, dieselbe Familie, seit 1991.',
-    copyright: 'Flipper Pool · Schwimmbadbau in der Region Valencia seit 1991',
+      'Schwimmbadbau aus Beton in Alicante und Valencia, Spanien. Dasselbe Handwerk, dieselbe Familie, seit 1991.',
+    copyright: 'Flipper Pool · Schwimmbadbau in Alicante und Valencia seit 1991',
     cookieSettings: 'Cookie-Einstellungen',
     madeWith: 'Gemacht mit Handwerk, Beton und klarem Wasser',
   },

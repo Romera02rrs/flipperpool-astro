@@ -6,7 +6,7 @@ export const en: Dictionary = {
   meta: {
     title: 'Pool Builders in Dénia & Costa Blanca | Flipper Pool',
     description:
-      'Custom gunite concrete pools in Alicante and Valencia. Family-run in Dénia since 1991: new builds, renovation and maintenance. Free quote in English.',
+      'Gunite concrete pools in Alicante and Valencia, by a family firm from Dénia since 1991. New builds, renovation and maintenance. Free visit, in English.',
   },
   nav: {
     badge: 'since 1991',
@@ -17,6 +17,7 @@ export const en: Dictionary = {
     ],
     cta: 'Get a quote',
     ctaMobile: 'Request a quote',
+    menuAria: 'Menu',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     langAria: 'Select language',
@@ -60,13 +61,13 @@ export const en: Dictionary = {
     tag: 'Our legacy',
     headingBefore: 'Three decades shaping water, ',
     headingEm: 'brick by brick',
-    p1: 'Flipper Pool was born in Dénia in 1991 as a small family building company. Today we still build the same way across Alicante and Valencia: pool by pool, without haste, with a gunite concrete shell and finishes that age with dignity.',
+    p1: 'Flipper Pool was born in Dénia in 1991 as a small family building company. Today we still build across Alicante and Valencia with the same care, pool by pool, with a gunite concrete shell and finishes that age with dignity.',
     p2: 'We don’t mass-produce or install prefabricated shells. We design every pool around the plot, the light and the life that will surround it. That’s why our pools never go out of fashion: they belong to the place.',
     stats: [
       { value: 35, suffix: '', label: 'Years of craft' },
       { value: 1000, suffix: '+', label: 'Pools built' },
       { value: 3, suffix: '', label: 'Generations of builders' },
-      { value: 10, suffix: '', label: 'Years structural warranty' },
+      { value: 10, suffix: '', label: 'Years construction warranty' },
     ],
   },
   archive: {
@@ -78,7 +79,7 @@ export const en: Dictionary = {
     facts: [
       { label: 'Published in', value: 'Local press · Dénia' },
       { label: '5 × 10 m pool', value: '970,000 Ptas.' },
-      { label: 'Guarantee today', value: '10 years' },
+      { label: 'Warranty today', value: '10 years' },
     ],
     caption: 'Our first advertisement',
     date: 'Summer 1991',
@@ -119,7 +120,7 @@ export const en: Dictionary = {
     headingBefore: 'From the first visit to the ',
     headingEm: 'first swim',
     subtitle:
-      'A method refined over 35 years. Once you hire us, we complete the works in around one week, with constant communication and a single point of contact — in your language.',
+      'A method refined since 1991. Once you hire us, we complete the works in around one week, with constant communication and a single point of contact — in your language.',
     steps: [
       {
         title: 'Listening & design',
@@ -139,12 +140,12 @@ export const en: Dictionary = {
       {
         title: 'Tiling & coping',
         description:
-          'Hand-laid glass mosaic, natural stone copings and fine masonry detailing. The moment the building site becomes a swimming pool.',
+          'Hand-laid glass mosaic, copings in natural or reconstituted stone, and fine masonry detailing. The moment the building site becomes a swimming pool.',
       },
       {
         title: 'Water & handover',
         description:
-          'Filtration, lighting and home automation if you wish. We fill the pool, balance the water and hand you the keys to your summer.',
+          'Filtration, lighting and home automation if you wish. Once the pool is full, we balance the water and hand you the keys to your summer.',
       },
     ],
   },
@@ -243,7 +244,7 @@ export const en: Dictionary = {
       'They built our pool in barely a week. Punctuality, price, quality and know-how. I would call them again without hesitation.',
       'The best company in the sector: fast, professional, excellent service at a reasonable price.',
       'Very reliable: they delivered what they promised. Price, deadlines… We are delighted.',
-      'I hired them to build an 8 × 4 pool. Excellent professionals, quality, speed and a good price.',
+      'I hired them to build an 8\u00a0×\u00a04 pool. Excellent professionals, quality, speed and a good price.',
       'They exceeded all our expectations. Unbeatable value for money and very good customer service.',
     ],
   },
@@ -254,7 +255,7 @@ export const en: Dictionary = {
     body: 'You enjoy a pool every summer, and it also increases the value of your home. According to Fotocasa (2026), homes with a pool reach prices up to 30% higher in some Spanish cities.',
     figures: [
       { label: 'Your house without a pool', value: '€200,000' },
-      { label: 'Building the pool', value: '€20,000' },
+      { label: 'Building the pool (example)', value: '€20,000' },
       { label: 'With a pool, up to', value: '€260,000' },
       { label: 'Added value, up to', value: '+€60,000' },
     ],
@@ -278,17 +279,27 @@ export const en: Dictionary = {
       {
         question: 'How much does a concrete pool cost?',
         answer:
-          'It depends on the size, the plot and the finishes. That is why we visit your plot with no obligation and give you a fixed quote, with no surprises.',
+          'It depends on the size, the plot and the finishes. That is why we visit your plot free of charge, with no obligation, and give you a fixed quote, with no surprises.',
+      },
+      {
+        question: 'What does the quote include?',
+        answer:
+          'The gunite concrete shell with its steel reinforcement, the water circuit, the mosaic finish, built-in steps, filtration and the electrical panel. Excavation, the permit, the water and power supply and filling the pool are separate, unless we include them in writing.',
+      },
+      {
+        question: 'Do I need a permit to build a pool?',
+        answer:
+          'Yes, from the town hall. The owner applies for it, unless we agree otherwise. The distance to the plot boundaries and the other requirements vary from town to town, so we go over them during the visit, before the design is settled.',
       },
       {
         question: 'Does a pool add value to a home?',
         answer:
-          'Yes. A home with a pool is worth up to 30% more than a similar one without, according to the Spanish property portal Fotocasa (2026). On a €200,000 house, that is up to €60,000 more.',
+          'Yes. According to the Spanish property portal Fotocasa (2026), homes with a pool reach prices up to 30% higher in some Spanish cities.',
       },
       {
         question: 'What warranty do the pools have?',
         answer:
-          'Pools built by Flipper Pool come with a 10-year construction warranty.',
+          'Pools built by Flipper Pool come with a 10-year construction warranty. Plumbing and electrics have their own warranty, set out in the quote.',
       },
       {
         question: 'What does a pool renovation include?',
@@ -312,7 +323,7 @@ export const en: Dictionary = {
     headingBefore: 'Your summer starts with ',
     headingEm: 'one call',
     subtitle:
-      'Tell us about the pool you imagine and we’ll visit you anywhere in Alicante or Valencia province, no strings attached. Ground survey, design proposal and a fixed quote within two weeks — all in English.',
+      'Tell us about the pool you imagine and we’ll visit you anywhere in Alicante or Valencia province, free of charge and with no obligation. Ground survey, design proposal and a fixed quote within two weeks — all in English.',
     info: {
       phoneLabel: 'Phone',
       emailLabel: 'Email',
@@ -389,8 +400,8 @@ export const en: Dictionary = {
   },
   footer: {
     tagline:
-      'Concrete pool builders in the Valencia Region, Spain. The same craft, the same family, since 1991.',
-    copyright: 'Flipper Pool · Concrete pool builders in the Valencia Region since 1991',
+      'Concrete pool builders in Alicante and Valencia, Spain. The same craft, the same family, since 1991.',
+    copyright: 'Flipper Pool · Concrete pool builders in Alicante and Valencia since 1991',
     cookieSettings: 'Cookie settings',
     madeWith: 'Made with craft, concrete and clear water',
   },

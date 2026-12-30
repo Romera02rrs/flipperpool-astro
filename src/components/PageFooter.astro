@@ -1,0 +1,29 @@
+---
+import { LOCALES, type LocaleCode } from '../i18n';
+import { LEGAL_DOCS, LEGAL_ROUTES } from '../i18n/legal-routes';
+import { SERVICE_PAGES, SERVICE_ROUTES } from '../i18n/service-routes';
+import { SERVICES } from '../i18n/services';
+
+interface Props {
+  lang: LocaleCode;
+  /** Clase con el ancho máximo del contenido */
+  width?: string;
+  class?: string;
+}
+
+const { lang, width = 'max-w-3xl', class: className } = Astro.props;
+const home = LOCALES.find((l) => l.code === lang)!.path;
+const link = 'inline-block py-1.5 hover:text-deep hover:underline';
+---
+
+<footer class:list={['border-t border-ink/10', className]}>
+  <nav class:list={['mx-auto px-5 py-6', width]}>
+    <ul class="flex flex-wrap gap-x-6">
+      <li><a href={home} class:list={[link, 'text-deep']}>← {SERVICES[lang].home}</a></li>
+      {SERVICE_PAGES.map((p) => <li><a href={SERVICE_ROUTES[lang][p].path} class={link}>{SERVICE_ROUTES[lang][p].label}</a></li>)}
+    </ul>
+    <ul class="mt-2 flex flex-wrap gap-x-6 text-sm text-ink/80">
+      {LEGAL_DOCS.map((d) => <li><a href={LEGAL_ROUTES[lang][d].path} class={link}>{LEGAL_ROUTES[lang][d].label}</a></li>)}
+    </ul>
+  </nav>
+</footer>

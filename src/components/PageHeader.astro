@@ -1,6 +1,6 @@
 ---
 import logo from '../assets/logo.svg';
-import { LOCALES, type LocaleCode } from '../i18n';
+import { LOCALES, de, en, es, fr, type LocaleCode } from '../i18n';
 
 interface Props {
   lang: LocaleCode;
@@ -8,19 +8,30 @@ interface Props {
   paths: Record<LocaleCode, string>;
   /** Clase con el ancho máximo del contenido */
   width?: string;
+  /** Adónde lleva «Presupuesto»; por defecto, al formulario de la portada */
+  contact?: string;
+  /** En el móvil quita el menú y deja sitio a la página */
+  compact?: boolean;
 }
 
-const { lang, paths, width = 'max-w-3xl' } = Astro.props;
+const { lang, paths, width = 'max-w-3xl', compact } = Astro.props;
 const home = LOCALES.find((l) => l.code === lang)!.path;
+const { contact = `${home}#contacto` } = Astro.props;
+const { nav } = { es, en, de, fr }[lang];
+// El mismo menú que en la portada: «Servicios» se queda solo en el pie
+const links = nav.links
+  .filter(({ href }) => href !== '#servicios')
+  .map(({ href, label }) => ({ href: href.startsWith('#') ? home + href : href, label }));
 ---
 
+{/* Las filas las decide el ancho de la pantalla, no el de la letra: si no, la página salta cuando carga la fuente */}
 <header class="border-b border-ink/10 bg-white">
-  <div class:list={['mx-auto flex flex-wrap items-center justify-between gap-4 px-5 py-4', width]}>
-    <a href={home} class="flex items-center gap-3">
-      <img src={logo.src} alt="" width="44" height="40" />
-      <span class="font-display text-2xl font-semibold">Flipper Pool</span>
+  <div class:list={['mx-auto grid grid-cols-[1fr_auto] items-center gap-x-2 px-5 sm:gap-x-4 md:grid-cols-[1fr_auto_auto] md:gap-x-6', width]}>
+    <a href={home} class="flex min-w-0 items-center gap-3 py-4">
+      <img src={logo.src} alt="" width="44" height="40" class="shrink-0" />
+      <span class="truncate font-display text-2xl font-semibold">Flipper Pool</span>
     </a>
-    <nav class="flex gap-1 text-xs font-medium uppercase">
+    <nav aria-label={nav.langAria} class="flex gap-1 text-xs font-medium uppercase max-[359px]:col-span-2 max-[359px]:pb-2 md:col-start-3">
       {LOCALES.map((l) => (
         <a
           href={paths[l.code]}
@@ -28,9 +39,22 @@ const home = LOCALES.find((l) => l.code === lang)!.path;
           lang={l.code}
           title={l.name}
           aria-current={l.code === lang ? 'page' : undefined}
-          class:list={['flex h-9 min-w-9 items-center justify-center', l.code === lang ? 'font-bold text-deep' : 'text-ink/70 hover:text-deep']}
+          class:list={['flex h-9 min-w-7 items-center justify-center min-[390px]:min-w-9 md:min-w-7', l.code === lang ? 'font-bold text-deep' : 'text-ink/70 hover:text-deep']}
         >{l.code}</a>
       ))}
+    </nav>
+    <nav
+      aria-label={nav.menuAria}
+      class:list={['col-span-2 items-center justify-between border-t border-ink/10 text-[13px] font-medium tracking-[0.12em] uppercase md:col-span-1 md:col-start-2 md:row-start-1 md:flex md:gap-6 md:border-0', compact ? 'hidden' : 'flex']}
+    >
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={href === paths[lang] ? 'page' : undefined}
+          class:list={['flex h-12 items-center transition-colors hover:text-deep', href === paths[lang] && 'text-deep']}
+        >{label}</a>
+      ))}
+      <a href={contact} class="flex h-12 items-center text-deep transition-colors hover:text-ink md:h-10 md:rounded-full md:bg-deep md:px-5 md:text-white md:hover:bg-ink md:hover:text-white">{nav.cta}</a>
     </nav>
   </div>
 </header>
