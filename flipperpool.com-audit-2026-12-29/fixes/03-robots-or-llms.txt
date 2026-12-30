@@ -1,0 +1,10 @@
+# robots.txt: el publicado ya está bien, no hay que cambiar nada.
+# Se deja aquí como referencia, por si Cloudflare volviera a añadir sus bloqueos a la IA.
+#
+# llms.txt no se edita a mano: sale de src/pages/llms.txt.ts y usa los textos de src/i18n.
+# Al corregir la pregunta de la revalorización (ver 05-copy-and-offsite.md) se corrige solo.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://flipperpool.com/sitemap-index.xml

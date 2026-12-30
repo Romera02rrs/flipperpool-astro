@@ -1,0 +1,76 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://flipperpool.com/construccion-piscinas-denia/#webpage",
+      "url": "https://flipperpool.com/construccion-piscinas-denia/",
+      "name": "Construcción de piscinas en Dénia | Flipper Pool",
+      "description": "Construimos piscinas de obra a medida en Dénia y la Marina Alta desde 1991. Hormigón gunitado, 10 años de garantía y presupuesto cerrado. Visita gratis.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://flipperpool.com/#website"
+      },
+      "about": {
+        "@id": "https://flipperpool.com/construccion-piscinas-denia/#service"
+      },
+      "mainEntity": {
+        "@id": "https://flipperpool.com/construccion-piscinas-denia/#service"
+      },
+      "breadcrumb": {
+        "@id": "https://flipperpool.com/construccion-piscinas-denia/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://flipperpool.com/_astro/piscina-vistas-denia-1600.DKscHWaM.webp"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://flipperpool.com/construccion-piscinas-denia/#service",
+      "name": "Construcción de piscinas en Dénia",
+      "serviceType": "Construcción de piscinas de obra",
+      "description": "Construimos piscinas de obra a medida en Dénia y la Marina Alta desde 1991. Hormigón gunitado, 10 años de garantía y presupuesto cerrado. Visita gratis.",
+      "url": "https://flipperpool.com/construccion-piscinas-denia/",
+      "image": "https://flipperpool.com/_astro/piscina-vistas-denia-1600.DKscHWaM.webp",
+      "provider": {
+        "@id": "https://flipperpool.com/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Dénia"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Alicante"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Valencia"
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://flipperpool.com/construccion-piscinas-denia/#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://flipperpool.com/construccion-piscinas-denia/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://flipperpool.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Construcción de piscinas en Dénia",
+          "item": "https://flipperpool.com/construccion-piscinas-denia/"
+        }
+      ]
+    }
+  ]
+}

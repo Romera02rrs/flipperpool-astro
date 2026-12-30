@@ -1,0 +1,757 @@
+{
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Volumen sin medir. Dificultad y oportunidad son inferencia a partir de la SERP. what_ranks cita la consulta Q usada.",
+    "items": [
+      {
+        "keyword": "construcción de piscinas en Dénia",
+        "cluster": "Obra nueva",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "what_ranks": "Cronoshare, Habitissimo (directorios)",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/"
+      },
+      {
+        "keyword": "reforma de piscinas Dénia / Jávea",
+        "cluster": "Reforma",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Consulta Q2 (con 'cambiar gresite'): Cronoshare y Habitissimo",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/reforma-piscinas/"
+      },
+      {
+        "keyword": "cambiar gresite piscina precio",
+        "cluster": "Reforma",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q2: Habitissimo y Cronoshare, medias genéricas",
+        "recommended_action": "Sección en reforma; página propia si hay obras antes/después",
+        "target_url": "https://flipperpool.com/reforma-piscinas/"
+      },
+      {
+        "keyword": "reparación de fugas piscina Jávea Dénia",
+        "cluster": "Fugas",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q7 (con 'detección'): Telefuga, notas de prensa, Cronoshare; ningún constructor local",
+        "recommended_action": "Sección en reforma, solo si se detectan fugas",
+        "target_url": "https://flipperpool.com/reforma-piscinas/"
+      },
+      {
+        "keyword": "mantenimiento de piscinas Dénia",
+        "cluster": "Mantenimiento",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q9 (con 'empresa'): TrustLocal, Habitissimo",
+        "recommended_action": "Crear página",
+        "target_url": "https://flipperpool.com/mantenimiento-piscinas/"
+      },
+      {
+        "keyword": "cuánto cuesta una piscina de obra 8x4",
+        "cluster": "Precio",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q6 (con 'en Alicante precio'): Idealista, Cronoshare, Habitissimo",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/precio-piscina-obra/"
+      },
+      {
+        "keyword": "licencia de obra piscina Dénia",
+        "cluster": "Permisos",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q8: PDF de denia.es, Certicalia; no salió ninguna guía clara para piscinas",
+        "recommended_action": "Crear guía (solo con datos verificados)",
+        "target_url": "https://flipperpool.com/licencia-piscina-denia/"
+      },
+      {
+        "keyword": "empresa de piscinas gunitado Jávea Moraira Calpe",
+        "cluster": "Municipios",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "what_ranks": "Habitissimo, TrustLocal (Construma), javea.com (Gunitec), First Estate",
+        "recommended_action": "Optimizar y añadir obras reales",
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/"
+      },
+      {
+        "keyword": "piscinas de obra Jávea",
+        "cluster": "Municipios",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q10 relacionada: Construma, Gunitec",
+        "recommended_action": "Obras reales en Jávea; página de municipio aún no",
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/"
+      },
+      {
+        "keyword": "piscinas de obra Moraira",
+        "cluster": "Municipios",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q3 y Q10: First Estate, Construma",
+        "recommended_action": "Obras reales",
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/"
+      },
+      {
+        "keyword": "piscinas de obra Calpe",
+        "cluster": "Municipios",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q10: Habitissimo (Calpe)",
+        "recommended_action": "Obras reales",
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/"
+      },
+      {
+        "keyword": "piscinas de obra Gandía Oliva",
+        "cluster": "Municipios",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "what_ranks": "TrustLocal (Hidráulicas Miñana), Habitissimo, Cronoshare",
+        "recommended_action": "Obras reales en Gandía/Oliva",
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/"
+      },
+      {
+        "keyword": "piscina desbordante Costa Blanca",
+        "cluster": "Desbordante",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q3 y Q10: Kevin Jones (calpeonline24); Construma tiene proyectos",
+        "recommended_action": "Crear página con obras propias",
+        "target_url": "https://flipperpool.com/piscinas-desbordantes/"
+      },
+      {
+        "keyword": "pool builders Javea Moraira",
+        "cluster": "EN obra",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q3 (con 'concrete pool construction'): First Estate, javea.com, Kevin Jones",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/en/pool-construction-denia/"
+      },
+      {
+        "keyword": "concrete pool construction Javea Moraira",
+        "cluster": "EN obra",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q3: First Estate, Fluidra",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/en/pool-construction-denia/"
+      },
+      {
+        "keyword": "pool renovation Javea Denia",
+        "cluster": "EN reforma",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q12: javea.com, Telefuga, Euro Weekly News",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/en/pool-renovation/"
+      },
+      {
+        "keyword": "pool leak repair Javea Denia",
+        "cluster": "EN fugas",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q12: Leak Tech, Telefuga, Deep6",
+        "recommended_action": "Solo si se ofrece",
+        "target_url": "https://flipperpool.com/en/pool-renovation/"
+      },
+      {
+        "keyword": "pool cost Spain Costa Blanca",
+        "cluster": "EN precio",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Sin consulta propia",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/en/pool-cost/"
+      },
+      {
+        "keyword": "Poolbau Dénia Costa Blanca",
+        "cluster": "DE obra",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q4 (más larga): First Estate, fichas y webs de construcción general",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/de/poolbau-denia/"
+      },
+      {
+        "keyword": "Poolsanierung Costa Blanca",
+        "cluster": "DE reforma",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Sin consulta propia",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/de/poolsanierung/"
+      },
+      {
+        "keyword": "Was kostet ein Pool in Spanien",
+        "cluster": "DE precio",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Low",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Sin consulta propia",
+        "recommended_action": "Mantener",
+        "target_url": "https://flipperpool.com/de/pool-kosten/"
+      },
+      {
+        "keyword": "rénovation piscine Jávea Dénia",
+        "cluster": "FR reforma",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Q5 (más larga): TrustLocal (Construma), First Estate",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/fr/renovation-piscine/"
+      },
+      {
+        "keyword": "construction piscine Dénia",
+        "cluster": "FR obra",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not checked",
+        "serp_features": [],
+        "what_ranks": "Sin consulta propia",
+        "recommended_action": "Optimizar URL existente",
+        "target_url": "https://flipperpool.com/fr/construction-piscine-denia/"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "¿Cuánto cuesta una piscina de obra (8x4)?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/precio-piscina-obra/",
+        "serp_format": "Tabla de qué incluye",
+        "answer_detail": "Parcial: factores, sin cifras (titulares de Idealista y Cronoshare)"
+      },
+      {
+        "question": "¿Cuánto cuesta reformar una piscina o cambiar el gresite?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/reforma-piscinas/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "Parcial: 'depende', sin cifras (título de Cronoshare)"
+      },
+      {
+        "question": "¿Cuánto se tarda en construirla?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "Sí: una semana de obra una vez contratada"
+      },
+      {
+        "question": "¿Necesito licencia en Dénia o Jávea y quién la tramita?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/",
+        "serp_format": "Pasos",
+        "answer_detail": "Parcial: dice que hace falta; no dice quién tramita"
+      },
+      {
+        "question": "¿A qué distancia de la linde puede ir?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "Parcial: 'depende del municipio'"
+      },
+      {
+        "question": "¿Cómo sé si mi piscina pierde agua?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://flipperpool.com/reforma-piscinas/",
+        "serp_format": "Pasos",
+        "answer_detail": "Sí: prueba del cubo"
+      },
+      {
+        "question": "¿Se puede reparar una fuga sin obras o sin vaciar?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/reforma-piscinas/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "No. Solo dice que para gresite o impermeabilizar se vacía (título en que.es)"
+      },
+      {
+        "question": "¿Reformáis piscinas que no habéis construido?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://flipperpool.com/reforma-piscinas/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "Sí"
+      },
+      {
+        "question": "¿Gunitado, poliéster o prefabricada?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/",
+        "serp_format": "Tabla comparativa",
+        "answer_detail": "Parcial: explica el gunitado, no compara"
+      },
+      {
+        "question": "¿Cuánto más cuesta una desbordante?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/precio-piscina-obra/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "Parcial: dice que es más cara y por qué"
+      },
+      {
+        "question": "¿Qué incluye el mantenimiento y cada cuánto se hace?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": false,
+        "target_url": "https://flipperpool.com/mantenimiento-piscinas/",
+        "serp_format": "Tabla",
+        "answer_detail": "No: solo una tarjeta en la portada"
+      },
+      {
+        "question": "¿Qué garantía tiene?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://flipperpool.com/construccion-piscinas-denia/",
+        "serp_format": "Respuesta directa",
+        "answer_detail": "Sí: 10 años"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Empresas reales que salieron en las búsquedas: First Estate (Q3, Q4, Q5, Q10), Construma (Q3, Q5, Q10), Hidráulicas Miñana (Q11). Las webs de Construma y Miñana se localizaron probando el dominio y comprobando nombre y población.",
+    "competitors": [
+      "firstestateconstruction.com",
+      "construma.es",
+      "hidraulicasminana.com"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Páginas de servicio de piscina",
+        "your_site": "Construcción, reforma, precio y simulador; sin mantenimiento",
+        "competitors": "Miñana: unas 9 de piscina (construcción, rehabilitación, mantenimiento, agua, filtración, climatización...). Construma: construcción, ecológicas, tienda; mantenimiento dentro de 'otros'. First Estate: 1 de piscina por idioma (sitemap leído en parte)",
+        "winner": "Miñana en número"
+      },
+      {
+        "dimension": "Texto en la página de construcción",
+        "your_site": "unas 600 palabras",
+        "competitors": "Miñana: 1.300-1.500; First Estate: unas 1.000; Construma: unas 65 (estimaciones)",
+        "winner": "Miñana"
+      },
+      {
+        "dimension": "Precios",
+        "your_site": "Sin horquillas; la portada usa 20.000 EUR como ejemplo de revalorización",
+        "competitors": "Ninguno da precios; Miñana solo dice que la desbordante cuesta un 30-50 % más",
+        "winner": "Empate"
+      },
+      {
+        "dimension": "Obras con municipio",
+        "your_site": "Galería sin municipio (salvo 'Vistas a Dénia')",
+        "competitors": "Construma: fichas con título y Jávea o Moraira (24 en la página 1 de 3, incluye no piscinas). Miñana: fotos sin municipio. First Estate: no vistas en la página de piscinas",
+        "winner": "Construma"
+      },
+      {
+        "dimension": "Idiomas",
+        "your_site": "4 (es, en, de, fr)",
+        "competitors": "First Estate: 5 (es, en, de, ru, pl); Construma: 3 (es, en, fr); Miñana: 1",
+        "winner": "First Estate en número; vosotros por delante de los otros dos"
+      },
+      {
+        "dimension": "Reseñas",
+        "your_site": "5 extractos de Google en portada, sin nota ni número",
+        "competitors": "TrustLocal: Miñana 4,7 en Google (75); Construma 4,1 en Google (14). En sus webs no vi reseñas",
+        "winner": "Web: vosotros; volumen visto en directorio: Miñana"
+      },
+      {
+        "dimension": "Guías / blog",
+        "your_site": "Ninguna (preguntas frecuentes en las páginas)",
+        "competitors": "Miñana y Construma tienen blog (Construma, sobre todo premios)",
+        "winner": "Competencia"
+      },
+      {
+        "dimension": "Garantía y plazo",
+        "your_site": "10 años y una semana de obra, visibles",
+        "competitors": "First Estate: 8-12 semanas, sin garantía en la página. Construma y Miñana: no dicen plazo ni garantía en las páginas abiertas",
+        "winner": "Vosotros"
+      },
+      {
+        "dimension": "Herramientas",
+        "your_site": "Simulador",
+        "competitors": "No vi ninguno",
+        "winner": "Vosotros"
+      },
+      {
+        "dimension": "Premios",
+        "your_site": "Ninguno en la web",
+        "competitors": "Construma muestra premios del sector",
+        "winner": "Construma"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "1. Obras reales con municipio (/obras/)",
+      "gap_type": "Missing proof",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Construma enseña fichas con Jávea y Moraira; es la base para cualquier búsqueda por municipio",
+      "recommended_format": "Case study",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "2. Mantenimiento (/mantenimiento-piscinas/)",
+      "gap_type": "Missing page",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Se ofrece en la portada y no tiene URL; Miñana y Multiservicios DyD lo anuncian. A decidir a finales de enero",
+      "recommended_format": "Service page",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "3. Cambio de gresite (/cambio-gresite/)",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Hoy es un párrafo corto dentro de reforma; en Q2 salen solo directorios",
+      "recommended_format": "Service page",
+      "priority": "Medium",
+      "effort": "Medium"
+    },
+    {
+      "topic": "4. Licencia de piscina en la Marina Alta",
+      "gap_type": "Missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "En Q8 salen PDF municipales y Certicalia, no una explicación clara",
+      "recommended_format": "Guide",
+      "priority": "Medium",
+      "effort": "Medium"
+    },
+    {
+      "topic": "5. Piscinas desbordantes (/piscinas-desbordantes/)",
+      "gap_type": "Missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Construma tiene proyectos desbordantes y Kevin Jones se anuncia así (Q3, Q10)",
+      "recommended_format": "Service page",
+      "priority": "Low",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Precios orientativos en la página de coste existente",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Los portales responden con cifras genéricas; solo publicar si el propietario las confirma",
+      "recommended_format": "Sección en URL existente",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "Enlaces del cuerpo de la portada a construcción, reforma y precio",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Hoy solo se enlazan desde el pie, por decisión del propietario. Opcional",
+      "recommended_format": "Enlazado interno",
+      "priority": "Low",
+      "effort": "Low"
+    }
+  ],
+  "queries_run": [
+    {
+      "id": "Q1",
+      "query": "construcción de piscinas de obra Dénia",
+      "top_urls": [
+        "cronoshare.com/.../denia",
+        "habitissimo.es/presupuestos/construccion-piscinas",
+        "que.es (Promopai)"
+      ]
+    },
+    {
+      "id": "Q2",
+      "query": "reforma de piscinas Dénia Jávea cambiar gresite",
+      "top_urls": [
+        "cronoshare.com/.../pego",
+        "habitissimo.es/presupuestos/reformar-piscina",
+        "cronoshare.com/cuanto-cuesta/reformar-piscina"
+      ]
+    },
+    {
+      "id": "Q3",
+      "query": "pool builders Javea Moraira concrete pool construction",
+      "top_urls": [
+        "firstestateconstruction.com",
+        "javea.com/en/?p=39150",
+        "calpeonline24.com (Kevin Jones)",
+        "javea.com/en/gunitec/"
+      ]
+    },
+    {
+      "id": "Q4",
+      "query": "Poolbau Dénia Costa Blanca Pool bauen lassen Firma",
+      "top_urls": [
+        "firstestateconstruction.com",
+        "cronoshare.com (Aurea Luxe)",
+        "sites.google.com/view/smart-coating"
+      ]
+    },
+    {
+      "id": "Q5",
+      "query": "rénovation piscine Jávea Dénia Costa Blanca entreprise",
+      "top_urls": [
+        "trustlocal.es/.../construma",
+        "firstestateconstruction.com/renovation-company-javea",
+        "cronoshare.com"
+      ]
+    },
+    {
+      "id": "Q6",
+      "query": "cuánto cuesta una piscina de obra 8x4 en Alicante precio",
+      "top_urls": [
+        "idealista.com/news/node/796784",
+        "cronoshare.com/cuanto-cuesta/construir-piscina"
+      ]
+    },
+    {
+      "id": "Q7",
+      "query": "detección y reparación de fugas piscina Jávea Dénia",
+      "top_urls": [
+        "trustlocal.es/.../electrobombas-javea",
+        "telefuga.com/.../alicante/denia",
+        "que.es",
+        "cronoshare.com"
+      ]
+    },
+    {
+      "id": "Q8",
+      "query": "licencia de obra piscina Dénia Jávea requisitos declaración responsable distancia linderos",
+      "top_urls": [
+        "denia.es (PDF)",
+        "certicalia.com/licencia-de-obras/.../denia"
+      ]
+    },
+    {
+      "id": "Q9",
+      "query": "mantenimiento de piscinas Dénia empresa",
+      "top_urls": [
+        "trustlocal.es (Electrobombas, DyD, Javicent)",
+        "habitissimo.es"
+      ]
+    },
+    {
+      "id": "Q10",
+      "query": "empresa de piscinas gunitado Jávea Moraira Calpe Marina Alta",
+      "top_urls": [
+        "habitissimo.es/empresas/gunitado-piscina/alicante/calpe",
+        "trustlocal.es/.../construma",
+        "javea.com/en/gunitec/",
+        "firstestateconstruction.com"
+      ]
+    },
+    {
+      "id": "Q11",
+      "query": "piscinas de obra Gandía Oliva empresa constructora de piscinas",
+      "top_urls": [
+        "trustlocal.es/.../hidraulicas-minana",
+        "habitissimo.es",
+        "cronoshare.com"
+      ]
+    },
+    {
+      "id": "Q12",
+      "query": "pool renovation and leak repair Javea Denia retiling",
+      "top_urls": [
+        "javea.com/en/avexia-integral/",
+        "telefuga.com",
+        "euroweeklynews.com (Deep6)"
+      ]
+    }
+  ],
+  "cannibalisation": {
+    "home_vs_construction": {
+      "verdict": "Riesgo bajo de texto duplicado (7 % de secuencias de 5 palabras compartidas en la más corta). Intención solapada en 'piscinas de obra Dénia' (inferencia).",
+      "titles": [
+        "Piscinas de obra en Dénia y Alicante",
+        "Construcción de piscinas en Dénia"
+      ],
+      "action": "Portada: marca, empresa de piscinas, Alicante y Valencia. Construcción: 'construcción de piscinas en Dénia'. Enlazarla desde el cuerpo de la portada (hoy solo el pie). Confirmar con GSC.",
+      "internal_overlap_other_languages": {
+        "en": "7 %",
+        "de": "4 %",
+        "fr": "7 %"
+      }
+    },
+    "languages": {
+      "verdict": "Sin canibalización esperable: idiomas distintos, canonical propio y 5 etiquetas hreflang en las páginas comerciales. Reciprocidad de hreflang no comprobada aquí."
+    }
+  },
+  "new_page_material": {
+    "/obras/": "6-10 obras propias: fotos, municipio o zona (sin dirección), medidas, año, tipo de terreno, acabado, qué se resolvió; permiso del cliente.",
+    "/mantenimiento-piscinas/": "Qué incluye, frecuencia, municipios, si atienden piscinas ajenas, cómo se presupuesta.",
+    "/cambio-gresite/": "Fotos antes y después de reformas propias, pasos, días que dura, cuándo se puede vaciar.",
+    "/licencia-piscina-denia/": "Quién tramita, documentos y plazos reales en Dénia y Jávea, confirmados con cada ayuntamiento.",
+    "/piscinas-desbordantes/": "3 o más desbordantes propias, cómo funciona el canal y el depósito, mantenimiento que pide."
+  },
+  "not_checked": [
+    "Volumen, dificultad numérica y posición real (sin GSC, DataForSEO ni Keyword Planner).",
+    "WebSearch puede ejecutarse fuera de España; no es Google local, no muestra mapa, PAA ni funciones SERP (serp_features vacío = no observable).",
+    "Posición en Google: flipperpool.com no salió en ninguna de las 12 consultas de este buscador, pero Search Console sí le da impresiones.",
+    "Búsqueda de marca, desbordante y varias consultas exactas marcadas 'Not checked'.",
+    "Ficha de Google y sus reseñas.",
+    "Sitemap de First Estate leído solo en parte; páginas 2-3 de proyectos de Construma no leídas."
+  ],
+  "revision_note": "Revisado el 30 de diciembre con lo que el propietario ya había decidido y con sus capturas de Search Console."
+}

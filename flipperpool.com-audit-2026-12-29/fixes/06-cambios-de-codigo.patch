@@ -1,0 +1,300 @@
+diff --git a/astro.config.mjs b/astro.config.mjs
+index 992e00c..81cd4fb 100644
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -18,12 +18,8 @@ export default defineConfig({
+   },
+   integrations: [
+     react(),
+-    sitemap({
+-      i18n: {
+-        defaultLocale: 'es',
+-        locales: { es: 'es', en: 'en', de: 'de', fr: 'fr' },
+-      },
+-    }),
++    // Los idiomas van en el hreflang del HTML. Con `i18n`, el sitemap solo empareja las páginas que se llaman igual
++    sitemap(),
+   ],
+   adapter: cloudflare(),
+   vite: {
+diff --git a/public/_headers b/public/_headers
+index af23a9c..d2764a4 100644
+--- a/public/_headers
++++ b/public/_headers
+@@ -2,3 +2,4 @@
+   X-Content-Type-Options: nosniff
+   X-Frame-Options: SAMEORIGIN
+   Referrer-Policy: strict-origin-when-cross-origin
++  Strict-Transport-Security: max-age=31536000
+diff --git a/src/components/Chat.tsx b/src/components/Chat.tsx
+index 6e5572a..720f6ec 100644
+--- a/src/components/Chat.tsx
++++ b/src/components/Chat.tsx
+@@ -3,6 +3,7 @@ import { BUSINESS } from '../business';
+ import { LIMITS } from '../chat/limits';
+ import type { Dictionary, LocaleCode } from '../i18n';
+ import { CHAT_LEGAL_ID, LEGAL_ROUTES } from '../i18n/legal-routes';
++import { trackLead } from '../track';
+ 
+ interface ChatMessage {
+   role: 'user' | 'assistant' | 'lead';
+@@ -165,6 +166,7 @@ export default function Chat({ lang, t }: { lang: LocaleCode; t: Dictionary['cha
+       });
+       const data = (await response.json()) as ApiResponse;
+       if (response.ok) {
++        if (data.leadSent) trackLead('chat');
+         setSession((s) => ({
+           id: data.conversationId,
+           remaining: data.remaining ?? s.remaining,
+diff --git a/src/components/CookieConsent.astro b/src/components/CookieConsent.astro
+index 755ea37..787b265 100644
+--- a/src/components/CookieConsent.astro
++++ b/src/components/CookieConsent.astro
+@@ -2,7 +2,8 @@
+ import type { LocaleCode } from '../i18n';
+ import { LEGAL_ROUTES } from '../i18n/legal-routes';
+ 
+-const { lang } = Astro.props as { lang: LocaleCode };
++/** `overBar`: la página tiene una barra fija abajo y el aviso va encima. */
++const { lang, overBar } = Astro.props as { lang: LocaleCode; overBar?: boolean };
+ const TEXTS = {
+   es: { title: 'Tu privacidad', body: 'Usamos cookies opcionales de Google para medir visitas y publicidad.', more: 'Más información y ajustes', reject: 'Solo necesarias', accept: 'Aceptar todas', save: 'Guardar elección', analytics: 'Medición (Google Analytics)', ads: 'Publicidad (Google Ads)', necessary: 'Necesarias (siempre activas)' },
+   en: { title: 'Your privacy', body: 'We use optional Google cookies to measure visits and advertising.', more: 'More information and settings', reject: 'Necessary only', accept: 'Accept all', save: 'Save choice', analytics: 'Measurement (Google Analytics)', ads: 'Advertising (Google Ads)', necessary: 'Necessary (always on)' },
+@@ -21,6 +22,7 @@ const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
+   id="cookie-consent"
+   role="dialog"
+   aria-labelledby="cookie-title"
++  data-over-bar={overBar || undefined}
+   tabindex="-1"
+   hidden
+   class="fixed inset-x-2 bottom-2 z-[70] mx-auto max-w-xl rounded-2xl bg-white p-3 sm:inset-x-3 sm:bottom-3 sm:p-5 text-ink shadow-2xl outline-none md:right-auto md:bottom-6 md:left-6"
+@@ -41,6 +43,43 @@ const solid = `${button} bg-deep text-white hover:border-ink hover:bg-ink`;
+   </div>
+ </section>
+ 
++<style>
++  /* Escritorio: una barra baja, para no tapar los botones de la portada ni el chat.
++     Con los ajustes abiertos sigue siendo la caja de siempre. */
++  @media (min-width: 1024px) {
++    #cookie-consent:not([hidden]):has([data-options][hidden]) {
++      display: flex;
++      align-items: center;
++      gap: 1.25rem;
++      max-width: 47.5rem;
++      padding: 0.75rem 1rem;
++    }
++    #cookie-consent:has([data-options][hidden]) h2 {
++      position: absolute;
++      width: 1px;
++      height: 1px;
++      overflow: hidden;
++      clip-path: inset(50%);
++    }
++    #cookie-consent:has([data-options][hidden]) p {
++      flex: 1;
++      margin: 0;
++      padding: 0;
++    }
++    #cookie-consent:has([data-options][hidden]) > div:last-child {
++      flex: none;
++      width: 21rem;
++      margin: 0;
++    }
++  }
++  /* Simulador en el móvil: por encima de la barra "Siguiente" */
++  @media (max-width: 1023.98px) {
++    #cookie-consent[data-over-bar] {
++      bottom: 5.75rem;
++    }
++  }
++</style>
++
+ <script>
+   // Google Tag Manager no se carga hasta que se acepta al menos una categoría
+   const KEY = 'fp_consent';
+diff --git a/src/components/PageHeader.astro b/src/components/PageHeader.astro
+index 41a1a48..789c40f 100644
+--- a/src/components/PageHeader.astro
++++ b/src/components/PageHeader.astro
+@@ -14,13 +14,14 @@ const { lang, paths, width = 'max-w-3xl' } = Astro.props;
+ const home = LOCALES.find((l) => l.code === lang)!.path;
+ ---
+ 
++{/* El número de filas lo decide el ancho de la pantalla, no el de la letra: si no, la página salta cuando carga la fuente */}
+ <header class="border-b border-ink/10 bg-white">
+-  <div class:list={['mx-auto flex flex-wrap items-center justify-between gap-4 px-5 py-4', width]}>
+-    <a href={home} class="flex items-center gap-3">
+-      <img src={logo.src} alt="" width="44" height="40" />
+-      <span class="font-display text-2xl font-semibold">Flipper Pool</span>
++  <div class:list={['mx-auto flex items-center justify-between gap-2 px-5 py-4 max-[359px]:flex-wrap sm:gap-4', width]}>
++    <a href={home} class="flex min-w-0 items-center gap-3">
++      <img src={logo.src} alt="" width="44" height="40" class="shrink-0" />
++      <span class="truncate font-display text-2xl font-semibold">Flipper Pool</span>
+     </a>
+-    <nav class="flex gap-1 text-xs font-medium uppercase">
++    <nav class="flex shrink-0 gap-1 text-xs font-medium uppercase max-[359px]:basis-full">
+       {LOCALES.map((l) => (
+         <a
+           href={paths[l.code]}
+@@ -28,7 +29,7 @@ const home = LOCALES.find((l) => l.code === lang)!.path;
+           lang={l.code}
+           title={l.name}
+           aria-current={l.code === lang ? 'page' : undefined}
+-          class:list={['flex h-9 min-w-9 items-center justify-center', l.code === lang ? 'font-bold text-deep' : 'text-ink/70 hover:text-deep']}
++          class:list={['flex h-9 min-w-7 items-center justify-center min-[390px]:min-w-9', l.code === lang ? 'font-bold text-deep' : 'text-ink/70 hover:text-deep']}
+         >{l.code}</a>
+       ))}
+     </nav>
+diff --git a/src/components/landing/Contact.tsx b/src/components/landing/Contact.tsx
+index 5cbf64e..cdedb43 100644
+--- a/src/components/landing/Contact.tsx
++++ b/src/components/landing/Contact.tsx
+@@ -5,6 +5,7 @@ import { LEGAL_ROUTES } from '../../i18n/legal-routes';
+ import type { LocaleCode } from '../../i18n';
+ import { BUSINESS } from '../../business';
+ import { SOURCES } from '../../contact-form';
++import { trackLead } from '../../track';
+ import PhotoField, { type Photo } from './PhotoField';
+ import { EASE, Reveal, SectionTag } from './shared';
+ 
+@@ -211,6 +212,7 @@ export default function Contact() {
+       }
+ 
+       setSent(true);
++      trackLead('contacto');
+     } catch (err) {
+       setError(err instanceof Error ? err.message : dict.contact.form.genericError);
+     } finally {
+diff --git a/src/components/simulator/QuoteForm.tsx b/src/components/simulator/QuoteForm.tsx
+index b2bf484..bcb6746 100644
+--- a/src/components/simulator/QuoteForm.tsx
++++ b/src/components/simulator/QuoteForm.tsx
+@@ -3,6 +3,7 @@ import type { LocaleCode } from '../../i18n';
+ import { LEGAL_ROUTES } from '../../i18n/legal-routes';
+ import type { SimulatorTexts } from '../../i18n/simulator';
+ import { BUSINESS } from '../../business';
++import { trackLead } from '../../track';
+ import { buttonClass, Choices } from './controls';
+ import type { Design } from './design';
+ 
+@@ -62,6 +63,7 @@ export default function QuoteForm({
+       const response = await fetch('/api/simulator', { method: 'POST', body });
+       if (!response.ok) throw new Error(String(response.status));
+       setState('sent');
++      trackLead('simulador');
+     } catch {
+       setError(t.form.error);
+       setState('idle');
+diff --git a/src/components/simulator/Simulator.tsx b/src/components/simulator/Simulator.tsx
+index b059337..d01dacc 100644
+--- a/src/components/simulator/Simulator.tsx
++++ b/src/components/simulator/Simulator.tsx
+@@ -254,7 +254,8 @@ export default function Simulator({ lang, t }: { lang: LocaleCode; t: SimulatorT
+ 
+   if (status === 'unsupported') {
+     return (
+-      <p className="mx-auto max-w-2xl px-5 py-10 text-xl leading-relaxed">
++      // Alto de una pantalla: si no, el pie sube de golpe al cambiar el simulador por este aviso
++      <p className="mx-auto min-h-svh max-w-2xl px-5 py-10 text-xl leading-relaxed">
+         {t.unsupported} {call}
+       </p>
+     );
+diff --git a/src/layouts/Layout.astro b/src/layouts/Layout.astro
+index e4090f9..636f490 100644
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -52,7 +52,6 @@ const businessSchema = {
+   foundingDate: '1991',
+   image: WORK_PHOTOS.map((id) => new URL(photo(id).src, SITE_URL).href),
+   logo: new URL('/favicon.svg', SITE_URL).href,
+-  priceRange: '€€€',
+   address: {
+     '@type': 'PostalAddress',
+     addressLocality: 'Dénia',
+@@ -80,9 +79,10 @@ const websiteSchema = {
+   '@context': 'https://schema.org',
+   '@type': 'WebSite',
+   '@id': `${SITE_URL}/#website`,
+-  url: SITE_URL,
++  url: `${SITE_URL}/`,
+   name: 'Flipper Pool',
+-  inLanguage: lang,
++  alternateName: 'Flipperpool',
++  inLanguage: LOCALES.map((l) => l.code), // es una sola web: el nodo tiene que ser igual en todos los idiomas
+   publisher: { '@id': `${SITE_URL}/#business` },
+ };
+ ---
+@@ -132,6 +132,6 @@ const websiteSchema = {
+   <body>
+     <slot />
+     {showChat && <Chat client:idle lang={lang} t={chat} />}
+-    <CookieConsent lang={lang} />
++    <CookieConsent lang={lang} overBar={!showChat} />
+   </body>
+ </html>
+diff --git a/src/pages/404.astro b/src/pages/404.astro
+new file mode 100644
+index 0000000..3fc8b97
+--- /dev/null
++++ b/src/pages/404.astro
+@@ -0,0 +1,46 @@
++---
++import '@fontsource-variable/cormorant-garamond/index.css';
++import '@fontsource-variable/jost/index.css';
++import '../styles/global.css';
++import logo from '../assets/logo.svg';
++import { BUSINESS } from '../business';
++import { LOCALES, type LocaleCode } from '../i18n';
++
++// Una sola página para los cuatro idiomas: una dirección que no existe no dice en cuál se buscaba
++const HOME: Record<LocaleCode, string> = {
++  es: 'Ir a la portada',
++  en: 'Go to the home page',
++  de: 'Zur Startseite',
++  fr: 'Aller à l’accueil',
++};
++---
++
++<!doctype html>
++<html lang="es">
++  <head>
++    <meta charset="utf-8" />
++    <meta name="viewport" content="width=device-width, initial-scale=1" />
++    <meta name="robots" content="noindex" />
++    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
++    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
++    <title>Página no encontrada | Flipper Pool</title>
++  </head>
++  <body>
++    <main class="mx-auto max-w-3xl px-5 py-12 md:py-20">
++      <a href="/" class="inline-flex items-center gap-3">
++        <img src={logo.src} alt="" width="44" height="40" />
++        <span class="font-display text-2xl font-semibold">Flipper Pool</span>
++      </a>
++      <h1 class="font-display mt-12 text-4xl leading-tight font-medium md:text-6xl">No encontramos esta página</h1>
++      <ul class="mt-8 border-t border-ink/15 text-lg">
++        {LOCALES.map(({ code, name, path }) => (
++          <li lang={code} class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink/15 py-4">
++            <span class="text-ink/80">{name}</span>
++            <a href={path} class="font-medium text-deep underline underline-offset-4">{HOME[code]}</a>
++          </li>
++        ))}
++      </ul>
++      <a href={BUSINESS.phoneHref} class="mt-8 inline-flex min-h-12 items-center text-lg font-medium text-deep hover:underline">{BUSINESS.phone}</a>
++    </main>
++  </body>
++</html>
+diff --git a/src/track.ts b/src/track.ts
+new file mode 100644
+index 0000000..cb38329
+--- /dev/null
++++ b/src/track.ts
+@@ -0,0 +1,8 @@
++/**
++ * Avisa a Tag Manager de que una petición ha llegado de verdad.
++ * `dataLayer` solo existe si se han aceptado las cookies: sin permiso no se envía nada.
++ */
++export function trackLead(origen: 'contacto' | 'simulador' | 'chat') {
++  const { dataLayer } = window as unknown as { dataLayer?: unknown[] };
++  dataLayer?.push({ event: 'contacto_enviado', origen });
++}

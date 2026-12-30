@@ -1,0 +1,119 @@
+{
+  "category": "On-Page SEO",
+  "score": 78,
+  "score_rationale": "Las páginas de servicio ya existen y sus títulos son buenos. Resta: el aviso de cookies tapa los botones en portátil, las páginas interiores no tienen menú y mantenimiento no tiene página. Antes: 62.",
+  "what_works": [
+    "Una página por servicio (construcción, reforma y precio) en los cuatro idiomas",
+    "Títulos de 46 a 59 caracteres, descripciones de 137 a 153 y un solo H1 en portadas y servicios",
+    "Sin saltos en el orden de los encabezados",
+    "Botón de presupuesto y teléfono a la vista en las páginas de servicio en móvil",
+    "Sin desplazamiento horizontal a 320, 375 y 768 px"
+  ],
+  "findings": [
+    {
+      "title": "En portátiles, el aviso de cookies tapa los dos botones de la portada",
+      "severity": "High",
+      "description": "En la primera visita, «Empezar mi piscina» y «Ver galería» quedan ocultos hasta responder al aviso. En móvil ya se arregló; en pantallas de poca altura, no.",
+      "evidence": "Tapan entre el 44 % y el 100 % de cada botón a 1024×768, 1280×720, 1366×768 y 1536×730, en español y alemán. Captura: screenshots/home_portatil_1366x768.png.",
+      "recommendation": "En pantallas anchas, convertir el aviso en una barra baja de una fila. Probado en los cuatro idiomas: libera los dos botones y el chat (fixes/06). Moverlo a la derecha no sirve: taparía el chat.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "A 1366×768, sin haber elegido cookies, se ven los dos botones y el chat."
+    },
+    {
+      "title": "Las páginas interiores no tienen menú",
+      "severity": "Medium",
+      "description": "Desde una página de servicio solo se puede ir a la portada, cambiar de idioma o bajar hasta el final. No se llega a la galería ni a las reseñas.",
+      "evidence": "src/components/PageHeader.astro: logo e idiomas.",
+      "recommendation": "Poner en la cabecera los mismos enlaces que en la portada (Galería, Simulador y Presupuesto), iguales en los cuatro idiomas. Las páginas de servicio, solo en el pie, como querías.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "La cabecera de /reforma-piscinas/ enlaza a galería, simulador y presupuesto."
+    },
+    {
+      "title": "El mantenimiento se vende en la portada y no tiene página",
+      "severity": "Medium",
+      "description": "Es uno de los tres servicios y no hay dónde leer qué incluye, cada cuánto se va o en qué zonas. Quien lo busca no encuentra nada vuestro.",
+      "evidence": "Ninguna de las 32 páginas es de mantenimiento. Aparece en la tarjeta 3, las preguntas, llms.txt y los datos estructurados.",
+      "recommendation": "Decidirlo a finales de enero con los datos de Search Console, como quedamos. Si se hace, /mantenimiento-piscinas/ en los cuatro idiomas y con lo que cuentes tú: qué incluye, cada cuánto y dónde.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Está decidido y, si es que sí, la página existe y la tarjeta 3 la enlaza."
+    },
+    {
+      "title": "En el simulador móvil, el aviso de cookies tapa «Siguiente»",
+      "severity": "Medium",
+      "description": "La barra con el botón principal queda debajo del aviso hasta que se responde.",
+      "evidence": "100 % tapado a 375×667, 375×812 y 390×844. Captura: screenshots/simulador_mobile.png.",
+      "recommendation": "Subir el aviso por encima de la barra. Incluido y probado en fixes/06.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "A 375×812 se ven a la vez el aviso y «Siguiente»."
+    },
+    {
+      "title": "La frase que dice qué hacéis se lee mal sobre el vídeo",
+      "severity": "Medium",
+      "description": "El titular es poético, así que la oferta depende de la línea pequeña de arriba. Sobre los fotogramas claros del atardecer pierde contraste.",
+      "evidence": "Peor 5 % del área en 8 momentos del vídeo, en móvil: línea superior 2,4:1 (mínimo 4,5), «construir agua» 1,5:1 (mínimo 3) y párrafo 1,9:1 (mínimo 4,5).",
+      "recommendation": "Oscurecer el velo del vídeo en src/components/landing/Hero.tsx:38 (de via-abyss/30 a via-abyss/55) y volver a medir.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Texto pequeño a 4,5:1 o más y titular a 3:1 o más en los fotogramas claros."
+    },
+    {
+      "title": "Las tarjetas de servicios de la portada no llevan a sus páginas",
+      "severity": "Low",
+      "description": "Las quisiste solo en el pie, y ahí Google las encuentra sin problema. Un enlace en las tarjetas «Obra nueva» y «Reforma» les daría algo más de peso y ayudaría a quien quiere saber más. Es opcional.",
+      "evidence": "src/components/landing/Services.tsx no tiene ningún enlace; el único está en Footer.tsx:66.",
+      "recommendation": "Si te convence, aplicar fixes/07: un enlace de texto en esas dos tarjetas, sin tocar el menú. Está probado.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Si se aplica, la sección #servicios de las cuatro portadas tiene dos enlaces a páginas de servicio."
+    },
+    {
+      "title": "Los títulos de los cuatro simuladores son largos y Google puede cortarlos",
+      "severity": "Low",
+      "description": "Miden de 61 a 69 caracteres y el nombre de la empresa va al final. Además son las páginas con menos texto (108-120 palabras), normal en una herramienta.",
+      "evidence": "raw/page-checks. En español: «Simulador de piscinas: mira cómo quedaría en tu jardín | Flipper Pool» (69).",
+      "recommendation": "Títulos cortos en fixes/04-titles-and-descriptions.csv.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Los cuatro títulos miden 60 caracteres o menos."
+    },
+    {
+      "title": "Varios textos pequeños tienen poco contraste",
+      "severity": "Low",
+      "description": "Grises y blancos transparentes por debajo de 4,5:1.",
+      "evidence": "Garantía actual 3,02 (Archive.tsx:106), idiomas al bajar 3,11 (Nav.tsx:16), marcadores del formulario 3,35 (Contact.tsx:88 y :222), pie 3,72 (Footer.tsx:89 y :92), «Cuéntanos tu idea» 3,96 (Gallery.tsx:270).",
+      "recommendation": "Pasar ink/50 e ink/60 a ink/70, y white/40 a white/60.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Accesibilidad 100 en Lighthouse en la portada."
+    },
+    {
+      "title": "En móviles bajos el aviso aún tapa parte de «Ver galería»",
+      "severity": "Low",
+      "description": "El botón principal queda libre salvo en pantallas de 320×568.",
+      "evidence": "«Ver galería» tapado 20 de 54 px a 375×667 y 31 de 54 px a 360×640.",
+      "recommendation": "Reducir márgenes de la portada en pantallas de menos de 700 px de alto.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "A 375×667 se ven los dos botones."
+    }
+  ],
+  "previous_findings_status": [
+    {
+      "title": "Una sola página para todas las búsquedas",
+      "status": "Resuelto para construcción, reforma y precio; falta mantenimiento"
+    },
+    {
+      "title": "El aviso de cookies tapa el botón principal en móvil",
+      "status": "Resuelto en móviles normales; sigue en portátiles y en el simulador"
+    }
+  ],
+  "not_checked": [
+    "Safari y dispositivos reales",
+    "Pasos 2 a 6 del simulador"
+  ],
+  "audit_date": "2026-12-30"
+}

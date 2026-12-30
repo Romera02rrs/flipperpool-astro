@@ -1,0 +1,272 @@
+{
+  "category": "SXO",
+  "score": 64,
+  "score_rationale": "SXO Gap Score (separado de la salud SEO): tipo de página 10/15, profundidad 9/15, UX 9/15, datos estructurados 12/15, imágenes 10/15, autoridad 9/15, actualidad 5/10 = 64. Lo que más resta: coste sin cifras y pruebas solo en la portada.",
+  "serps": [
+    {
+      "query": "construcción de piscinas Dénia",
+      "dominant_page_types": [
+        "Directorio local (mayoría)",
+        "Página de servicio de empresa (minoría)"
+      ],
+      "top_urls": [
+        "https://www.cronoshare.com/servicios/presupuesto-construccion-piscina/alacant-alicante/denia",
+        "https://trustlocal.es/alacant-alicante/denia/albanil/multiservicios-dyd/",
+        "https://www.fixando.es/en/instalacion-de-piscinas/coste/Comunidad_Valenciana/Dénia",
+        "https://www.habitissimo.es/empresas/construccion-piscinas/alicante/benissa",
+        "https://firstestateconstruction.com/pl/firma-budowa-basenow-alicante-costa-blanca"
+      ],
+      "what_they_offer": "Listas de profesionales y formulario para pedir varios presupuestos (según resumen de búsqueda; Cronoshare devolvió 503 al abrirlo).",
+      "our_page": "/construccion-piscinas-denia/",
+      "fit": "Partial"
+    },
+    {
+      "query": "cuánto cuesta una piscina de obra",
+      "dominant_page_types": [
+        "Guía de precios (Blog/Híbrido)"
+      ],
+      "top_urls": [
+        "https://www.habitissimo.es/presupuestos/construir-piscina",
+        "https://www.habitissimo.es/presupuestos/piscina",
+        "https://www.cronoshare.com/cuanto-cuesta/construir-piscina",
+        "https://www.idealista.com/news/node/796784",
+        "https://cuantomecuesta.com/es/piscina/",
+        "https://www.casacochecurro.com/cuanto-cuesta-hacer-una-piscina-de-obra.html"
+      ],
+      "what_they_offer": "Habitissimo (abierta, actualizada 16/9/2026): tabla por tipo, media 14.000 €, rango 10.000-19.000 €, ejemplo de presupuesto de 7 partidas, licencia, plazos, preguntas frecuentes y botón de presupuesto.",
+      "our_page": "/precio-piscina-obra/",
+      "fit": "Mismatch"
+    },
+    {
+      "query": "reforma de piscinas Alicante",
+      "dominant_page_types": [
+        "Directorio local",
+        "Guía de precios"
+      ],
+      "top_urls": [
+        "https://www.habitissimo.es/empresas/reformas-piscinas/alicante",
+        "https://www.cronoshare.com/servicios/reformar-piscina/alacant-alicante/alicante-alacant",
+        "https://www.habitissimo.es/empresas/reformar-bordes-de-piscina/alicante",
+        "https://www.habitissimo.es/pro/xabiapools",
+        "https://www.habitissimo.es/presupuestos/reformar-piscina"
+      ],
+      "what_they_offer": "Empresas listadas, solicitudes reales y precios medios (resumen de búsqueda: unos 3.100 €).",
+      "our_page": "/reforma-piscinas/",
+      "fit": "Partial"
+    },
+    {
+      "query": "pool builders Costa Blanca",
+      "dominant_page_types": [
+        "Página de servicio o portada de empresa",
+        "Ficha de directorio o nota de prensa"
+      ],
+      "top_urls": [
+        "https://vctbuilders.s3.amazonaws.com/building-services/swimming-pools.html",
+        "https://firstestateconstruction.com/pl/firma-budowa-basenow-alicante-costa-blanca",
+        "https://www.calpeonline24.com/info/infinity-pools-costa-blanca-swimming-pool-construction-from-kevin-jones-construction",
+        "https://sites.google.com/view/schaeppi-construction-builder",
+        "https://costablancaoutdoors.pages.dev/sv/pool/"
+      ],
+      "what_they_offer": "Zona, años de experiencia, idiomas, fotos de obras. La única abierta (First Estate) no da precios, tiene unas 10 obras con pie de foto, preguntas frecuentes y un apartado de opiniones que salió sin texto.",
+      "our_page": "/en/ y /en/pool-construction-denia/",
+      "fit": "Match"
+    },
+    {
+      "query": "Pool bauen Spanien Kosten",
+      "dominant_page_types": [
+        "Guía de costes genérica en alemán",
+        "Guía de expatriado (Mallorca)"
+      ],
+      "top_urls": [
+        "https://www.mallorca.com/de/ratgeber/immobilien/bauen-renovieren/pool-bauen-mallorca",
+        "https://www.aroundhome.de/gartenbau-landschaftsbau/pool-bauen-lassen-kosten/",
+        "https://www.hausjournal.net/pool-bauen-kosten",
+        "https://www.imperial-properties.com/de/blog/pool-pflege-mallorca-kosten-vorschriften-leitfaden"
+      ],
+      "what_they_offer": "Aroundhome: tabla por tipo de piscina, ejemplo de 31.600 €, permisos y enlace a formulario; no menciona España. Apenas hay contenido sobre la España peninsular.",
+      "our_page": "/de/pool-kosten/",
+      "fit": "Partial"
+    }
+  ],
+  "page_scores": [
+    {
+      "page": "/precio-piscina-obra/ (y en, de, fr)",
+      "score": 35,
+      "reason": "La pregunta es cuánto y no hay ninguna cifra ni ejemplo; las páginas vistas sí las dan."
+    },
+    {
+      "page": "/ (portada, y en, de, fr)",
+      "score": 72,
+      "reason": "Encaja con quien busca empresa (historia, obras, reseñas, formulario); las tarjetas de servicio no llevan a su página y el ejemplo de 20.000 € no encaja con la página de coste."
+    },
+    {
+      "page": "/construccion-piscinas-denia/ (y en, de, fr)",
+      "score": 63,
+      "reason": "Tipo correcto y buen contenido local, pero solo una foto, sin reseñas ni obras y el presupuesto está en otra página."
+    },
+    {
+      "page": "/reforma-piscinas/ (y en, de, fr)",
+      "score": 62,
+      "reason": "Responde a señales, prueba de fugas y casa comprada; faltan obras de reforma, precio orientativo y reseñas."
+    },
+    {
+      "page": "/simulador/ (y en, de, fr)",
+      "score": 70,
+      "reason": "Herramienta real que acaba en petición de presupuesto; no se buscó su consulta ni se probó en navegador."
+    }
+  ],
+  "personas": [
+    {
+      "persona": "Propietario local que quiere una piscina nueva",
+      "journey": "Búsqueda local, portada o construcción, fotos y reseñas, presupuesto",
+      "blockers": [
+        "En la página de construcción hay una foto y ninguna reseña",
+        "Pedir presupuesto saca a /#contacto",
+        "Las páginas interiores no tienen menú ni enlace directo a WhatsApp"
+      ]
+    },
+    {
+      "persona": "Comprador extranjero (EN/DE) de casa con piscina antigua",
+      "journey": "Reforma o coste en su idioma, confianza, presupuesto",
+      "blockers": [
+        "Las páginas de reforma y coste en EN/DE no dicen que le atienden en su idioma",
+        "No se ven reformas antes y después",
+        "Ninguna orientación de precio ni de permisos en la página de coste"
+      ]
+    },
+    {
+      "persona": "Persona que compara presupuestos",
+      "journey": "Coste, qué incluye, garantía, plazo, presupuesto",
+      "blockers": [
+        "La lista de qué pedir no dice qué incluye Flipper Pool",
+        "La portada dice 20.000 € y la página de coste dice que no dan precio",
+        "La página de coste no menciona la semana de obra"
+      ]
+    }
+  ],
+  "what_works": [
+    "Las páginas de servicio muestran arriba título, resumen, botón de presupuesto y teléfono (captura móvil de construcción y precio).",
+    "Reforma responde a una duda concreta: señales, prueba del cubo, casa comprada, piscinas ajenas y envío de fotos.",
+    "Construcción habla del terreno por zonas (Les Marines, Les Rotes, Montgó) y explica el proceso.",
+    "La portada tiene reseñas de Google con enlace a la ficha y galería de obras con enlace a presupuesto.",
+    "El simulador sí lleva a presupuesto (QuoteForm.tsx envía a /api/simulator) y solo exige nombre, teléfono, población, provincia y privacidad.",
+    "La página de coste ya explica qué pesa en el precio y qué comparar."
+  ],
+  "findings": [
+    {
+      "title": "La página de coste no responde cuánto cuesta",
+      "severity": "High",
+      "description": "Desajuste de contenido con la intención: se busca un número y se ofrece solo una explicación.",
+      "evidence": "precio-piscina-obra.html: 'por eso no damos un precio sin ver antes el sitio'. Búsqueda 'cuánto cuesta una piscina de obra': habitissimo.es/presupuestos/construir-piscina da media 14.000 € y rango 10.000-19.000 €.",
+      "recommendation": "Publicar 2 o 3 obras reales cerradas (medidas, terreno, acabados, año, precio con IVA, qué no incluía). Si no se puede, un único 'desde X €' para una configuración descrita (POR CONFIRMAR), con lista de extras y aviso de que el precio cerrado sale tras la visita. No copiar cifras de directorios.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "La página muestra al menos una cifra aprobada por el propietario, con alcance y fecha, en los 4 idiomas."
+    },
+    {
+      "title": "La portada da 20.000 € y la página de coste dice que no dan precio",
+      "severity": "Medium",
+      "description": "Quien compara puede tomar 20.000 € como la tarifa. El propietario la puso como ejemplo el 25 de diciembre, antes de que existiera la página de coste.",
+      "evidence": "src/i18n/es.ts:260 { label: 'Construir la piscina', value: '20.000 €' }; igual en en.ts:256, de.ts:257, fr.ts:257. services.ts: la página de coste no da precio.",
+      "recommendation": "Si es un precio real, decir a qué piscina corresponde y repetirlo en la página de coste (POR CONFIRMAR). Si es solo un ejemplo, decirlo en la etiqueta: «Construir la piscina (ejemplo)».",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "La etiqueta dice que es un ejemplo, o la cifra lleva la descripción de la piscina."
+    },
+    {
+      "title": "Las tarjetas de servicio de la portada no llevan a las páginas de servicio",
+      "severity": "Low",
+      "description": "Quien quiere saber más de reforma u obra nueva no tiene dónde pulsar; las páginas solo se enlazan desde el pie. El propietario las quiso solo en el pie y Google las encuentra ahí, así que esto es opcional.",
+      "evidence": "src/components/landing/Services.tsx:29-105 no contiene ningún <a>; Footer.tsx:67 es el único enlace de la portada a SERVICE_PAGES.",
+      "recommendation": "Opcional: un enlace de texto discreto en las tarjetas 01 y 02 (fixes/07).",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "El HTML de la portada tiene enlaces a construcción y reforma dentro de #servicios."
+    },
+    {
+      "title": "Las páginas de servicio no enseñan obras ni reseñas",
+      "severity": "Medium",
+      "description": "Quien llega desde Google ve una sola foto y ninguna opinión; las pruebas están solo en la portada.",
+      "evidence": "src/pages/[...service].astro:90-102 una figura; no hay reseñas ni galería en la plantilla. Portada: #resenas y #obras.",
+      "recommendation": "Añadir 3 o 4 fotos de obras del mismo tipo y 2 reseñas ya publicadas en la portada, sin carrusel. En reforma, antes y después si el propietario tiene fotos (POR CONFIRMAR).",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Cada página de construcción y reforma muestra varias obras y al menos una reseña de Google."
+    },
+    {
+      "title": "El presupuesto saca de la página y pierde el contexto",
+      "severity": "Medium",
+      "description": "Los dos botones van a la portada. El formulario no sabe de qué página viene y pide nombre, teléfono, correo, provincia, población, mensaje y privacidad.",
+      "evidence": "[...service].astro:82 y :136 href={`${home}#contacto`}; Contact.tsx campos required. No probado en navegador (la fricción es inferencia).",
+      "recommendation": "Poner el mismo formulario al final de cada página de servicio, o pasar el servicio en la URL y rellenar el asunto. Valorar correo opcional, como en el simulador.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Desde reforma se envía la petición sin cambiar de página, o el formulario llega con 'Reforma' puesto."
+    },
+    {
+      "title": "Las páginas interiores no tienen menú ni WhatsApp directo",
+      "severity": "Medium",
+      "description": "Desde una página de servicio no se llega a galería ni reseñas salvo yendo a Inicio. WhatsApp solo está dentro del chat.",
+      "evidence": "PageHeader.astro:17-37 solo logo e idiomas; wa.me aparece en home.html y no en reforma-piscinas.html; Chat.tsx:300.",
+      "recommendation": "Añadir en la cabecera los mismos enlaces que tiene la portada (Galería, Simulador y Presupuesto), en los cuatro idiomas, y junto al teléfono un enlace de texto a WhatsApp. Nada fijo ni emergente. Las páginas de servicio, solo en el pie, como quiere el propietario.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Cabecera de páginas de servicio con enlaces; enlace wa.me en el bloque de contacto."
+    },
+    {
+      "title": "El comprador extranjero no ve que le atienden en su idioma donde lo necesita",
+      "severity": "Medium",
+      "description": "La casa comprada con piscina vieja está bien tratada, pero reforma y coste en EN/DE no hablan del idioma.",
+      "evidence": "en__pool-renovation.html y de__poolsanierung.html: sin mención de idioma (la portada EN sí: 'in your language'). Dato confirmado: se adaptan a cualquier idioma del cliente.",
+      "recommendation": "Una frase junto al botón en las páginas EN, DE y FR: se atiende en el idioma del cliente.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "La frase aparece en reforma y coste de los 4 idiomas."
+    },
+    {
+      "title": "La lista para comparar presupuestos no dice qué incluye el vuestro",
+      "severity": "Medium",
+      "description": "Quien compara recibe criterios pero no puede aplicarlos a Flipper Pool.",
+      "evidence": "precio-piscina-obra.html, 'Qué mirar al comparar presupuestos': tierras, estructura, acabados, instalación, permisos y garantía, sin decir cuáles van incluidos.",
+      "recommendation": "Añadir 'Qué incluye nuestro presupuesto' punto por punto (POR CONFIRMAR), la semana de obra una vez contratada, los 10 años de garantía y el permiso municipal aparte.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Cada punto de la lista tiene respuesta propia."
+    },
+    {
+      "title": "En las búsquedas locales dominan los directorios",
+      "severity": "Medium",
+      "description": "Para 'Dénia' y 'reforma Alicante' la mayoría de resultados vistos son Cronoshare y Habitissimo; una página propia sola tiene menos sitio. Que convenga estar en ellos es inferencia.",
+      "evidence": "Búsquedas 'construcción de piscinas Dénia' y 'reforma de piscinas Alicante' (URLs en serps).",
+      "recommendation": "Revisar la ficha de Google como negocio sin local abierto al público y valorar una ficha gratuita con obras en los directorios. Comprobar antes condiciones y coste.",
+      "effort": "Medium",
+      "surface": "Off-Site Accounts",
+      "verify_check": "Ficha de Google con servicios y fotos; decisión tomada sobre directorios."
+    },
+    {
+      "title": "La página de coste en alemán no cubre permisos ni el contexto español",
+      "severity": "Low",
+      "description": "Hueco aprovechable: casi no hay contenido en alemán sobre coste y permisos en la Costa Blanca.",
+      "evidence": "'Pool bauen Spanien Kosten': resultados genéricos o de Mallorca; aroundhome.de no menciona España.",
+      "recommendation": "Añadir a las páginas de coste un apartado breve de permiso municipal en la Costa Blanca, plazo y gastos aparte, revisado por el propietario.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "/de/pool-kosten/ explica quién pide el permiso y qué se paga aparte."
+    }
+  ],
+  "to_confirm": [
+    "Si los 20.000 € del ejemplo de la portada son un precio real: a qué piscina corresponde, con o sin IVA.",
+    "Precio 'desde' o 2-3 obras reales con precio (POR CONFIRMAR; no se inventa ninguno).",
+    "Precio orientativo de reforma por tipo de trabajo (POR CONFIRMAR).",
+    "Qué incluye el presupuesto cerrado: tierras, permisos, tasas, instalación.",
+    "Si hay fotos de antes y después de reformas."
+  ],
+  "not_checked": [
+    "WebSearch puede ejecutarse desde fuera de España; no da posiciones reales ni personalizadas.",
+    "No se vieron AI Overview, fragmento destacado, PAA, mapa, imágenes ni vídeos.",
+    "Cronoshare (dos URLs) respondió 503; la mayoría de competidores se valoran por el resumen de la búsqueda.",
+    "Sin navegador ni Lighthouse: no se probó el salto a #contacto, el chat ni el simulador; solo HTML, código y capturas móviles existentes.",
+    "Páginas FR no revisadas una a una (misma plantilla: inferencia)."
+  ],
+  "revision_note": "Revisado el 30 de diciembre con lo que el propietario ya había decidido y con sus capturas de Search Console."
+}

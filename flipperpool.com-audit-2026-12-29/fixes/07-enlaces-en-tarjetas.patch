@@ -1,0 +1,44 @@
+diff --git a/src/components/landing/Services.tsx b/src/components/landing/Services.tsx
+index 6d18707..a54175f 100644
+--- a/src/components/landing/Services.tsx
++++ b/src/components/landing/Services.tsx
+@@ -1,10 +1,13 @@
+ import { motion } from 'framer-motion';
++import type { LocaleCode } from '../../i18n';
+ import { useDict } from '../../i18n/context';
++import { SERVICE_ROUTES } from '../../i18n/service-routes';
+ import { photo, type PhotoId } from '../../photos';
+ import { EASE, Reveal, SectionTag, WaveDivider } from './shared';
+ 
+ const PHOTOS: PhotoId[] = ['piscina-moderna-playa', 'piscina-gresite-tortuga', 'piscina-desbordante-olivo'];
+ const NUMBERS = ['01', '02', '03'];
++const PAGES = ['construction', 'renovation', null] as const; // el mantenimiento aún no tiene página
+ 
+ export default function Services() {
+   const dict = useDict();
+@@ -30,6 +33,8 @@ export default function Services() {
+             const reversed = i % 2 === 1;
+             const id = PHOTOS[i];
+             const number = NUMBERS[i];
++            const page = PAGES[i];
++            const link = page && SERVICE_ROUTES[dict.lang as LocaleCode][page];
+             return (
+               <div
+                 key={number}
+@@ -98,6 +103,16 @@ export default function Services() {
+                       ))}
+                     </div>
+                   </Reveal>
++                  {link && (
++                    <Reveal delay={0.45}>
++                      <a
++                        href={link.path}
++                        className="mt-8 inline-block py-1 text-base text-sky underline underline-offset-4 transition-colors hover:text-white md:text-lg"
++                      >
++                        {link.label}
++                      </a>
++                    </Reveal>
++                  )}
+                 </div>
+               </div>
+             );

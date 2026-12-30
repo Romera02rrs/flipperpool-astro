@@ -1,0 +1,29 @@
+{
+  "category": "Backlinks",
+  "score": null,
+  "score_rationale": "No medido. No puntúa.",
+  "status": "No medido: sin clave de Bing Webmaster ni DataForSEO, y los archivos de Common Crawl pesan entre 0,9 y 6,6 GB, por encima del límite de 500 MiB de la herramienta.",
+  "observed_links": [
+    {
+      "url": "https://www.qdq.com/flipper-pool-piscinas-366492",
+      "links_to_site": true,
+      "seen": "página abierta"
+    }
+  ],
+  "findings": [
+    {
+      "title": "No se sabe qué webs enlazan a flipperpool.com",
+      "severity": "Info",
+      "description": "Solo se ha confirmado el enlace de QDQ. Otras fichas parecen enlazar, pero no se han podido abrir.",
+      "evidence": "backlinks_auth.py: nivel 0. Tamaño de los archivos comprobado sin descargarlos.",
+      "recommendation": "Mirar el informe «Enlaces» de Search Console: es gratis y no hace falta ninguna herramienta.",
+      "effort": "Low",
+      "surface": "Off-Site Accounts",
+      "verify_check": "El informe de Search Console lista los dominios que enlazan."
+    }
+  ],
+  "not_checked": [
+    "Número y calidad de los dominios que enlazan"
+  ],
+  "audit_date": "2026-12-30"
+}

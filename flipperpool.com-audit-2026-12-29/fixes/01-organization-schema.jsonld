@@ -1,0 +1,158 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://flipperpool.com/#business",
+      "name": "Flipper Pool",
+      "alternateName": "Flipperpool",
+      "legalName": "Construcciones y Promociones Criferro, S.L.",
+      "taxID": "B53209227",
+      "description": "Piscinas de obra de hormigón gunitado a medida en Alicante y Valencia. Empresa familiar en Dénia desde 1991: obra nueva, reforma y mantenimiento.",
+      "url": "https://flipperpool.com/",
+      "telephone": "+34 661 260 491",
+      "email": "info@flipperpool.com",
+      "sameAs": [
+        "https://maps.app.goo.gl/xeCfpgNC7hsDHwUD7",
+        "https://www.instagram.com/flipper_pool/"
+      ],
+      "foundingDate": "1991",
+      "image": [
+        "https://flipperpool.com/_astro/piscina-vistas-denia-1600.DKscHWaM.webp",
+        "https://flipperpool.com/_astro/piscina-moderna-playa-1600.C_sVkmWK.webp",
+        "https://flipperpool.com/_astro/piscina-con-spa-1600.JUXhsTaJ.webp"
+      ],
+      "logo": "https://flipperpool.com/favicon.svg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dénia",
+        "addressRegion": "Alicante",
+        "addressCountry": "ES"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Alicante"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Valencia"
+        },
+        {
+          "@type": "Place",
+          "name": "Costa Blanca"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Lo que hacemos",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://flipperpool.com/construccion-piscinas-denia/#service",
+              "name": "Obra nueva a medida",
+              "description": "Piscinas de hormigón gunitado diseñadas desde cero en Alicante y Valencia: estudio del terreno, proyecto técnico, excavación, estructura y acabados. La piscina que imaginas, construida para siempre.",
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Alicante"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Valencia"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Costa Blanca"
+                }
+              ],
+              "provider": {
+                "@id": "https://flipperpool.com/#business"
+              },
+              "url": "https://flipperpool.com/construccion-piscinas-denia/"
+            },
+            "warranty": {
+              "@type": "WarrantyPromise",
+              "durationOfWarranty": {
+                "@type": "QuantitativeValue",
+                "value": 10,
+                "unitCode": "ANN"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://flipperpool.com/reforma-piscinas/#service",
+              "name": "Reforma y rehabilitación",
+              "description": "Devolvemos la vida a piscinas con años de historia: impermeabilización, cambio de gresite, coronaciones de piedra y escaleras de obra.",
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Alicante"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Valencia"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Costa Blanca"
+                }
+              ],
+              "provider": {
+                "@id": "https://flipperpool.com/#business"
+              },
+              "url": "https://flipperpool.com/reforma-piscinas/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://flipperpool.com/#service-maintenance",
+              "name": "Mantenimiento integral",
+              "description": "Cuidamos lo que construimos. Planes de mantenimiento anual, puesta a punto de temporada, tratamiento del agua y reparaciones con la garantía de quien conoce cada rincón de tu piscina.",
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Alicante"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Valencia"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Costa Blanca"
+                }
+              ],
+              "provider": {
+                "@id": "https://flipperpool.com/#business"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://flipperpool.com/#website",
+      "url": "https://flipperpool.com/",
+      "name": "Flipper Pool",
+      "alternateName": "Flipperpool",
+      "inLanguage": [
+        "es",
+        "en",
+        "de",
+        "fr"
+      ],
+      "publisher": {
+        "@id": "https://flipperpool.com/#business"
+      }
+    }
+  ]
+}
